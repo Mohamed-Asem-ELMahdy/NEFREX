@@ -1,4 +1,3 @@
-11.27 3:37 PM
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -131,9 +130,6 @@
                 <a href="#" class="nav-item flex items-center px-4 py-3 rounded-lg text-slate-500 hover:bg-slate-50 transition-colors">
                     <i class="fa-solid fa-gear ml-3 w-5 text-center"></i> الإعدادات
                 </a>
-                <a href="#" class="nav-item flex items-center px-4 py-3 rounded-lg text-red-500 hover:bg-red-50 transition-colors">
-                    <i class="fa-solid fa-arrow-right-from-bracket ml-3 w-5 text-center"></i> تسجيل الخروج
-                </a>
             </div>
         </nav>
     </aside>
@@ -174,7 +170,6 @@
                     <h1 class="text-2xl font-bold text-slate-800">لوحة القيادة (2025)</h1>
                     <p class="text-slate-500 mt-1">ملخص الأداء بناءً على ملف الترشح لجائزة التميز الحكومي.</p>
                 </div>
-
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                     <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex flex-col">
                         <div class="flex justify-between items-start mb-4">
@@ -184,36 +179,12 @@
                         <div class="text-3xl font-bold text-slate-900 mb-1">135</div>
                         <div class="text-sm text-slate-500">عدد الأبحاث المنشورة (2024)</div>
                     </div>
-                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex flex-col">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-users"></i></div>
-                            <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-full">Serv_9</span>
-                        </div>
-                        <div class="text-3xl font-bold text-slate-900 mb-1">81%</div>
-                        <div class="text-sm text-slate-500">رضا المستفيدين عن الخدمات</div>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex flex-col">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center"><i class="fa-solid fa-leaf"></i></div>
-                            <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-full">Resource_2</span>
-                        </div>
-                        <div class="text-3xl font-bold text-slate-900 mb-1">10%</div>
-                        <div class="text-sm text-slate-500">نسبة خفض استهلاك الكهرباء</div>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex flex-col">
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-globe"></i></div>
-                            <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-full">Vision_1</span>
-                        </div>
-                        <div class="text-3xl font-bold text-slate-900 mb-1">27.2%</div>
-                        <div class="text-sm text-slate-500">تخصصات بتصنيف شنغهاي/QS</div>
-                    </div>
+                    <!-- More dashboard widgets... -->
                 </div>
             </div>
 
-            <!-- 2. CRITERIA VIEW (Modified for CRUD & Drill-down) -->
+            <!-- 2. CRITERIA VIEW -->
             <div id="criteria" class="tab-content hidden fade-in max-w-7xl mx-auto">
-                <!-- List View Container -->
                 <div id="criteria-list-view">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-xl font-bold text-slate-800">إدارة المعايير</h2>
@@ -221,14 +192,9 @@
                             <i class="fa-solid fa-plus"></i> إضافة معيار
                         </button>
                     </div>
-                    
-                    <!-- Criteria Grid -->
-                    <div id="criteria-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- Dynamic Content Will Be Injected Here via JS -->
-                    </div>
+                    <div id="criteria-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
                 </div>
-
-                <!-- Detail View Container (Hidden by default) -->
+                <!-- Detail View -->
                 <div id="criteria-detail-view" class="hidden">
                     <div class="flex items-center gap-4 mb-6">
                         <button onclick="showCriteriaList()" class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-primary-600 hover:border-primary-600 transition-colors shadow-sm">
@@ -239,44 +205,994 @@
                             <p id="detail-criterion-desc" class="text-sm text-slate-500 mt-1">--</p>
                         </div>
                     </div>
-
                     <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                        <!-- FIX: Added missing header row with id="detail-kpi-count" -->
                         <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
                             <h3 class="font-bold text-slate-700">المؤشرات التابعة لهذا المعيار</h3>
                             <span id="detail-kpi-count" class="bg-white border border-slate-200 px-3 py-1 rounded text-xs font-bold text-slate-500">0 مؤشر</span>
                         </div>
                         <table class="w-full text-right custom-table">
-                            <thead>
-                                <tr>
-                                    <th>كود المؤشر</th>
-                                    <th>اسم المؤشر</th>
-                                    <th>الوحدة المسؤولة</th>
-                                    <th>النمط</th>
-                                    <th>الحالة</th>
-                                </tr>
-                            </thead>
-                            <tbody id="detail-kpis-table-body">
-                                <!-- KPIs will be injected here -->
-                            </tbody>
+                            <thead><tr><th>كود المؤشر</th><th>اسم المؤشر</th><th>الوحدة المسؤولة</th><th>النمط</th><th>الحالة</th></tr></thead>
+                            <tbody id="detail-kpis-table-body"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- 3. KPI VIEW (Enhanced Filter & Add Logic) -->
+            <!-- 3. KPI VIEW -->
             <div id="kpis" class="tab-content hidden fade-in max-w-7xl mx-auto">
-                
-                <!-- KPI List View -->
                 <div id="kpi-list-view">
                     <div class="flex flex-col mb-6 gap-4">
-                        <div>
-                            <h2 class="text-xl font-bold text-slate-800">مؤشرات الأداء (KPIs)</h2>
-                            <p class="text-slate-500 text-sm mt-1">تتبع وإدخال بيانات الأداء الدورية.</p>
-                        </div>
-                        
-                        <!-- Filters Bar -->
                         <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
-                            <!-- Search -->
                             <div class="relative md:col-span-1">
-                                <i class="fa-solid fa-magnifying-glass absolute top-3 right-3 text-slate-400 text-sm"></i>
-                                <input type="text" id="kpi-search" onkeyup="filterKPIs()" placeho
+                                <input type="text" id="kpi-search" onkeyup="filterKPIs()" placeholder="بحث..." class="w-full pr-4 pl-4 py-2 bg-white border border-slate-200 rounded-lg text-sm">
+                            </div>
+                            <select id="kpi-filter-criterion" onchange="filterKPIs()" class="bg-white border border-slate-200 text-sm rounded-lg block px-3 py-2"><option value="all">كل المعايير</option></select>
+                            <select id="kpi-filter-resp-unit" onchange="filterKPIs()" class="bg-white border border-slate-200 text-sm rounded-lg block px-3 py-2"><option value="all">كل الوحدات المسؤولة</option></select>
+                            <select id="kpi-filter-type" onchange="filterKPIs()" class="bg-white border border-slate-200 text-sm rounded-lg block px-3 py-2"><option value="all">كل الأنواع</option><option value="strategic">إستراتيجي</option><option value="operational">تشغيلي</option></select>
+                            <select id="kpi-filter-unit" onchange="filterKPIs()" class="bg-white border border-slate-200 text-sm rounded-lg block px-3 py-2"><option value="all">كل وحدات القياس</option><option value="%">%</option><option value="عدد">عدد</option></select>
+                        </div>
+                        <div class="flex justify-end mt-2">
+                            <button onclick="openAddKPIModal()" class="bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm flex items-center gap-2"><i class="fa-solid fa-plus"></i> إضافة مؤشر جديد</button>
+                        </div>
+                    </div>
+                    <div id="kpi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+                <!-- Data Entry View -->
+                <div id="kpi-data-view" class="hidden">
+                    <div class="flex items-center gap-4 mb-6">
+                        <button onclick="showKPIList()" class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500"><i class="fa-solid fa-arrow-right"></i></button>
+                        <div>
+                            <h2 id="data-kpi-name" class="text-xl font-bold text-slate-800">--</h2>
+                            <p id="data-kpi-resp" class="text-xs text-slate-500 mt-1">--</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-1 bg-white rounded-xl border border-slate-100 shadow-sm p-6 h-fit">
+                            <h3 class="text-base font-bold text-slate-800 mb-4 border-b border-slate-50 pb-2">إدخال بيانات جديدة</h3>
+                            <div id="data-entry-form" class="space-y-4"></div>
+                            <div class="mt-6 pt-4 border-t border-slate-50">
+                                <div class="flex justify-between items-center mb-4"><span class="text-sm text-slate-500">النتيجة:</span><span id="calculated-result" class="text-xl font-bold text-primary-600">--</span></div>
+                                <button onclick="saveKPIData()" class="w-full bg-primary-600 text-white py-2 rounded-lg">حفظ البيانات</button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                            <table class="w-full text-right custom-table">
+                                <thead><tr><th>الفترة</th><th>تاريخ الإدخال</th><th>المدخلات</th><th>النتيجة</th><th>المستهدف</th></tr></thead>
+                                <tbody id="kpi-history-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. DATA VIEW -->
+            <div id="data" class="tab-content hidden fade-in">
+                <div class="mb-6 flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800">سجل البيانات (البيانات الفعلية للمؤشرات)</h2>
+                </div>
+                <div class="bg-white rounded-lg border border-slate-100 shadow-sm overflow-hidden">
+                    <table class="w-full text-right custom-table">
+                        <thead><tr><th>اسم المؤشر</th><th>الوحدة</th><th class="text-center">2022</th><th class="text-center">2023</th><th class="text-center">2024</th><th class="text-center">المستهدف 2024</th></tr></thead>
+                        <tbody id="data-view-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 5. TASKS VIEW -->
+            <div id="tasks" class="tab-content hidden fade-in max-w-7xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">المهام والمبادرات</h2>
+                    <button onclick="openAddTaskModal()" class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 text-sm font-medium shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> مهمة جديدة
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm border-r-4 border-r-green-500">
+                        <h3 class="text-slate-500 text-sm">مكتملة</h3>
+                        <p class="text-2xl font-bold text-slate-800" id="count-completed-tasks">0</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm border-r-4 border-r-orange-500">
+                        <h3 class="text-slate-500 text-sm">قيد الانتظار</h3>
+                        <p class="text-2xl font-bold text-slate-800" id="count-waiting-tasks">0</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm border-r-4 border-r-red-500">
+                        <h3 class="text-slate-500 text-sm">متأخرة</h3>
+                        <p class="text-2xl font-bold text-slate-800" id="count-late-tasks">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <table class="w-full text-right custom-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المهمة</th>
+                                <th>الوحدة المسؤولة</th>
+                                <th>المسند إليه</th>
+                                <th>تاريخ الاستحقاق</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 6. PEOPLE VIEW -->
+            <div id="people" class="tab-content hidden fade-in max-w-7xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">إدارة الأفراد</h2>
+                    <button onclick="openAddPersonModal()" class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 text-sm font-medium shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> إضافة فرد
+                    </button>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+                    <table class="w-full text-right custom-table">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الدور الوظيفي</th>
+                                <th>الوحدة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="people-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 7. UNITS VIEW -->
+            <div id="units" class="tab-content hidden fade-in max-w-7xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">الوحدات التنظيمية</h2>
+                    <button onclick="openAddUnitModal()" class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 text-sm font-medium shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-sitemap"></i> إضافة وحدة
+                    </button>
+                </div>
+                <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- 8. NOTIFICATIONS VIEW -->
+            <div id="notifications" class="tab-content hidden fade-in max-w-4xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">مركز الإشعارات</h2>
+                    <button class="text-sm text-primary-600 hover:text-primary-700 font-medium">تعيين الكل كمقروء</button>
+                </div>
+                <div id="notifications-list" class="space-y-3"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- MODALS -->
+    <!-- Add Unit Modal -->
+    <div id="unit-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleModal('unit-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+            <h3 class="text-lg font-bold text-slate-800 mb-4">إدارة الوحدات</h3>
+            <input type="hidden" id="unit-id">
+            <div class="space-y-4">
+                <div><label class="block text-sm font-bold mb-1">اسم الوحدة</label><input type="text" id="unit-name" class="w-full px-4 py-2 border rounded-lg"></div>
+                <div><label class="block text-sm font-bold mb-1">الشخص المسؤول</label><input type="text" id="unit-manager" class="w-full px-4 py-2 border rounded-lg"></div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="toggleModal('unit-modal')" class="px-4 py-2 border rounded-lg">إلغاء</button>
+                <button onclick="saveUnit()" class="px-4 py-2 bg-primary-600 text-white rounded-lg">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Person Modal -->
+    <div id="person-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleModal('person-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+            <h3 class="text-lg font-bold text-slate-800 mb-4">إدارة الأفراد</h3>
+            <input type="hidden" id="person-id">
+            <div class="space-y-4">
+                <div><label class="block text-sm font-bold mb-1">الاسم</label><input type="text" id="person-name" class="w-full px-4 py-2 border rounded-lg"></div>
+                <div><label class="block text-sm font-bold mb-1">الدور الوظيفي</label><input type="text" id="person-role" class="w-full px-4 py-2 border rounded-lg"></div>
+                <div><label class="block text-sm font-bold mb-1">الوحدة</label><select id="person-unit" class="w-full px-4 py-2 border rounded-lg"></select></div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="toggleModal('person-modal')" class="px-4 py-2 border rounded-lg">إلغاء</button>
+                <button onclick="savePerson()" class="px-4 py-2 bg-primary-600 text-white rounded-lg">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Person Details Modal -->
+    <div id="person-detail-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleModal('person-detail-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-6 overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="detail-person-name" class="text-xl font-bold text-slate-800"></h3>
+                <span id="detail-person-role" class="text-sm bg-slate-100 px-3 py-1 rounded-full text-slate-600"></span>
+            </div>
+            <div class="mb-4 text-sm text-slate-500">الوحدة: <span id="detail-person-unit" class="font-bold text-slate-700"></span></div>
+            <h4 class="font-bold text-slate-700 mb-2 border-b pb-2">المهام المسندة</h4>
+            <div id="person-tasks-list" class="space-y-2"></div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="toggleModal('person-detail-modal')" class="px-4 py-2 border rounded-lg">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="task-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleModal('task-modal')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+            <h3 class="text-lg font-bold text-slate-800 mb-4">إضافة مهمة جديدة</h3>
+            <div class="space-y-4">
+                <div><label class="block text-sm font-bold mb-1">اسم المهمة</label><input type="text" id="task-name" class="w-full px-4 py-2 border rounded-lg"></div>
+                <div><label class="block text-sm font-bold mb-1">الوصف</label><textarea id="task-desc" class="w-full px-4 py-2 border rounded-lg"></textarea></div>
+                <div><label class="block text-sm font-bold mb-1">تاريخ الاستحقاق</label><input type="date" id="task-date" class="w-full px-4 py-2 border rounded-lg"></div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">الوحدة المسؤولة</label>
+                    <select id="task-unit" onchange="updateTaskAssigneeDropdown()" class="w-full px-4 py-2 border rounded-lg"></select>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">تعيين إلى</label>
+                    <select id="task-assignee" class="w-full px-4 py-2 border rounded-lg"><option value="">اختر موظفاً</option></select>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="toggleModal('task-modal')" class="px-4 py-2 border rounded-lg">إلغاء</button>
+                <button onclick="saveTask()" class="px-4 py-2 bg-primary-600 text-white rounded-lg">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Criterion & KPI Modals -->
+    <div id="criterion-modal" class="fixed inset-0 z-50 hidden"><div class="absolute inset-0 bg-slate-900/40" onclick="toggleModal('criterion-modal')"></div><div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-6 w-full max-w-lg"><h3 class="font-bold mb-4">معيار</h3><input type="hidden" id="crit-id"><div class="space-y-3"><input id="crit-name" placeholder="الاسم" class="w-full border p-2 rounded"><input id="crit-code" placeholder="الكود" class="w-full border p-2 rounded"><select id="crit-type" class="w-full border p-2 rounded"><option>رئيسي</option><option>فرعي</option></select><textarea id="crit-desc" placeholder="الوصف" class="w-full border p-2 rounded"></textarea></div><div class="mt-4 flex justify-end gap-2"><button onclick="saveCriterion()" class="bg-primary-600 text-white px-4 py-2 rounded">حفظ</button></div></div></div>
+    
+    <div id="kpi-modal" class="fixed inset-0 z-50 hidden"><div class="absolute inset-0 bg-slate-900/40" onclick="toggleModal('kpi-modal')"></div><div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-6 w-full max-w-lg"><h3 class="font-bold mb-4">مؤشر جديد</h3><div class="space-y-3"><input id="new-kpi-name" placeholder="الاسم" class="w-full border p-2 rounded"><input id="new-kpi-code" placeholder="الكود" class="w-full border p-2 rounded"><select id="new-kpi-criterion" class="w-full border p-2 rounded"></select><select id="new-kpi-resp-unit" class="w-full border p-2 rounded"></select><select id="new-kpi-type" class="w-full border p-2 rounded"><option value="strategic">إستراتيجي</option><option value="operational">تشغيلي</option></select><select id="new-kpi-unit" class="w-full border p-2 rounded"><option>%</option><option>عدد</option></select><input id="new-kpi-formula" placeholder="المعادلة" class="w-full border p-2 rounded"></div><div class="mt-4 flex justify-end gap-2"><button onclick="saveNewKPI()" class="bg-primary-600 text-white px-4 py-2 rounded">حفظ</button></div></div></div>
+
+    <script>
+        // --- DATABASE ---
+        const db = {
+            units: [
+                { id: 'IT', name: 'وحدة تكنولوجيا المعلومات', manager: 'د. محمد حسن' },
+                { id: 'Quality', name: 'وحدة ضمان الجودة', manager: 'د. سارة أحمد' },
+                { id: 'HR', name: 'الموارد البشرية', manager: 'أ. محمود صابر' },
+                { id: 'StudentAffairs', name: 'شؤون الطلاب', manager: 'أ. علي كمال' },
+                { id: 'PostGrad', name: 'الدراسات العليا', manager: 'د. إيمان السيد' },
+                { id: 'CommService', name: 'خدمة المجتمع', manager: 'د. عمر فاروق' },
+                { id: 'EngineeringCenter', name: 'مركز الاستشارات الهندسية', manager: 'د. خالد توفيق' }
+            ],
+            people: [
+                { id: 1, name: 'يوسف سالم', role: 'مطور برمجيات', unitId: 'IT' },
+                { id: 2, name: 'منى خليل', role: 'أخصائي جودة', unitId: 'Quality' },
+                { id: 3, name: 'سعيد صالح', role: 'إداري', unitId: 'HR' },
+                { id: 4, name: 'هدى ناصر', role: 'مسجل شؤون طلاب', unitId: 'StudentAffairs' },
+                { id: 5, name: 'كريم عادل', role: 'باحث', unitId: 'PostGrad' },
+                { id: 6, name: 'ياسمين فؤاد', role: 'منسق برامج', unitId: 'CommService' },
+                { id: 7, name: 'ماجدة كامل', role: 'مهندس استشاري', unitId: 'EngineeringCenter' },
+                { id: 8, name: 'عمرو دياب', role: 'دعم فني', unitId: 'IT' },
+                { id: 9, name: 'نهى العمروسي', role: 'مراجع داخلي', unitId: 'Quality' },
+                { id: 10, name: 'طارق عبد السلام', role: 'موظف شؤون عاملين', unitId: 'HR' },
+                { id: 11, name: 'ريهام مصطفى', role: 'محلل بيانات', unitId: 'IT' },
+                { id: 12, name: 'كمال البنا', role: 'مشرف معامل', unitId: 'StudentAffairs' }
+            ],
+            tasks: [
+                { id: 1, name: 'تحديث الموقع الإلكتروني', desc: 'إضافة قسم الأخبار الجديد', dueDate: '2025-12-01', unitId: 'IT', assigneeId: 1, status: 'completed' },
+                { id: 2, name: 'إعداد تقرير الجودة السنوي', desc: 'تجميع البيانات من الأقسام', dueDate: '2025-11-30', unitId: 'Quality', assigneeId: 2, status: 'waiting' },
+                { id: 3, name: 'صرف مكافآت الامتحانات', desc: 'مراجعة الكشوفات', dueDate: '2025-11-20', unitId: 'HR', assigneeId: 3, status: 'late' },
+                { id: 4, name: 'صيانة الخوادم', desc: 'تحديث نظام التشغيل', dueDate: '2025-12-05', unitId: 'IT', assigneeId: 8, status: 'waiting' },
+                { id: 5, name: 'تنظيم ندوة للطلاب الجدد', desc: 'حجز القاعة وتجهيز المطبوعات', dueDate: '2025-10-15', unitId: 'StudentAffairs', assigneeId: 4, status: 'completed' }
+            ],
+            notifications: [
+                { id: 1, type: 'task', text: 'تم استلام مهمة جديدة: تحديث قاعدة البيانات', time: 'منذ 1 ساعة', icon: 'fa-tasks', color: 'blue' },
+                { id: 2, type: 'task', text: 'اكتملت المهمة: تقرير الجودة ربع السنوي', time: 'منذ 3 ساعات', icon: 'fa-check-circle', color: 'green' },
+                { id: 3, type: 'alert', text: 'تنبيه: تأخير في تسليم مراجعة الموازنة', time: 'منذ 5 ساعات', icon: 'fa-exclamation-triangle', color: 'red' },
+                { id: 4, type: 'info', text: 'تم إضافة معيار جديد: الاستدامة البيئية', time: 'منذ يوم', icon: 'fa-list', color: 'purple' },
+                { id: 5, type: 'info', text: 'تم تحديث بيانات المؤشر: Vision_3', time: 'منذ يومين', icon: 'fa-chart-bar', color: 'indigo' }
+            ],
+            criteria: [
+                { id: 1, code: 'CR-01', name: 'رؤية مصر 2030', type: 'رئيسي', color: 'blue', desc: 'تحقيق الرؤية والأهداف الاستراتيجية الوطنية.' },
+                { id: 2, code: 'CR-02', name: 'المهام الرئيسية', type: 'تشغيلي', color: 'indigo', desc: 'تنفيذ المهام والمشاريع الأساسية للكلية.' },
+                { id: 3, code: 'CR-03', name: 'خدمات سبع نجوم', type: 'تشغيلي', color: 'cyan', desc: 'تطوير الخدمات المقدمة للمتعاملين والشركاء.' },
+                { id: 4, code: 'CR-04', name: 'الحكومة الذكية', type: 'تقني', color: 'sky', desc: 'التحول الرقمي وتطبيق الأنظمة الذكية.' },
+                { id: 5, code: 'CR-05', name: 'استشراف المستقبل', type: 'استراتيجي', color: 'purple', desc: 'الدراسات المستقبلية ومواكبة التوجهات العالمية.' },
+                { id: 6, code: 'CR-06', name: 'إدارة الابتكار', type: 'استراتيجي', color: 'fuchsia', desc: 'دعم الابتكار والبحث العلمي وبراءات الاختراع.' },
+                { id: 7, code: 'CR-07', name: 'رأس المال البشري', type: 'ممكنات', color: 'rose', desc: 'تطوير الكوادر البشرية وبيئة العمل.' },
+                { id: 8, code: 'CR-08', name: 'الممتلكات والموارد', type: 'ممكنات', color: 'green', desc: 'إدارة الموارد المالية والأصول والمرافق.' },
+                { id: 9, code: 'CR-09', name: 'الحوكمة', type: 'ممكنات', color: 'slate', desc: 'الشفافية والمساءلة والالتزام المؤسسي.' },
+                { id: 10, code: 'CR-10', name: 'إدارة المخاطر', type: 'ممكنات', color: 'orange', desc: 'إدارة المخاطر واستمرارية الأعمال.' }
+            ],
+            kpis: [
+                // Vision 2030 (Assigning Responsible Units logically based on context)
+                { id: 101, criterionId: 1, code: 'Vision_1', name: 'نسبة التخصصات المدرجة في تصنيفي شنغهاي وQs', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:27.2, target:35}, {period:'2024', result:27.2, target:35}] },
+                { id: 102, criterionId: 1, code: 'Vision_2', name: 'نسبة برامج الدراسات العليا المشتركة مع الجامعات الدولي', unit: '%', type: 'strategic', respUnit: 'PostGrad', formula: 'value', variables: ['value'], history: [{period:'2023', result:0, target:8}, {period:'2024', result:8, target:16}] },
+                { id: 103, criterionId: 1, code: 'Vision_3', name: 'عدد الابحاث العلمية المنشورة في دوريات علمية محكمة', unit: 'عدد', type: 'strategic', respUnit: 'PostGrad', formula: 'value', variables: ['value'], history: [{period:'2022', result:168, target:175}, {period:'2023', result:149, target:155}, {period:'2024', result:135, target:140}] },
+                { id: 104, criterionId: 1, code: 'Vision_4', name: 'نسبة أعضاء هيئة التدريس في المهمات العلمي', unit: '%', type: 'strategic', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2023', result:3.03, target:5}, {period:'2024', result:3.04, target:5}] },
+                { id: 105, criterionId: 1, code: 'Vision_5', name: 'نسبة أعضاء الهيئة المعاونة الحاصلين على منح وبعثات', unit: '%', type: 'strategic', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2023', result:52.7, target:55}, {period:'2024', result:50, target:55}] },
+                { id: 106, criterionId: 1, code: 'Vision_6', name: 'معدل الطلاب لكل عضو هيئة تدريس', unit: 'معدل', type: 'strategic', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2023', result:25.3, target:25}, {period:'2024', result:25.03, target:25}] },
+                { id: 107, criterionId: 1, code: 'Vision_7', name: 'رضا الجهات المساهمة عن مستوى التعاون', unit: '%', type: 'strategic', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2024', result:80, target:90}] },
+                { id: 108, criterionId: 1, code: 'Vision_8', name: 'رضا الجهات المساهمة عن مستوى المشاركة في تحديد الأهداف', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2024', result:76, target:85}] },
+                { id: 109, criterionId: 1, code: 'Vision_9', name: 'رضا الاطراف المعنية عن مهارات وقدرات خريجي الكلية', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2024', result:75, target:85}] },
+                { id: 110, criterionId: 1, code: 'Vision_10', name: 'نسبة الطلاب الوافدين على مستوى البكالوريوس', unit: '%', type: 'strategic', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2023', result:1, target:10}, {period:'2024', result:10, target:15}] },
+
+                // Main Tasks
+                { id: 201, criterionId: 2, code: 'Tasks_1', name: 'نسبة المشاركين في أنشطة التوعية والتعريف بالأهداف الإستراتيجية', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:80, target:100}, {period:'2024', result:90, target:100}] },
+                { id: 202, criterionId: 2, code: 'Tasks_2', name: 'عدد الاجراءات التصحيحية المتخذة للتعامل مع ملاحظات تنفيذ الخطة', unit: 'عدد', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:80, target:100}, {period:'2024', result:90, target:100}] },
+                { id: 203, criterionId: 2, code: 'Tasks_3', name: 'معدل الانجاز في الغايات الاستراتيجية', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:80, target:100}, {period:'2024', result:85, target:100}] },
+                { id: 204, criterionId: 2, code: 'Tasks_4', name: 'نسبة فرص التحسين التي تم إغاقها', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:45, target:100}, {period:'2024', result:75, target:100}] },
+                { id: 205, criterionId: 2, code: 'Tasks_5', name: 'رضا المعنيين عن مشروعات ومبادرات الكلية', unit: '%', type: 'strategic', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2023', result:85, target:100}, {period:'2024', result:88, target:100}] },
+                { id: 206, criterionId: 2, code: 'Tasks_6', name: 'رضا الشركاء عن قنوات التواصل', unit: '%', type: 'strategic', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2023', result:65, target:100}, {period:'2024', result:70, target:100}] },
+                { id: 207, criterionId: 2, code: 'Tasks_7', name: 'معدل انجاز المبادرات والمشروعات طبقا للخطة التنفيذية', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:70, target:100}, {period:'2024', result:80, target:100}] },
+                { id: 208, criterionId: 2, code: 'Tasks_8', name: 'نسبة المشاريع / المبادرات التي تم استكمالها ضمن الإطار الزمني', unit: '%', type: 'strategic', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:75, target:100}, {period:'2024', result:85, target:100}] },
+                { id: 209, criterionId: 2, code: 'Tasks_9', name: 'نسبة المشاريع / المبادرات التي تم استكمالها ضمن الموازنة', unit: '%', type: 'strategic', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:90, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 210, criterionId: 2, code: 'Tasks_10', name: 'عدد الملاحظات الناتجة من التحقيق الداخلي', unit: 'عدد', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:3, target:0}, {period:'2024', result:2, target:0}] },
+                { id: 211, criterionId: 2, code: 'Tasks_11', name: 'إعلان نتائج الامتحانات المرحلة البكالوريوس في فترة زمنية محددة', unit: '%', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2023', result:90, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 212, criterionId: 2, code: 'Tasks_12', name: 'اعلان نتائج الامتحانات المرحلة الدراسات العليا في فترة زمنية محددة', unit: '%', type: 'operational', respUnit: 'PostGrad', formula: 'value', variables: ['value'], history: [{period:'2023', result:85, target:100}, {period:'2024', result:90, target:100}] },
+                { id: 213, criterionId: 2, code: 'Tasks_13', name: 'نسب توفير المستلزمات التعليمية', unit: '%', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2023', result:3.2, target:5}, {period:'2024', result:4.2, target:5}] },
+                { id: 214, criterionId: 2, code: 'Tasks_14', name: 'نسبة طلبة الماجستير الذين يحصلون على الدرجة العلمية في سنتين أو أقل', unit: '%', type: 'operational', respUnit: 'PostGrad', formula: 'value', variables: ['value'], history: [{period:'2023', result:1.7, target:20}, {period:'2024', result:2.5, target:20}] },
+                { id: 215, criterionId: 2, code: 'Tasks_15', name: 'نسبة طلبة الدكتوراة الذين يحصلون على الدرجة العلمية في ثلاث سنوات أوأقل', unit: '%', type: 'operational', respUnit: 'PostGrad', formula: 'value', variables: ['value'], history: [{period:'2023', result:70, target:100}, {period:'2024', result:80, target:100}] },
+                { id: 216, criterionId: 2, code: 'Tasks_16', name: 'نسبة العمليات الإدارية التي تم تحديد مؤشرات أداء لها', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2023', result:65, target:100}, {period:'2024', result:75, target:100}] },
+                { id: 217, criterionId: 2, code: 'Tasks_17', name: 'نسبة العمليات التي تم اعداد أدلة لها', unit: '%', type: 'operational', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:65, target:100}, {period:'2024', result:75, target:100}] },
+                { id: 218, criterionId: 2, code: 'Tasks_18', name: 'نسبة انخفاض البصمة الكربونية للكلية', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2024', result:25.03, target:30}] },
+                { id: 219, criterionId: 2, code: 'Tasks_19', name: 'عدد المستفيدين من خدمات الكلية المجتمعية', unit: 'عدد', type: 'operational', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2022', result:106, target:200}, {period:'2023', result:182, target:200}, {period:'2024', result:185, target:200}] },
+                { id: 220, criterionId: 2, code: 'Tasks_20', name: 'عدد المشاريع والمبادرات الخاصة بالإستدامة', unit: 'عدد', type: 'operational', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2023', result:3, target:10}, {period:'2024', result:7, target:10}] },
+                { id: 221, criterionId: 2, code: 'Tasks_21', name: 'نسبة الطلاب المشاركين في خدمات مجتمعية', unit: '%', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2023', result:25.65, target:30}, {period:'2024', result:28, target:30}] },
+
+                // 7-Star Services
+                { id: 301, criterionId: 3, code: 'Serv_1', name: 'نسبة شكاوى المتعاملين التي تم حلها ضمن الوقت المحدد', unit: '%', type: 'operational', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2022', result:100, target:100}, {period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 302, criterionId: 3, code: 'Serv_2', name: 'نسبة المستفيدين من البرامج التدريبية المجانية', unit: '%', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2023', result:48, target:100}, {period:'2024', result:56.8, target:100}] },
+                { id: 303, criterionId: 3, code: 'Serv_3', name: 'نسبة طلاب البكالوريوس المستفيدين من المنح الدراسية الداخلية', unit: '%', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2023', result:6.5, target:100}, {period:'2024', result:8.5, target:100}] },
+                { id: 304, criterionId: 3, code: 'Serv_4', name: 'نسبة الخريجين الذين تم توفير فرص عمل لهم', unit: '%', type: 'strategic', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2023', result:19.2, target:100}, {period:'2024', result:22, target:100}] },
+                { id: 305, criterionId: 3, code: 'Serv_5', name: 'عدد الشراكات المفعلة في تقديم الخدمات المشتركة', unit: 'عدد', type: 'operational', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2022', result:5, target:6}, {period:'2023', result:5, target:6}, {period:'2024', result:8, target:10}] },
+                { id: 306, criterionId: 3, code: 'Serv_6', name: 'حجم المعاملات المنجزة في الوقت المحدد', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:88.8, target:100}, {period:'2023', result:88.8, target:100}, {period:'2024', result:88.8, target:100}] },
+                { id: 307, criterionId: 3, code: 'Serv_7', name: 'نسبة الخفض في تكلفة تقديم الخدمة', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:50, target:100}, {period:'2024', result:50, target:100}] },
+                { id: 308, criterionId: 3, code: 'Serv_8', name: 'عدد الحلول المطبقة لتحسين الخدمات', unit: 'عدد', type: 'operational', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2022', result:5, target:7}, {period:'2023', result:5, target:7}, {period:'2024', result:6, target:7}] },
+                { id: 309, criterionId: 3, code: 'Serv_9', name: 'رضا المستفيدين عن الخدمات المقدمة', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2024', result:81, target:100}] },
+                { id: 310, criterionId: 3, code: 'Serv_10', name: 'رضا المستفيدين عن التعامل مع الشكاوى', unit: '%', type: 'strategic', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2024', result:81.5, target:100}] },
+                { id: 311, criterionId: 3, code: 'Serv_11', name: 'رضا الشركاء عن الخدمات المشتركة', unit: '%', type: 'strategic', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2024', result:86, target:100}] },
+                { id: 312, criterionId: 3, code: 'Serv_12', name: 'رضا الطلاب عن التدريب في جهات خارجية', unit: '%', type: 'strategic', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2024', result:81, target:100}] },
+
+                // Smart Government
+                { id: 401, criterionId: 4, code: 'Smart_1', name: 'عدد ورش عمل عن المقررات الإلكترونية', unit: 'عدد', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2024', result:1, target:2}] },
+                { id: 402, criterionId: 4, code: 'Smart_2', name: 'عمل ورش للامتحانات الإلكترونية', unit: 'عدد', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2024', result:2, target:3}] },
+                { id: 403, criterionId: 4, code: 'Smart_3', name: 'نسبة استخدام الإيميل الجامعي', unit: '%', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2022', result:90, target:100}, {period:'2023', result:90, target:100}, {period:'2024', result:90, target:100}] },
+                { id: 404, criterionId: 4, code: 'Smart_4', name: 'عدد الشكاوي الخاصة بالخدمات الإلكترونية', unit: 'عدد', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2024', result:5, target:0}] },
+                { id: 405, criterionId: 4, code: 'Smart_5', name: 'نسبة تسجيل بيانات الأفراد على منظومة ال MIS', unit: '%', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2022', result:100, target:100}, {period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 406, criterionId: 4, code: 'Smart_6', name: 'تمديد شبكة الانترنت بالكلية (عدد نقاط)', unit: 'عدد', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2024', result:828, target:1000}] },
+                { id: 407, criterionId: 4, code: 'Smart_7', name: 'عدد الأعضاء على صفحة التواصل الاجتماعي', unit: 'عدد', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2024', result:19000, target:20000}] },
+                { id: 408, criterionId: 4, code: 'Smart_8', name: 'عدد الموظفين الذين تم تدريبهم على تكنولوجيا المعلومات', unit: 'عدد', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2024', result:8, target:15}] },
+                { id: 409, criterionId: 4, code: 'Smart_9', name: 'نسبة الخدمات المربوطة بمنظومة الدفع الالكتروني', unit: '%', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2022', result:100, target:100}, {period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 410, criterionId: 4, code: 'Smart_10', name: 'رضا المستفيدين عن الخدمات الإلكترونية', unit: '%', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2024', result:80, target:100}] },
+                { id: 411, criterionId: 4, code: 'Smart_11', name: 'رضا طلاب مرحلة البكالوريوس عن نظام التسجيل الإلكتروني', unit: '%', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2024', result:90, target:100}] },
+                { id: 412, criterionId: 4, code: 'Smart_12', name: 'رضا طلاب الدراسات العليا عن نظام التسجيل الإلكتروني', unit: '%', type: 'operational', respUnit: 'PostGrad', formula: 'value', variables: ['value'], history: [{period:'2024', result:70, target:100}] },
+                { id: 413, criterionId: 4, code: 'Smart_13', name: 'تقييم أعضاء هيئة التدريس والهيئة المعاونة لنظام التعليم عن بعد', unit: '%', type: 'operational', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2024', result:82, target:100}] },
+                { id: 414, criterionId: 4, code: 'Smart_14', name: 'عدد المترددين على الموقع الالكتروني', unit: 'عدد', type: 'operational', respUnit: 'IT', formula: 'value', variables: ['value'], history: [{period:'2023', result:21100, target:25000}, {period:'2024', result:23370, target:25000}] },
+
+                // Foresight
+                { id: 501, criterionId: 5, code: 'Future_1', name: 'عدد الندوات والبرامج التدريبية في مجال استشراف المستقبل', unit: 'عدد', type: 'operational', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2023', result:1, target:1}, {period:'2024', result:3, target:3}] },
+                { id: 502, criterionId: 5, code: 'Future_2', name: 'عدد البحوث والدراسات في مجال استشراف المستقبل', unit: 'عدد', type: 'operational', respUnit: 'PostGrad', formula: 'value', variables: ['value'], history: [{period:'2022', result:29, target:35}, {period:'2023', result:50, target:43}, {period:'2024', result:50, target:47}] },
+                { id: 503, criterionId: 5, code: 'Future_3', name: 'عدد المقررات الدراسية المعدلة لمواكبة التوجهات المستقبلية', unit: '%', type: 'operational', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2022', result:8, target:10}, {period:'2023', result:8, target:10}, {period:'2024', result:8, target:10}] },
+                { id: 504, criterionId: 5, code: 'Future_4', name: 'نسبة أعضاء هيئة التدريس المدربين على استشراف المستقبل', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2024', result:32.5, target:40}] },
+                { id: 505, criterionId: 5, code: 'Future_5', name: 'نسبة العاملين المدربين على استشراف المستقبل', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2024', result:2, target:5}] },
+
+                // Innovation
+                { id: 601, criterionId: 6, code: 'Innov_1', name: 'نسبة أعضاء هيئة التدريس الحاصلين على جوائز وطنية', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2020', result:1.23, target:1}, {period:'2024', result:1.14, target:1}] },
+                { id: 602, criterionId: 6, code: 'Innov_2', name: 'نسبة أعضاء هيئة التدريس الحاصلين على جوائز دولية', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2023', result:0, target:1}, {period:'2024', result:0.6, target:1}] },
+                { id: 603, criterionId: 6, code: 'Innov_3', name: 'عدد المستفيدين من برامج مهارات الابتكار', unit: 'عدد', type: 'operational', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2022', result:35, target:40}, {period:'2023', result:49, target:55}, {period:'2024', result:78, target:80}] },
+                { id: 604, criterionId: 6, code: 'Innov_4', name: 'نسبة الأفكار الابتكارية المطبقة', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 605, criterionId: 6, code: 'Innov_5', name: 'عدد البرامج التدريبية في مجال الابتكار', unit: 'عدد', type: 'operational', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2022', result:1, target:1}, {period:'2023', result:1, target:1}, {period:'2024', result:1, target:1}] },
+                { id: 606, criterionId: 6, code: 'Innov_6', name: 'الوفر المالي من تطبيق المقترحات المجدية', unit: 'عملة', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:9976, target:10000}, {period:'2024', result:6651, target:10000}] },
+
+                // Human Capital
+                { id: 701, criterionId: 7, code: 'Hum_1', name: 'متوسط الساعات التدريبية لعدد العاملين', unit: 'معدل', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:0.63, target:1.5}, {period:'2023', result:0.79, target:1.5}, {period:'2024', result:0.94, target:1.5}] },
+                { id: 702, criterionId: 7, code: 'Hum_2', name: 'نسبة العاملين الحاصلين على مكافآت سنوياً', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:100, target:100}, {period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 703, criterionId: 7, code: 'Hum_3', name: 'متوسط نصيب عضو هيئة التدريس من الانفاق على البحث', unit: 'عملة', type: 'operational', respUnit: 'PostGrad', formula: 'value', variables: ['value'], history: [{period:'2022', result:9504.8, target:10000}, {period:'2023', result:11902.25, target:15000}, {period:'2024', result:13389.8, target:15000}] },
+                { id: 704, criterionId: 7, code: 'Hum_4', name: 'نسبة التظلمات للعاملين التي تم معالجتها', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 705, criterionId: 7, code: 'Hum_5', name: 'عدد أيام العمل المفقودة نتيجة لحوادث مهنية', unit: 'عدد', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:0, target:0}, {period:'2024', result:0, target:0}] },
+                { id: 706, criterionId: 7, code: 'Hum_6', name: 'نسبة السيدات في المناصب القيادية', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:36, target:40}, {period:'2024', result:36, target:40}] },
+                { id: 707, criterionId: 7, code: 'Hum_7', name: 'نسبة الأجازات المرضية والعارضة (بدون مرتب)', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:0, target:0}, {period:'2024', result:7.9, target:0}] },
+                { id: 708, criterionId: 7, code: 'Hum_8', name: 'رضا العاملين من غير أعضاء هيئة التدريس عن بيئة العمل', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2024', result:82.9, target:100}] },
+                { id: 709, criterionId: 7, code: 'Hum_9', name: 'رضا العاملين أعضاء هيئة التدريس عن بيئة العمل', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2024', result:74.53, target:100}] },
+                { id: 710, criterionId: 7, code: 'Hum_10', name: 'رضا المرأة عن الأجراءات المتخذة لتمكينها', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2024', result:83.3, target:100}] },
+
+                // Resources
+                { id: 801, criterionId: 8, code: 'Resource_1', name: 'معدل الانخفاض في استهلاك أوراق الطباعة والتصوير', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2024', result:27.5, target:30}] },
+                { id: 802, criterionId: 8, code: 'Resource_2', name: 'نسبة الانخفاض في استهلاك الكهرباء', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:25, target:30}, {period:'2024', result:10, target:15}] },
+                { id: 803, criterionId: 8, code: 'Resource_3', name: 'نسبة الانخفاض في استهلاك المياه', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2024', result:44.5, target:50}] },
+                { id: 804, criterionId: 8, code: 'Resource_4', name: 'نسبة استخدام الطاقة النظيفة', unit: '%', type: 'strategic', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:8, target:10}, {period:'2024', result:10, target:10}] },
+                { id: 805, criterionId: 8, code: 'Resource_5', name: 'نسبة تنفيذ خطة الصيانة الوقائية', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 806, criterionId: 8, code: 'Resource_6', name: 'نسبة الموردين من الشركات الصغيرة ومتناهية الصغر', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:30, target:100}, {period:'2024', result:40, target:100}] },
+                { id: 807, criterionId: 8, code: 'Resource_7', name: 'نسبة استيفاء تقييم الموردين سنويا', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:85, target:100}, {period:'2024', result:95, target:100}] },
+                { id: 808, criterionId: 8, code: 'Resource_8', name: 'عدد شكاوى الموردين', unit: 'عدد', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:0, target:0}, {period:'2024', result:0, target:0}] },
+                { id: 809, criterionId: 8, code: 'Resource_9', name: 'نسبة شكاوى الموردين التي تم الاستجابة لها', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 810, criterionId: 8, code: 'Resource_10', name: 'عدد رسائل الشكر من الموردين', unit: 'عدد', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:3, target:5}, {period:'2024', result:3, target:5}] },
+                { id: 811, criterionId: 8, code: 'Resource_11', name: 'نسبة رضا الموردين', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:80, target:100}, {period:'2024', result:85, target:100}] },
+                { id: 812, criterionId: 8, code: 'Resource_12', name: 'نسبة زيادة الموارد الذاتية للكلية', unit: '%', type: 'strategic', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2022', result:42, target:45}, {period:'2023', result:40, target:45}, {period:'2024', result:34, target:45}] },
+                { id: 813, criterionId: 8, code: 'Resource_13', name: 'العائد على الاستثمار ROI للبرامج الخاصة', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2022', result:130, target:100}, {period:'2023', result:135, target:100}, {period:'2024', result:51.5, target:100}] },
+                { id: 814, criterionId: 8, code: 'Resource_14', name: 'العائد على الاستثمار ROI للمراكز والوحدات', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2022', result:100, target:100}, {period:'2023', result:155, target:100}, {period:'2024', result:72, target:100}] },
+                { id: 815, criterionId: 8, code: 'Resource_15', name: 'نسبة الالتزام بالموازنة السنوية', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2022', result:99, target:100}, {period:'2023', result:99.6, target:100}, {period:'2024', result:99.7, target:100}] },
+                { id: 816, criterionId: 8, code: 'Resource_16', name: 'نسبة الخفض في موازنة المشتريات نتيجة إعادة التدوير', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2024', result:34, target:40}] },
+
+                // Governance
+                { id: 901, criterionId: 9, code: 'Govern_1', name: 'عدد الملاحظات الواردة في تقارير الجهاز المركزي', unit: 'عدد', type: 'operational', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:10, target:8}, {period:'2024', result:8, target:8}] },
+                { id: 902, criterionId: 9, code: 'Govern_2', name: 'النسبة الملاحظات التي تم اغلاقها', unit: '%', type: 'operational', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 903, criterionId: 9, code: 'Govern_3', name: 'عدد التظلمات المقبولة لأعمال التصحيح', unit: 'عدد', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2023', result:14, target:10}, {period:'2024', result:5, target:10}] },
+                { id: 904, criterionId: 9, code: 'Govern_4', name: 'عدد التظلمات الإدارية للعاملين', unit: 'عدد', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2023', result:0, target:0}, {period:'2024', result:0, target:0}] },
+                { id: 905, criterionId: 9, code: 'Govern_5', name: 'عدد التظلمات الواردة من أعضاء هيئة التدريس', unit: 'عدد', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2023', result:0, target:0}, {period:'2024', result:0, target:0}] },
+                { id: 906, criterionId: 9, code: 'Govern_6', name: 'عدد الشكاوى الواردة من منظومة الشكاوى الحكومية', unit: 'عدد', type: 'operational', respUnit: 'Quality', formula: 'value', variables: ['value'], history: [{period:'2023', result:0, target:0}, {period:'2024', result:2, target:0}] },
+                { id: 907, criterionId: 9, code: 'Govern_7', name: 'رضا الطلاب عن معالجة التظلمات', unit: '%', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2024', result:81.25, target:100}] },
+                { id: 908, criterionId: 9, code: 'Govern_8', name: 'رضا العاملين عن العدالة في المكافآت', unit: '%', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2024', result:90, target:100}] },
+                { id: 909, criterionId: 9, code: 'Govern_9', name: 'رضا الطلاب عن آليات التعامل مع الشكاوى', unit: '%', type: 'operational', respUnit: 'StudentAffairs', formula: 'value', variables: ['value'], history: [{period:'2024', result:75, target:100}] },
+                { id: 910, criterionId: 9, code: 'Govern_10', name: 'عدد القضايا المرفوعة على الكلية', unit: 'عدد', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:2, target:0}, {period:'2024', result:53, target:0}] },
+
+                // Risk
+                { id: 1001, criterionId: 10, code: 'Dang_1', name: 'نسبة تنفيذ خطة التجارب الوهمية', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:100, target:100}, {period:'2024', result:100, target:100}] },
+                { id: 1002, criterionId: 10, code: 'Dang_2', name: 'عدد ساعات التدريب على مواجهة المخاطر', unit: 'عدد', type: 'operational', respUnit: 'CommService', formula: 'value', variables: ['value'], history: [{period:'2024', result:52, target:60}] },
+                { id: 1003, criterionId: 10, code: 'Dang_3', name: 'عدد الإجراءات التصحيحية الناتجة عن التجارب الوهمية', unit: 'عدد', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2024', result:5, target:6}] },
+                { id: 1004, criterionId: 10, code: 'Dang_4', name: 'نسبة الإجراءات التصحيحية التي تم تنفيذها', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:75, target:100}, {period:'2024', result:77.8, target:100}] },
+                { id: 1005, criterionId: 10, code: 'Dang_5', name: 'عدد إصابات العمل لكل 100 موظف', unit: 'عدد', type: 'operational', respUnit: 'HR', formula: 'value', variables: ['value'], history: [{period:'2022', result:0, target:0}, {period:'2023', result:0, target:0}, {period:'2024', result:0, target:0}] },
+                { id: 1006, criterionId: 10, code: 'Dang_6', name: 'عدد المخاطر التي تم وضع إجراءات احترازية لها', unit: 'عدد', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2023', result:2, target:4}, {period:'2024', result:7, target:10}] },
+                { id: 1007, criterionId: 10, code: 'Dang_7', name: 'نسبة العمليات التي تم تطبيق إدارة المخاطر عليها', unit: '%', type: 'operational', respUnit: 'EngineeringCenter', formula: 'value', variables: ['value'], history: [{period:'2022', result:50, target:100}, {period:'2023', result:50, target:100}, {period:'2024', result:71.43, target:100}] }
+            ]
+        };
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNotifications();
+            renderCriteria();
+            renderKPIs();
+            renderFilters();
+            renderUnits();
+            renderPeople();
+            renderTasks();
+            renderDataView(); // New function for Data Tab
+        });
+
+        // --- DATA VIEW LOGIC ---
+        function renderDataView() {
+            const tbody = document.getElementById('data-view-body');
+            tbody.innerHTML = '';
+            
+            db.kpis.forEach(kpi => {
+                // Try to find data for 2022, 2023, 2024
+                const val22 = kpi.history.find(h => h.period == '2022')?.result || '-';
+                const val23 = kpi.history.find(h => h.period == '2023')?.result || '-';
+                const val24 = kpi.history.find(h => h.period == '2024')?.result || '-';
+                const target24 = kpi.history.find(h => h.period == '2024')?.target || '-';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="font-medium">
+                            <div class="font-bold text-slate-800">${kpi.name}</div>
+                            <div class="text-xs text-slate-400">${kpi.code}</div>
+                        </td>
+                        <td>${kpi.unit}</td>
+                        <td class="text-center">${val22}</td>
+                        <td class="text-center">${val23}</td>
+                        <td class="text-center font-bold text-primary-600">${val24}</td>
+                        <td class="text-center text-slate-500">${target24}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // --- NAVIGATION ---
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                item.classList.add('text-slate-500', 'hover:bg-slate-50');
+            });
+            if(element) {
+                element.classList.add('active');
+                element.classList.remove('text-slate-500', 'hover:bg-slate-50');
+            }
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }
+
+        // --- NOTIFICATIONS ---
+        function renderNotifications() {
+            const list = document.getElementById('notifications-list');
+            list.innerHTML = '';
+            document.getElementById('nav-notif-count').innerText = db.notifications.length;
+            document.getElementById('header-notif-count').innerText = db.notifications.length > 0 ? '' : ''; // Red dot logic
+            
+            db.notifications.forEach(n => {
+                list.innerHTML += `
+                    <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-4 hover:bg-slate-50 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-${n.color}-50 text-${n.color}-600 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid ${n.icon}"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <h4 class="text-sm font-bold text-slate-800">${n.text}</h4>
+                                <span class="text-xs text-slate-400">${n.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addNotification(type, text, color = 'blue', icon = 'fa-info-circle') {
+            db.notifications.unshift({
+                id: Date.now(),
+                type,
+                text,
+                time: 'الآن',
+                color,
+                icon
+            });
+            renderNotifications();
+        }
+
+        // --- UNITS LOGIC ---
+        function renderUnits() {
+            const grid = document.getElementById('units-grid');
+            grid.innerHTML = '';
+            db.units.forEach(u => {
+                const peopleCount = db.people.filter(p => p.unitId === u.id).length;
+                const kpiCount = db.kpis.filter(k => k.respUnit === u.id).length;
+                grid.innerHTML += `
+                    <div class="bg-white rounded-xl border border-slate-100 shadow-sm p-5 hover:shadow-md transition-shadow relative group">
+                        <div class="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+                            <button onclick="editUnit('${u.id}')" class="text-slate-400 hover:text-blue-500"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deleteUnit('${u.id}')" class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-sitemap"></i></div>
+                            <h3 class="font-bold text-slate-800">${u.name}</h3>
+                        </div>
+                        <div class="space-y-2 text-sm text-slate-500">
+                            <p><i class="fa-solid fa-user-tie w-5"></i> المسؤول: ${u.manager}</p>
+                            <p><i class="fa-solid fa-users w-5"></i> الأفراد: ${peopleCount}</p>
+                            <p><i class="fa-solid fa-chart-pie w-5"></i> المؤشرات: ${kpiCount}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            updateUnitDropdowns();
+        }
+
+        function openAddUnitModal() {
+            document.getElementById('unit-id').value = '';
+            document.getElementById('unit-name').value = '';
+            document.getElementById('unit-manager').value = '';
+            toggleModal('unit-modal');
+        }
+
+        function saveUnit() {
+            const id = document.getElementById('unit-id').value;
+            const name = document.getElementById('unit-name').value;
+            const manager = document.getElementById('unit-manager').value;
+            
+            if(!name) return alert('الاسم مطلوب');
+
+            if(id) {
+                const idx = db.units.findIndex(u => u.id === id);
+                db.units[idx] = { ...db.units[idx], name, manager };
+            } else {
+                const newId = 'Unit_' + Math.floor(Math.random()*1000);
+                db.units.push({ id: newId, name, manager });
+            }
+            renderUnits();
+            toggleModal('unit-modal');
+        }
+
+        function deleteUnit(id) {
+            if(confirm('حذف الوحدة؟')) {
+                db.units = db.units.filter(u => u.id !== id);
+                renderUnits();
+            }
+        }
+
+        function editUnit(id) {
+            const u = db.units.find(x => x.id === id);
+            document.getElementById('unit-id').value = u.id;
+            document.getElementById('unit-name').value = u.name;
+            document.getElementById('unit-manager').value = u.manager;
+            toggleModal('unit-modal');
+        }
+
+        function updateUnitDropdowns() {
+            const opts = db.units.map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+            document.getElementById('person-unit').innerHTML = opts;
+            document.getElementById('task-unit').innerHTML = '<option value="">اختر وحدة</option>' + opts;
+            
+            const kpiFilter = document.getElementById('kpi-filter-resp-unit');
+            if(kpiFilter) {
+                kpiFilter.innerHTML = '<option value="all">كل الوحدات</option>' + opts;
+            }
+            const newKpiUnit = document.getElementById('new-kpi-resp-unit');
+            if(newKpiUnit) newKpiUnit.innerHTML = opts;
+        }
+
+        // --- PEOPLE LOGIC ---
+        function renderPeople() {
+            const tbody = document.getElementById('people-table-body');
+            tbody.innerHTML = '';
+            db.people.forEach(p => {
+                const unitName = db.units.find(u => u.id === p.unitId)?.name || '-';
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 cursor-pointer" onclick="showPersonDetail(${p.id})">
+                        <td class="font-medium text-slate-900">${p.name}</td>
+                        <td>${p.role}</td>
+                        <td><span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-xs">${unitName}</span></td>
+                        <td>
+                            <button onclick="event.stopPropagation(); editPerson(${p.id})" class="text-blue-600 hover:text-blue-800 mx-1"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="event.stopPropagation(); deletePerson(${p.id})" class="text-red-600 hover:text-red-800 mx-1"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function openAddPersonModal() {
+            document.getElementById('person-id').value = '';
+            document.getElementById('person-name').value = '';
+            document.getElementById('person-role').value = '';
+            toggleModal('person-modal');
+        }
+
+        function savePerson() {
+            const id = document.getElementById('person-id').value;
+            const name = document.getElementById('person-name').value;
+            const role = document.getElementById('person-role').value;
+            const unitId = document.getElementById('person-unit').value;
+
+            if(!name) return alert('الاسم مطلوب');
+
+            if(id) {
+                const idx = db.people.findIndex(p => p.id == id);
+                db.people[idx] = { id: parseInt(id), name, role, unitId };
+            } else {
+                const newId = Math.max(...db.people.map(p => p.id), 0) + 1;
+                db.people.push({ id: newId, name, role, unitId });
+            }
+            renderPeople();
+            renderUnits();
+            toggleModal('person-modal');
+        }
+
+        function deletePerson(id) {
+            if(confirm('حذف الفرد؟')) {
+                db.people = db.people.filter(p => p.id !== id);
+                renderPeople();
+                renderUnits();
+            }
+        }
+
+        function editPerson(id) {
+            const p = db.people.find(x => x.id === id);
+            document.getElementById('person-id').value = p.id;
+            document.getElementById('person-name').value = p.name;
+            document.getElementById('person-role').value = p.role;
+            document.getElementById('person-unit').value = p.unitId;
+            toggleModal('person-modal');
+        }
+
+        function showPersonDetail(id) {
+            const p = db.people.find(x => x.id === id);
+            const unitName = db.units.find(u => u.id === p.unitId)?.name || '-';
+            
+            document.getElementById('detail-person-name').innerText = p.name;
+            document.getElementById('detail-person-role').innerText = p.role;
+            document.getElementById('detail-person-unit').innerText = unitName;
+
+            const tasksList = document.getElementById('person-tasks-list');
+            tasksList.innerHTML = '';
+            
+            const userTasks = db.tasks.filter(t => t.assigneeId === id);
+            if(userTasks.length === 0) {
+                tasksList.innerHTML = '<p class="text-slate-400 text-sm">لا توجد مهام مسندة</p>';
+            } else {
+                userTasks.forEach(t => {
+                    let statusColor = t.status === 'completed' ? 'green' : (t.status === 'late' ? 'red' : 'orange');
+                    let statusText = t.status === 'completed' ? 'مكتملة' : (t.status === 'late' ? 'متأخرة' : 'قيد الانتظار');
+                    
+                    tasksList.innerHTML += `
+                        <div class="flex justify-between items-center p-3 bg-slate-50 rounded border border-slate-100">
+                            <div>
+                                <div class="font-bold text-slate-800 text-sm">${t.name}</div>
+                                <div class="text-xs text-slate-500">${t.desc}</div>
+                            </div>
+                            <span class="text-xs font-bold text-${statusColor}-600 bg-${statusColor}-50 px-2 py-1 rounded">${statusText}</span>
+                        </div>
+                    `;
+                });
+            }
+            toggleModal('person-detail-modal');
+        }
+
+        // --- TASKS LOGIC ---
+        function renderTasks() {
+            const tbody = document.getElementById('tasks-table-body');
+            tbody.innerHTML = '';
+            
+            let counts = { completed: 0, waiting: 0, late: 0 };
+
+            db.tasks.forEach(t => {
+                counts[t.status]++;
+                const unitName = db.units.find(u => u.id === t.unitId)?.name || '-';
+                const assigneeName = db.people.find(p => p.id === t.assigneeId)?.name || '-';
+                
+                let statusBadge = '';
+                if(t.status === 'completed') statusBadge = '<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs">مكتملة</span>';
+                else if(t.status === 'late') statusBadge = '<span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs">متأخرة</span>';
+                else statusBadge = '<span class="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">قيد الانتظار</span>';
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="font-medium">${t.name}</td>
+                        <td>${unitName}</td>
+                        <td>${assigneeName}</td>
+                        <td class="text-slate-500 text-xs">${t.dueDate}</td>
+                        <td>${statusBadge}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('count-completed-tasks').innerText = counts.completed;
+            document.getElementById('count-waiting-tasks').innerText = counts.waiting;
+            document.getElementById('count-late-tasks').innerText = counts.late;
+        }
+
+        function openAddTaskModal() {
+            document.getElementById('task-name').value = '';
+            document.getElementById('task-desc').value = '';
+            document.getElementById('task-date').value = '';
+            document.getElementById('task-unit').value = '';
+            document.getElementById('task-assignee').innerHTML = '<option value="">اختر موظفاً</option>';
+            toggleModal('task-modal');
+        }
+
+        function updateTaskAssigneeDropdown() {
+            const unitId = document.getElementById('task-unit').value;
+            const assigneeSelect = document.getElementById('task-assignee');
+            assigneeSelect.innerHTML = '<option value="">اختر موظفاً</option>';
+            
+            if(unitId) {
+                const employees = db.people.filter(p => p.unitId === unitId);
+                employees.forEach(p => {
+                    assigneeSelect.innerHTML += `<option value="${p.id}">${p.name}</option>`;
+                });
+            }
+        }
+
+        function saveTask() {
+            const name = document.getElementById('task-name').value;
+            const desc = document.getElementById('task-desc').value;
+            const date = document.getElementById('task-date').value;
+            const unitId = document.getElementById('task-unit').value;
+            const assigneeId = document.getElementById('task-assignee').value;
+
+            if(!name || !unitId || !assigneeId) return alert('يرجى ملء كافة البيانات');
+
+            const newId = Math.max(...db.tasks.map(t => t.id), 0) + 1;
+            
+            db.tasks.push({
+                id: newId,
+                name,
+                desc,
+                dueDate: date,
+                unitId,
+                assigneeId: parseInt(assigneeId),
+                status: 'waiting' // Default
+            });
+
+            addNotification('task', `تم إسناد مهمة جديدة: ${name} إلى ${db.people.find(p=>p.id==assigneeId).name}`, 'orange', 'fa-tasks');
+
+            renderTasks();
+            toggleModal('task-modal');
+        }
+
+        // --- KPI & CRITERIA (Existing Logic) ---
+        function renderCriteria() {
+            const grid = document.getElementById('criteria-grid');
+            grid.innerHTML = '';
+            db.criteria.forEach(crit => {
+                const kpiCount = db.kpis.filter(k => k.criterionId === crit.id).length;
+                grid.innerHTML += `
+                    <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow p-5 cursor-pointer relative group" onclick="showCriterionDetail(${crit.id})">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold text-slate-400">${crit.code}</span>
+                            <span class="bg-${crit.color}-50 text-${crit.color}-600 text-xs font-bold px-2 py-1 rounded">${crit.type}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">${crit.name}</h3>
+                        <p class="text-sm text-slate-500 mb-4 line-clamp-2 h-10">${crit.desc}</p>
+                        <div class="flex items-center gap-4 text-xs text-slate-400 border-t border-slate-50 pt-3">
+                            <span><i class="fa-solid fa-chart-pie ml-1"></i> ${kpiCount} مؤشرات</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function showCriterionDetail(id) {
+            const crit = db.criteria.find(c => c.id === id);
+            const relatedKpis = db.kpis.filter(k => k.criterionId === id);
+            
+            document.getElementById('detail-criterion-name').innerText = crit.name;
+            document.getElementById('detail-criterion-desc').innerText = crit.desc;
+            document.getElementById('detail-kpi-count').innerText = relatedKpis.length + ' مؤشر';
+
+            const tbody = document.getElementById('detail-kpis-table-body');
+            tbody.innerHTML = '';
+            
+            relatedKpis.forEach(kpi => {
+                const lastVal = kpi.history.length > 0 ? kpi.history[kpi.history.length-1].result : '-';
+                const respUnitName = db.units.find(u => u.id === kpi.respUnit)?.name || kpi.respUnit;
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50 cursor-pointer" onclick="goToKPIData(${kpi.id})">
+                        <td class="font-bold text-slate-600">${kpi.code}</td>
+                        <td class="font-medium text-slate-800">${kpi.name}</td>
+                        <td class="text-slate-500 text-xs">${respUnitName}</td>
+                        <td class="text-slate-500">${kpi.type === 'strategic' ? 'إستراتيجي' : 'تشغيلي'}</td>
+                        <td><span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded">نشط (${lastVal})</span></td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('criteria-list-view').classList.add('hidden');
+            document.getElementById('criteria-detail-view').classList.remove('hidden');
+        }
+
+        function showCriteriaList() {
+            document.getElementById('criteria-detail-view').classList.add('hidden');
+            document.getElementById('criteria-list-view').classList.remove('hidden');
+        }
+
+        function renderFilters() {
+            const criteriaSelect = document.getElementById('kpi-filter-criterion');
+            criteriaSelect.innerHTML = '<option value="all">كل المعايير</option>';
+            db.criteria.forEach(c => {
+                criteriaSelect.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+            });
+        }
+
+        function renderKPIs() {
+            const grid = document.getElementById('kpi-grid');
+            const search = document.getElementById('kpi-search').value.toLowerCase();
+            const filterType = document.getElementById('kpi-filter-type').value;
+            const filterCrit = document.getElementById('kpi-filter-criterion').value;
+            const filterUnit = document.getElementById('kpi-filter-unit').value;
+            const filterRespUnit = document.getElementById('kpi-filter-resp-unit').value;
+
+            const filtered = db.kpis.filter(k => {
+                const matchesSearch = k.name.toLowerCase().includes(search) || k.code.toLowerCase().includes(search);
+                const matchesType = filterType === 'all' || k.type === filterType;
+                const matchesCrit = filterCrit === 'all' || k.criterionId == filterCrit;
+                const matchesUnit = filterUnit === 'all' || k.unit === filterUnit;
+                const matchesRespUnit = filterRespUnit === 'all' || k.respUnit === filterRespUnit;
+                return matchesSearch && matchesType && matchesCrit && matchesUnit && matchesRespUnit;
+            });
+
+            grid.innerHTML = '';
+            filtered.forEach(kpi => {
+                const lastHistory = kpi.history.length > 0 ? kpi.history[kpi.history.length-1] : null;
+                const lastResult = lastHistory ? lastHistory.result : '-';
+                const lastTarget = lastHistory ? lastHistory.target : '-';
+                
+                grid.innerHTML += `
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow cursor-pointer" onclick="openKPIDataEntry(${kpi.id})">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="h-10 w-10 rounded-lg bg-slate-50 flex items-center justify-center text-slate-600 font-bold border border-slate-200">${kpi.history.length}</div>
+                            <span class="bg-slate-100 text-slate-500 text-[10px] px-2 py-1 rounded border">${kpi.code}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 mb-1 line-clamp-2" title="${kpi.name}">${kpi.name}</h3>
+                        <div class="flex justify-between text-xs mt-3">
+                            <span class="text-slate-500">الفعلي: <b class="text-primary-600">${lastResult}</b> ${kpi.unit}</span>
+                            <span class="text-slate-400">المستهدف: ${lastTarget}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterKPIs() { renderKPIs(); }
+
+        function openAddKPIModal() {
+            const select = document.getElementById('new-kpi-criterion');
+            select.innerHTML = '';
+            db.criteria.forEach(c => select.innerHTML += `<option value="${c.id}">${c.name}</option>`);
+            // Also populate units
+            const unitSelect = document.getElementById('new-kpi-resp-unit');
+            unitSelect.innerHTML = db.units.map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+            
+            toggleModal('kpi-modal');
+        }
+
+        function saveNewKPI() {
+            const name = document.getElementById('new-kpi-name').value;
+            const code = document.getElementById('new-kpi-code').value;
+            const critId = document.getElementById('new-kpi-criterion').value;
+            const respUnit = document.getElementById('new-kpi-resp-unit').value;
+            const type = document.getElementById('new-kpi-type').value;
+            const unit = document.getElementById('new-kpi-unit').value;
+            const formula = document.getElementById('new-kpi-formula').value;
+
+            if(!name || !code) return alert('بيانات ناقصة');
+
+            const newId = Math.max(...db.kpis.map(k => k.id)) + 1;
+            db.kpis.push({
+                id: newId, criterionId: parseInt(critId), code, name, type, unit, respUnit, formula,
+                variables: ['value'], history: []
+            });
+            
+            addNotification('info', `تم إضافة مؤشر جديد: ${name}`, 'purple', 'fa-chart-line');
+            renderKPIs();
+            renderUnits(); // Update counts
+            toggleModal('kpi-modal');
+        }
+
+        let currentActiveKpiId = null;
+        function openKPIDataEntry(id) {
+            currentActiveKpiId = id;
+            const kpi = db.kpis.find(k => k.id === id);
+            const respUnitName = db.units.find(u => u.id === kpi.respUnit)?.name || kpi.respUnit;
+
+            document.getElementById('data-kpi-name').innerText = kpi.name;
+            document.getElementById('data-kpi-resp').innerText = respUnitName;
+            
+            // Build form
+            const formContainer = document.getElementById('data-entry-form');
+            formContainer.innerHTML = `
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="block text-xs font-bold text-slate-500 mb-1">السنة</label><input type="text" id="input-period" class="w-full border rounded text-sm p-2" value="2025"></div>
+                    <div><label class="block text-xs font-bold text-slate-500 mb-1">المستهدف</label><input type="number" id="input-target" class="w-full border rounded text-sm p-2"></div>
+                </div>
+                <div><label class="block text-xs font-bold text-slate-500 mb-1">القيمة الفعلية</label><input type="number" id="var-value" class="w-full border rounded text-sm p-2" oninput="document.getElementById('calculated-result').innerText = this.value"></div>
+            `;
+            
+            renderKPIHistory(kpi);
+            document.getElementById('kpi-list-view').classList.add('hidden');
+            document.getElementById('kpi-data-view').classList.remove('hidden');
+        }
+
+        function showKPIList() {
+            document.getElementById('kpi-data-view').classList.add('hidden');
+            document.getElementById('kpi-list-view').classList.remove('hidden');
+        }
+
+        function goToKPIData(id) {
+            switchTab('kpis', document.querySelector('[onclick="switchTab(\'kpis\', this)"]'));
+            openKPIDataEntry(id);
+        }
+
+        function saveKPIData() {
+            const kpi = db.kpis.find(k => k.id === currentActiveKpiId);
+            const period = document.getElementById('input-period').value;
+            const target = document.getElementById('input-target').value;
+            const val = document.getElementById('var-value').value;
+
+            if(!val) return alert('أدخل القيمة');
+
+            kpi.history.push({
+                period: period,
+                target: target || '-',
+                inputs: {value: val},
+                result: parseFloat(val)
+            });
+
+            addNotification('info', `تم تحديث بيانات المؤشر: ${kpi.code}`, 'blue', 'fa-database');
+            renderKPIHistory(kpi);
+            renderDataView(); // Update data tab table
+        }
+
+        function renderKPIHistory(kpi) {
+            const tbody = document.getElementById('kpi-history-body');
+            tbody.innerHTML = '';
+            [...kpi.history].reverse().forEach(h => {
+                tbody.innerHTML += `<tr><td class="font-medium">${h.period}</td><td class="text-xs text-slate-500">الآن</td><td class="text-xs text-slate-500">مباشر</td><td class="font-bold text-primary-600">${h.result}</td><td class="text-slate-400">${h.target}</td></tr>`;
+            });
+        }
+
+    </script>
+</body>
+</html>
