@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sprint-by-Sprint Delivery Plan — 3-Month MLP Implementation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #020617;
+    --card: #020617;
+    --fg: #e5e7eb;
+    --muted: #94a3b8;
+    --accent: #22c55e;
+    --accent2: #38bdf8;
+    --border: #1e293b;
+    --danger: #fb7185;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #1e293b 0, #020617 50%, #000 100%);
+    color:var(--fg);
+    line-height:1.6;
+    padding-bottom:40px;
+  }
+  header {
+    position:sticky;
+    top:0;
+    z-index:20;
+    padding:14px 20px;
+    border-bottom:1px solid var(--border);
+    background:rgba(2,6,23,0.92);
+    backdrop-filter: blur(12px);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  header h1 {
+    margin:0;
+    font-size:1.15rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  header .subtitle {
+    font-size:.82rem;
+    color:var(--muted);
+  }
+  .badge {
+    margin-left:auto;
+    font-size:.75rem;
+    border-radius:999px;
+    border:1px solid var(--border);
+    padding:5px 10px;
+    color:var(--muted);
+  }
+  main {
+    max-width:1150px;
+    margin:24px auto;
+    padding:0 18px;
+  }
+  h2 {
+    margin:24px 0 6px;
+    font-size:1.05rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  p.lead {
+    margin:0 0 12px;
+    font-size:.88rem;
+    color:var(--muted);
+  }
+
+  .sprint-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:18px;
+  }
+  .sprint-card {
+    border-radius:18px;
+    border:1px solid var(--border);
+    background:
+      radial-gradient(circle at top left, rgba(34,197,94,0.16), transparent 55%),
+      radial-gradient(circle at bottom right, rgba(59,130,246,0.16), transparent 55%),
+      var(--card);
+    padding:16px 16px 18px;
+    box-shadow:0 22px 45px rgba(0,0,0,0.55);
+  }
+  .sprint-header {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .sprint-title {
+    font-size:.95rem;
+    font-weight:600;
+  }
+  .sprint-chip {
+    font-size:.74rem;
+    padding:3px 9px;
+    border-radius:999px;
+    border:1px solid rgba(148,163,184,0.6);
+    color:var(--muted);
+    background:rgba(15,23,42,0.9);
+  }
+  .sprint-meta {
+    font-size:.8rem;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+
+  .section-label {
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--muted);
+    margin-top:8px;
+  }
+  ul {
+    margin:4px 0 6px 16px;
+    padding:0;
+    font-size:.82rem;
+  }
+  li { margin:3px 0; }
+
+  .goal {
+    font-size:.85rem;
+    margin:0 0 4px;
+    color:#e5e7eb;
+  }
+
+  .kpi-row {
+    display:flex;
+    justify-content:space-between;
+    font-size:.78rem;
+    color:var(--muted);
+    margin-top:6px;
+    padding-top:6px;
+    border-top:1px dashed rgba(148,163,184,0.35);
+  }
+  .kpi-row span.value {
+    color:var(--accent2);
+    font-weight:500;
+  }
+
+  .risk {
+    display:flex;
+    align-items:flex-start;
+    gap:6px;
+    font-size:.78rem;
+    color:var(--muted);
+  }
+  .risk span.dot {
+    width:7px;
+    height:7px;
+    border-radius:999px;
+    margin-top:6px;
+    background:var(--danger);
+  }
+
+  .legend {
+    margin-top:18px;
+    font-size:.78rem;
+    color:var(--muted);
+    border-radius:10px;
+    border:1px dashed var(--border);
+    padding:8px 10px;
+    background:rgba(15,23,42,0.92);
+  }
+
+  .timeline {
+    margin-top:24px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    padding:12px 16px 14px;
+    background:radial-gradient(circle at top left, rgba(56,189,248,0.16), transparent 60%), #020617;
+    font-size:.8rem;
+  }
+  .timeline-row {
+    display:flex;
+    gap:8px;
+    margin-bottom:6px;
+  }
+  .timeline-row .dot {
+    width:8px;
+    height:8px;
+    border-radius:999px;
+    margin-top:5px;
+    background:var(--accent);
+  }
+  .timeline-row strong {
+    color:#e5e7eb;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>3-Month Sprint Plan</h1>
+    <div class="subtitle">Six 2-Week Sprints to Deliver the Governance & Excellence Platform MLP</div>
+  </div>
+  <span class="badge">Horizon: 12 weeks</span>
+</header>
+
+<main>
+
+<section>
+  <h2>Overview</h2>
+  <p class="lead">
+    The delivery is organized into six two-week sprints. Each sprint ends with a demonstrable increment:
+    a working slice that the Product Owner can review against acceptance criteria.
+  </p>
+</section>
+
+<section>
+  <h2>Sprint-by-Sprint Breakdown</h2>
+
+  <div class="sprint-grid">
+
+    <!-- SPRINT 1 -->
+    <article class="sprint-card">
+      <div class="sprint-header">
+        <div class="sprint-title">Sprint 1 — Foundations & ERD</div>
+        <span class="sprint-chip">Weeks 1–2</span>
+      </div>
+      <div class="sprint-meta">
+        Theme: <strong>Architecture, data model, and initial scaffolding.</strong>
+      </div>
+
+      <div class="section-label">Sprint Goal</div>
+      <p class="goal">
+        Have a running skeleton of the platform with the core database schema in place and basic APIs probing the ERD.
+      </p>
+
+      <div class="section-label">Scope</div>
+      <ul>
+        <li>Finalize high-level architecture (stack, deployment model, environments).</li>
+        <li>Set up backend & frontend repositories with CI/CD pipelines.</li>
+        <li>Implement database schema for:
+          <ul>
+            <li>Criterion, Capability, Metric, Target, Observation, Evidence.</li>
+            <li>Ent + OrgUnit/Service, RBAC tables (Role, Permission, RoleBind, Scope).</li>
+          </ul>
+        </li>
+        <li>Create initial REST skeleton: health check, basic lookup endpoints.</li>
+        <li>Draft and prioritize product backlog (epics & key user stories for Sprints 1–3).</li>
+      </ul>
+
+      <div class="section-label">Key Deliverables</div>
+      <ul>
+        <li>Running staging environment with automated deploy from main branch.</li>
+        <li>Executed DB migrations that reflect the agreed ERD.</li>
+        <li>Initial API documentation (OpenAPI/Swagger stub).</li>
+        <li>Agreed Definition of Done and coding standards.</li>
+      </ul>
+
+      <div class="section-label">Risks & Mitigation</div>
+      <div class="risk">
+        <span class="dot"></span>
+        <span><strong>Risk:</strong> Unclear ERD details.<br />
+              <strong>Mitigation:</strong> Short daily sync between PO and Tech Lead; if unsure, implement minimal version with extension hooks.</span>
+      </div>
+
+      <div class="kpi-row">
+        <span>Demo Checkpoint</span>
+        <span class="value">DB ready + sample API calls returning data</span>
+      </div>
+    </article>
+
+    <!-- SPRINT 2 -->
+    <article class="sprint-card">
+      <div class="sprint-header">
+        <div class="sprint-title">Sprint 2 — Criteria & Capabilities</div>
+        <span class="sprint-chip">Weeks 3–4</span>
+      </div>
+      <div class="sprint-meta">
+        Theme: <strong>Criterion & Capability management with basic UI.</strong>
+      </div>
+
+      <div class="section-label">Sprint Goal</div>
+      <p class="goal">
+        Enable Quality Officers to manage the 10 official criteria and their capabilities end-to-end via UI and APIs.
+      </p>
+
+      <div class="section-label">Scope</div>
+      <ul>
+        <li>Implement CRUD APIs for Criterion and Capability with validation.</li>
+        <li>Admin/Quality Officer UI screens:
+          <ul>
+            <li>Create/edit criteria (AR/EN, weight, maturity, owner, validity).</li>
+            <li>Create/edit capabilities under each criterion.</li>
+            <li>Tree/hierarchy view for criteria & capabilities.</li>
+          </ul>
+        </li>
+        <li>Seed the system with the actual 10 criteria based on the official guide.</li>
+        <li>Introduce simple RBAC checks (e.g., only QO/Admin can modify structure).</li>
+      </ul>
+
+      <div class="section-label">Key Deliverables</div>
+      <ul>
+        <li>Persistent criterion/capability structure matching faculty governance model.</li>
+        <li>First fully functional UI module (Criteria & Capabilities).</li>
+        <li>Unit tests for core CRUD services.</li>
+      </ul>
+
+      <div class="section-label">Risks & Mitigation</div>
+      <div class="risk">
+        <span class="dot"></span>
+        <span><strong>Risk:</strong> Late decisions on weights/owners for criteria.<br />
+              <strong>Mitigation:</strong> Support default values; mark fields easily editable later while maintaining audit logs.</span>
+      </div>
+
+      <div class="kpi-row">
+        <span>Demo Checkpoint</span>
+        <span class="value">All 10 criteria + capabilities browsable in UI</span>
+      </div>
+    </article>
+
+    <!-- SPRINT 3 -->
+    <article class="sprint-card">
+      <div class="sprint-header">
+        <div class="sprint-title">Sprint 3 — Metrics, Targets & Evidence Spine</div>
+        <span class="sprint-chip">Weeks 5–6</span>
+      </div>
+      <div class="sprint-meta">
+        Theme: <strong>KPI definition and evidence repository core.</strong>
+      </div>
+
+      <div class="section-label">Sprint Goal</div>
+      <p class="goal">
+        Allow users to define metrics, link them to capabilities, set targets, and upload evidence linked to the governance structure.
+      </p>
+
+      <div class="section-label">Scope</div>
+      <ul>
+        <li>Implement CRUD APIs & UI for Metrics:
+          <ul>
+            <li>Metadata (code, name AR/EN, definition AR/EN, unit, frequency, formula, trend).</li>
+            <li>Dimensions schema (JSON) and validation rules.</li>
+          </ul>
+        </li>
+        <li>Link metrics to capabilities (primary + supporting via MetricCapability).</li>
+        <li>Targets:
+          <ul>
+            <li>Define per-period targets with tolerance ranges.</li>
+          </ul>
+        </li>
+        <li>Evidence repository:
+          <ul>
+            <li>File upload (local storage) with metadata and SHA-256 hashing.</li>
+            <li>Link evidence to Criterion, Capability, Metric and/or Observation.</li>
+          </ul>
+        </li>
+        <li>Simple evidence browser UI with filters by criterion & type.</li>
+      </ul>
+
+      <div class="section-label">Key Deliverables</div>
+      <ul>
+        <li>Initial library of metrics and targets aligned with selected pilot programs.</li>
+        <li>Evidence storage and retrieval with integrity hashing.</li>
+        <li>Basic UX for navigating from a criterion/capability to its metrics & evidence.</li>
+      </ul>
+
+      <div class="section-label">Risks & Mitigation</div>
+      <div class="risk">
+        <span class="dot"></span>
+        <span><strong>Risk:</strong> Unclear metric definitions from stakeholders.<br />
+              <strong>Mitigation:</strong> Start with a small curated set; define a “draft” status for metrics to allow refinement later without blocking development.</span>
+      </div>
+
+      <div class="kpi-row">
+        <span>Demo Checkpoint</span>
+        <span class="value">Metric + target + evidence flow working</span>
+      </div>
+    </article>
+
+    <!-- SPRINT 4 -->
+    <article class="sprint-card">
+      <div class="sprint-header">
+        <div class="sprint-title">Sprint 4 — Observations & Approval Workflows</div>
+        <span class="sprint-chip">Weeks 7–8</span>
+      </div>
+      <div class="sprint-meta">
+        Theme: <strong>Data entry, validation, and approval of KPI values.</strong>
+      </div>
+
+      <div class="section-label">Sprint Goal</div>
+      <p class="goal">
+        Enable data stewards to submit KPI observations and reviewers to approve them through a configurable workflow.
+      </p>
+
+      <div class="section-label">Scope</div>
+      <ul>
+        <li>Observation module:
+          <ul>
+            <li>Create Draft observations with period, value, dimensions, source, raw payload.</li>
+            <li>Validate dimensions against metric schema; enforce uniqueness (metric, period, dimensions).</li>
+          </ul>
+        </li>
+        <li>Workflow engine (lightweight):
+          <ul>
+            <li>States: Draft → Submitted → Approved / Rejected.</li>
+            <li>Track workflow history (who, when, what action, comment).</li>
+          </ul>
+        </li>
+        <li>Reviewer inbox:
+          <ul>
+            <li>List of items pending approval (Observations and Evidence).</li>
+          </ul>
+        </li>
+        <li>Update evidence workflow to use the same engine (submitted, approved, rejected).</li>
+        <li>Audit log for all state transitions.</li>
+      </ul>
+
+      <div class="section-label">Key Deliverables</div>
+      <ul>
+        <li>End-to-end flow: Data Steward enters observation → Reviewer approves → Dashboard can show approved data.</li>
+        <li>Single consolidated “Approvals” view.</li>
+        <li>Documented workflow configuration model for future extension.</li>
+      </ul>
+
+      <div class="section-label">Risks & Mitigation</div>
+      <div class="risk">
+        <span class="dot"></span>
+        <span><strong>Risk:</strong> Over-engineering workflow features.<br />
+              <strong>Mitigation:</strong> Strictly limit to one simple generic workflow with fixed states for MLP; advanced branching left for later releases.</span>
+      </div>
+
+      <div class="kpi-row">
+        <span>Demo Checkpoint</span>
+        <span class="value">Approvals working for at least 3 pilot KPIs</span>
+      </div>
+    </article>
+
+    <!-- SPRINT 5 -->
+    <article class="sprint-card">
+      <div class="sprint-header">
+        <div class="sprint-title">Sprint 5 — Dashboards, Drive Integration & Reports</div>
+        <span class="sprint-chip">Weeks 9–10</span>
+      </div>
+      <div class="sprint-meta">
+        Theme: <strong>Visual insights and external storage connections.</strong>
+      </div>
+
+      <div class="section-label">Sprint Goal</div>
+      <p class="goal">
+        Provide meaningful dashboards for the ten criteria and initial integration with cloud storage and exports.
+      </p>
+
+      <div class="section-label">Scope</div>
+      <ul>
+        <li>Ten-Criteria dashboard:
+          <ul>
+            <li>Per-criterion cards showing overall score, key KPIs, trend, and evidence coverage.</li>
+          </ul>
+        </li>
+        <li>Metric visualizations:
+          <ul>
+            <li>Time-series line chart with target overlay for selected metrics.</li>
+            <li>Heatmap / radar for capabilities vs maturity.</li>
+          </ul>
+        </li>
+        <li>OneDrive/Google Drive integration:
+          <ul>
+            <li>OAuth2 connect/disconnect for user accounts.</li>
+            <li>Pick file from Drive as evidence (store id, name, mime-type, link; compute hash where feasible).</li>
+          </ul>
+        </li>
+        <li>Export engine:
+          <ul>
+            <li>Generate draft self-study report (EN) as DOCX/PDF for pilot unit.</li>
+            <li>Template structure ready for mirrored Arabic output.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="section-label">Key Deliverables</div>
+      <ul>
+        <li>First version of dean/leadership dashboard for governance overview.</li>
+        <li>Cloud-backed evidence workflow (local or Drive source).</li>
+        <li>At least one working export scenario (pilot self-study section).</li>
+      </ul>
+
+      <div class="section-label">Risks & Mitigation</div>
+      <div class="risk">
+        <span class="dot"></span>
+        <span><strong>Risk:</strong> Complexity in cloud provider APIs (permissions, scopes).<br />
+              <strong>Mitigation:</strong> Start with minimal read-only integration; if delayed, keep local file upload as primary MLP path.</span>
+      </div>
+
+      <div class="kpi-row">
+        <span>Demo Checkpoint</span>
+        <span class="value">Leadership dashboard + example export delivered</span>
+      </div>
+    </article>
+
+    <!-- SPRINT 6 -->
+    <article class="sprint-card">
+      <div class="sprint-header">
+        <div class="sprint-title">Sprint 6 — Bilingual UX, QA & Go-Live</div>
+        <span class="sprint-chip">Weeks 11–12</span>
+      </div>
+      <div class="sprint-meta">
+        Theme: <strong>Hardening, Arabic/English UX and rollout.</strong>
+      </div>
+
+      <div class="section-label">Sprint Goal</div>
+      <p class="goal">
+        Deliver a stable, bilingual production system adopted by at least one faculty unit with real data and evidence.
+      </p>
+
+      <div class="section-label">Scope</div>
+      <ul>
+        <li>Bilingual UX:
+          <ul>
+            <li>Language toggle (AR/EN) and correct RTL/LTR behavior.</li>
+            <li>Finalize translations and terminology alignment in both languages.</li>
+          </ul>
+        </li>
+        <li>Testing & Quality:
+          <ul>
+            <li>Unit tests for critical business logic (metrics, observations, workflows, evidence).</li>
+            <li>Integration/E2E tests for typical user journeys (QO, DS, Reviewer).</li>
+            <li>Performance checks on key APIs.</li>
+          </ul>
+        </li>
+        <li>User Acceptance Testing (UAT):
+          <ul>
+            <li>Run UAT with selected pilot department and program.</li>
+            <li>Fix critical defects; document known limitations.</li>
+          </ul>
+        </li>
+        <li>Production rollout:
+          <ul>
+            <li>Provision production environment, including backups and monitoring.</li>
+            <li>Run go-live checklist and handover documentation.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="section-label">Key Deliverables</div>
+      <ul>
+        <li>Production instance up and running with at least one real unit onboarded.</li>
+        <li>Short user guide and quick reference sheets (AR & EN) for main roles.</li>
+        <li>Post-go-live support plan for the first 4–6 weeks.</li>
+      </ul>
+
+      <div class="section-label">Risks & Mitigation</div>
+      <div class="risk">
+        <span class="dot"></span>
+        <span><strong>Risk:</strong> Too many last-minute change requests from stakeholders.<br />
+              <strong>Mitigation:</strong> Freeze MLP scope at start of Sprint 6; move new ideas to a “Phase 2” backlog.</span>
+      </div>
+
+      <div class="kpi-row">
+        <span>Demo Checkpoint</span>
+        <span class="value">Live demo on production with real evidence & KPIs</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="timeline">
+  <div class="timeline-row">
+    <div class="dot"></div>
+    <div><strong>Sprint 1 (Weeks 1–2)</strong> — Foundations & ERD ready, CI/CD in place.</div>
+  </div>
+  <div class="timeline-row">
+    <div class="dot"></div>
+    <div><strong>Sprint 2 (Weeks 3–4)</strong> — Criteria & capabilities fully manageable via UI/API.</div>
+  </div>
+  <div class="timeline-row">
+    <div class="dot"></div>
+    <div><strong>Sprint 3 (Weeks 5–6)</strong> — Metrics, targets, and evidence spine operational.</div>
+  </div>
+  <div class="timeline-row">
+    <div class="dot"></div>
+    <div><strong>Sprint 4 (Weeks 7–8)</strong> — Observations and approval workflows live.</div>
+  </div>
+  <div class="timeline-row">
+    <div class="dot"></div>
+    <div><strong>Sprint 5 (Weeks 9–10)</strong> — Ten-criteria dashboard, Drive integration & exports.</div>
+  </div>
+  <div class="timeline-row">
+    <div class="dot"></div>
+    <div><strong>Sprint 6 (Weeks 11–12)</strong> — Bilingual UX, QA, UAT, and production go-live.</div>
+  </div>
+</section>
+
+<div class="legend">
+  <strong>Notes for Execution:</strong> This plan assumes one integrated team working across all sprints.
+  Backlog items may be refined during sprint planning, but the sprint goals should remain stable to
+  protect the 3-month MLP deadline.
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>90-Day Implementation Plan — Governance & Excellence Platform (MLP)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #0b1120;
+      --fg: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-soft: rgba(34,197,94,0.08);
+      --border: #1e293b;
+      --chip-bg: #020617;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 50%, #000 100%);
+      color:var(--fg);
+      line-height:1.6;
+    }
+    header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      padding:12px 20px;
+      backdrop-filter: blur(12px);
+      background: rgba(2,6,23,0.90);
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    header h1 {
+      font-size:1.1rem;
+      margin:0;
+      letter-spacing:0.04em;
+      text-transform:uppercase;
+      color:var(--accent);
+    }
+    header .subtitle {
+      font-size:.8rem;
+      color:var(--muted);
+    }
+    .pill {
+      margin-left:auto;
+      font-size:.75rem;
+      border-radius:999px;
+      border:1px solid var(--border);
+      padding:5px 10px;
+      color:var(--muted);
+      background:rgba(15,23,42,0.9);
+    }
+    main {
+      max-width:1100px;
+      margin:24px auto 40px;
+      padding:0 16px 40px;
+    }
+    .hero {
+      border-radius:16px;
+      padding:20px 18px;
+      background:linear-gradient(135deg, rgba(34,197,94,0.12), rgba(37,99,235,0.05));
+      border:1px solid rgba(34,197,94,0.25);
+      box-shadow:0 18px 45px rgba(15,23,42,0.9);
+      display:grid;
+      grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+      gap:16px;
+    }
+    @media (max-width:800px){
+      .hero { grid-template-columns:1fr; }
+    }
+    .hero h2 {
+      margin:0 0 6px;
+      font-size:1.3rem;
+    }
+    .hero p {
+      margin:0;
+      font-size:.9rem;
+      color:var(--muted);
+    }
+    .tags {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:8px;
+    }
+    .tag {
+      font-size:.72rem;
+      border-radius:999px;
+      padding:3px 10px;
+      border:1px solid rgba(148,163,184,0.4);
+      background:rgba(15,23,42,0.9);
+      color:var(--muted);
+    }
+    .hero-metrics {
+      display:grid;
+      gap:6px;
+      font-size:.8rem;
+    }
+    .hero-metrics-row {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:4px 8px;
+      border-radius:10px;
+      background:rgba(15,23,42,0.85);
+      border:1px solid rgba(30,64,175,0.7);
+    }
+    .hero-metrics-row span.label { color:var(--muted); }
+    .hero-metrics-row span.value { color:var(--accent); font-weight:500; }
+
+    h2.section-title {
+      margin-top:28px;
+      margin-bottom:6px;
+      font-size:1.1rem;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      color:#e2e8f0;
+    }
+    p.section-lead {
+      margin-top:0;
+      margin-bottom:10px;
+      font-size:.9rem;
+      color:var(--muted);
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+      gap:16px;
+    }
+    .card {
+      border-radius:16px;
+      background:radial-gradient(circle at top left, rgba(15,118,110,0.2), #020617 55%);
+      border:1px solid rgba(51,65,85,0.9);
+      padding:14px 14px 16px;
+      box-shadow:0 18px 45px rgba(15,23,42,0.9);
+    }
+    .card h3 {
+      margin:0 0 4px;
+      font-size:.98rem;
+      color:#e5e7eb;
+    }
+    .card .meta {
+      font-size:.78rem;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+    .kpi-row {
+      display:flex;
+      justify-content:space-between;
+      gap:6px;
+      font-size:.8rem;
+      margin-bottom:4px;
+    }
+    .kpi-label { color:var(--muted); }
+    .kpi-value { color:var(--accent); }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      margin-top:8px;
+      font-size:.8rem;
+    }
+    th, td {
+      border:1px solid rgba(31,41,55,0.9);
+      padding:6px 8px;
+      text-align:left;
+    }
+    th {
+      background:rgba(15,23,42,0.9);
+      color:#e5e7eb;
+      font-weight:500;
+    }
+    tr:nth-child(even) td {
+      background:rgba(15,23,42,0.5);
+    }
+
+    .phase-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:3px 10px;
+      border-radius:999px;
+      background:var(--chip-bg);
+      border:1px solid var(--border);
+      font-size:.75rem;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    .phase-chip span.bullet {
+      width:7px;
+      height:7px;
+      border-radius:999px;
+      background:var(--accent);
+    }
+
+    ul {
+      margin:4px 0 6px 18px;
+      padding:0;
+      font-size:.82rem;
+      color:var(--fg);
+    }
+    ul li { margin:2px 0; }
+    .muted-list li { color:var(--muted); }
+
+    .timeline {
+      border-radius:16px;
+      padding:14px 14px 14px 18px;
+      background:radial-gradient(circle at top left, rgba(34,197,94,0.18), #020617 60%);
+      border:1px dashed rgba(34,197,94,0.7);
+      margin-top:10px;
+      font-size:.8rem;
+    }
+    .timeline-row {
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      margin-bottom:6px;
+    }
+    .timeline-row .dot {
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--accent);
+      margin-top:6px;
+    }
+    .timeline-row .content strong { color:#e5e7eb; }
+
+    .footer-note {
+      margin-top:20px;
+      font-size:.78rem;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      padding-top:10px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>90-Day Implementation Plan</h1>
+    <div class="subtitle">Governance & Excellence Platform (Criterion → Capability → Metric → Observation → Evidence)</div>
+  </div>
+  <span class="pill">Max Duration: 3 Months</span>
+</header>
+
+<main>
+  <!-- HERO SUMMARY -->
+  <section class="hero">
+    <div>
+      <h2>Objective</h2>
+      <p>
+        Deliver a production-ready <strong>Minimum Lovable Product (MLP)</strong> for the Governance & Excellence Platform
+        implementing the designed ERD, KPI spine, evidence repository, workflows, and ten-criteria governance model,
+        in no more than <strong>three calendar months</strong>.
+      </p>
+      <div class="tags">
+        <span class="tag">ERD-Driven Design</span>
+        <span class="tag">KPIs & Observations</span>
+        <span class="tag">Evidence & Workflows</span>
+        <span class="tag">RBAC with Scope</span>
+        <span class="tag">Bilingual AR/EN</span>
+      </div>
+    </div>
+    <div class="hero-metrics">
+      <div class="hero-metrics-row">
+        <span class="label">Timeline</span>
+        <span class="value">12 weeks (6 sprints × 2 weeks)</span>
+      </div>
+      <div class="hero-metrics-row">
+        <span class="label">Core Modules</span>
+        <span class="value">Criteria, Capabilities, Metrics, Observations, Evidence</span>
+      </div>
+      <div class="hero-metrics-row">
+        <span class="label">Primary Stakeholders</span>
+        <span class="value">Dean, Quality Office, Program Coordinators, Data Stewards</span>
+      </div>
+      <div class="hero-metrics-row">
+        <span class="label">Non-Functional Goals</span>
+        <span class="value">&lt; 500 ms API latency, secure, auditable, scalable</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGH LEVEL PHASING -->
+  <section>
+    <h2 class="section-title">1. High-Level Phasing</h2>
+    <p class="section-lead">
+      The work is split into four execution phases that align with a three-month window. Each phase delivers a coherent
+      slice of value that can be demonstrated to stakeholders.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="phase-chip">
+          <span class="bullet"></span>
+          Phase 1 &mdash; Weeks 1–2
+        </div>
+        <h3>Foundation & Architecture</h3>
+        <p class="meta">Establish the technical base, data model, and product backlog.</p>
+        <ul>
+          <li>Confirm scope and success criteria with faculty leadership.</li>
+          <li>Freeze ERD and glossary based on the design reports.</li>
+          <li>Implement core database schema and migrations.</li>
+          <li>Set up repositories, CI/CD, and environment strategy.</li>
+          <li>Finalize prioritized backlog and high-level roadmap.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="phase-chip">
+          <span class="bullet"></span>
+          Phase 2 &mdash; Weeks 3–6
+        </div>
+        <h3>Core Entities & Evidence Spine</h3>
+        <p class="meta">Deliver the central Criterion → Capability → Metric → Observation → Evidence chain.</p>
+        <ul>
+          <li>CRUD for Criteria and Capabilities linked to the ten criteria.</li>
+          <li>Implement Metric, Target, Observation, MetricDep, MetricCapability.</li>
+          <li>Build evidence repository with SHA-256 integrity and metadata.</li>
+          <li>Expose core REST APIs for metrics and observations.</li>
+          <li>Wire basic RBAC with scoped permissions.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="phase-chip">
+          <span class="bullet"></span>
+          Phase 3 &mdash; Weeks 7–9
+        </div>
+        <h3>Workflows, Dashboards & Integrations</h3>
+        <p class="meta">Add approval workflows, analytics, and cloud storage integration.</p>
+        <ul>
+          <li>Implement workflow instances for observations and evidence approvals.</li>
+          <li>Create ten-criteria dashboard with KPI tiles and trends.</li>
+          <li>Implement basic analytics (trends, heatmaps, maturity views).</li>
+          <li>Integrate with OneDrive/Google Drive at the user level.</li>
+          <li>Implement report exports (PDF, DOCX) with bilingual templates.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="phase-chip">
+          <span class="bullet"></span>
+          Phase 4 &mdash; Weeks 10–12
+        </div>
+        <h3>UX Polish, QA & Rollout</h3>
+        <p class="meta">Harden the system, refine the UX, and prepare for institutional rollout.</p>
+        <ul>
+          <li>Bilingual AR/EN frontend with RTL/LTR switching.</li>
+          <li>Systematic QA (unit, integration, end-to-end tests).</li>
+          <li>User acceptance testing with real award/accreditation scenarios.</li>
+          <li>Admin and end-user documentation, training sessions.</li>
+          <li>Production deployment, monitoring, and support plan.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- DETAILED PHASE BREAKDOWN -->
+  <section>
+    <h2 class="section-title">2. Detailed Phase Breakdown</h2>
+    <p class="section-lead">
+      This section describes what must be implemented in each phase to reach a working MLP in three months.
+    </p>
+
+    <h3 style="margin-top:14px;">2.1 Phase 1 &mdash; Foundation &amp; Architecture (Weeks 1–2)</h3>
+    <ul>
+      <li><strong>Scope &amp; Alignment</strong>
+        <ul class="muted-list">
+          <li>Confirm with leadership the list of pilot programs/units that will use the platform in the first release.</li>
+          <li>Define success metrics for the MLP (e.g., number of criteria digitized, number of evidences captured).</li>
+        </ul>
+      </li>
+      <li><strong>Architecture &amp; DevOps</strong>
+        <ul class="muted-list">
+          <li>Select tech stack (e.g., PostgreSQL, Node/Django, React/Vue, containerized deployment).</li>
+          <li>Create repos (backend, frontend, infra) with basic project scaffolding.</li>
+          <li>Configure staging environment, CI/CD pipelines, and automated database migrations.</li>
+        </ul>
+      </li>
+      <li><strong>Data Model Implementation</strong>
+        <ul class="muted-list">
+          <li>Implement core tables: Unit, Criterion, Capability, Metric, MetricCapability, MetricDep, Target, Observation, Evidence, Ent and subtypes.</li>
+          <li>Apply constraints from design: uniqueness, foreign keys, temporal validity fields.</li>
+        </ul>
+      </li>
+      <li><strong>Backlog &amp; Roadmap</strong>
+        <ul class="muted-list">
+          <li>Break down features into epics and user stories with clear, testable acceptance criteria.</li>
+          <li>Prioritize MVP/MLP stories for Sprints 1–3; defer nice-to-have features to later.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3 style="margin-top:16px;">2.2 Phase 2 &mdash; Core Entities & Evidence Spine (Weeks 3–6)</h3>
+    <ul>
+      <li><strong>Criteria & Capabilities Module</strong>
+        <ul class="muted-list">
+          <li>CRUD screens and APIs for criteria, including code, description, weight, owner, maturity, validity dates.</li>
+          <li>CRUD for capabilities, linked to criteria; enforce recommended uniqueness of capability codes per criterion.</li>
+          <li>Map each of the ten official criteria to internal Criterion records.</li>
+        </ul>
+      </li>
+      <li><strong>KPI (Metric) Spine</strong>
+        <ul class="muted-list">
+          <li>Create metrics with units, definitions, trend (up/down/neutral), frequency, formula, validation rules, dimensions schema, confidentiality.</li>
+          <li>Link metrics to capabilities (1-to-many primary, many-to-many supporting via MetricCapability).</li>
+          <li>Define derived metrics via MetricDep and design a basic evaluation engine.</li>
+        </ul>
+      </li>
+      <li><strong>Observations & Targets</strong>
+        <ul class="muted-list">
+          <li>Implement Observation creation with periods, value, dimensions, raw payload, status, provenance.</li>
+          <li>Enforce uniqueness (metric, period, dimensions) for active observations.</li>
+          <li>Provide Target definitions per metric per period with tolerance bands.</li>
+        </ul>
+      </li>
+      <li><strong>Evidence Repository</strong>
+        <ul class="muted-list">
+          <li>Evidence upload (file or URL), title, linked entity/observation, type/source, SHA-256 hash, uploaded_by and uploaded_at.</li>
+          <li>Evidence search and filtering by criterion, capability, metric, type, and period.</li>
+          <li>Basic viewer and download capability with audit logging.</li>
+        </ul>
+      </li>
+      <li><strong>RBAC with Scoped Permissions</strong>
+        <ul class="muted-list">
+          <li>Model roles (e.g., Quality Officer, Data Steward, Reviewer, Admin) and permissions.</li>
+          <li>Introduce scopes using Ent for organizational units and services to restrict access.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3 style="margin-top:16px;">2.3 Phase 3 &mdash; Workflows, Dashboards & Integrations (Weeks 7–9)</h3>
+    <ul>
+      <li><strong>Workflow Engine</strong>
+        <ul class="muted-list">
+          <li>Define workflow templates for observations and evidences (draft → submitted → approved/rejected).</li>
+          <li>Track workflow instances, steps, timestamps, and actors for full auditability.</li>
+          <li>Ensure that status on Observation and Evidence reflects workflow state.</li>
+        </ul>
+      </li>
+      <li><strong>Ten-Criteria Dashboard</strong>
+        <ul class="muted-list">
+          <li>Per-criterion scorecards with KPI tiles: latest value vs target, trend arrows, RAG status.</li>
+          <li>Indicators for evidence completeness and maturity level per capability.</li>
+          <li>Filters by academic year, unit, service, and type of criterion (e.g., Vision, Services, Digital, Innovation, Risk).</li>
+        </ul>
+      </li>
+      <li><strong>Analytics & Visualizations</strong>
+        <ul class="muted-list">
+          <li>Time-series charts per metric (value vs target over time).</li>
+          <li>Radar chart of capabilities vs maturity per criterion.</li>
+          <li>Heatmap of performance per organizational unit and criterion.</li>
+        </ul>
+      </li>
+      <li><strong>Cloud Storage Integrations</strong>
+        <ul class="muted-list">
+          <li>Implement OAuth2 flows for Microsoft/Google accounts at the user level.</li>
+          <li>Allow evidence to be referenced by Drive file ID/URL instead of uploaded binary.</li>
+          <li>Store minimal metadata (name, size, mime-type) and maintain hash for integrity where possible.</li>
+        </ul>
+      </li>
+      <li><strong>Report Export Engine</strong>
+        <ul class="muted-list">
+          <li>Support export of:
+            <ul>
+              <li>Self-study report sections (per criterion, capability, KPI, and evidence).</li>
+              <li>Metric catalog (full definitions and structures).</li>
+              <li>Evidence register for auditors.</li>
+            </ul>
+          </li>
+          <li>Implement bilingual DOCX/PDF templates with configurable logos, headers, and footers.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3 style="margin-top:16px;">2.4 Phase 4 &mdash; UX Polish, QA & Rollout (Weeks 10–12)</h3>
+    <ul>
+      <li><strong>Bilingual Frontend & UX</strong>
+        <ul class="muted-list">
+          <li>Implement language toggle (AR/EN) with RTL/LTR layout switching.</li>
+          <li>Ensure consistent terminology across all screens and reports.</li>
+          <li>Provide clear navigation for criteria, capabilities, metrics, observations, and evidence.</li>
+        </ul>
+      </li>
+      <li><strong>Quality Assurance</strong>
+        <ul class="muted-list">
+          <li>Add unit tests for critical services (metrics, observations, evidence, workflows).</li>
+          <li>Write integration and end-to-end tests for main user journeys.</li>
+          <li>Perform basic security testing (auth, RBAC, injection checks).</li>
+        </ul>
+      </li>
+      <li><strong>User Acceptance Testing & Training</strong>
+        <ul class="muted-list">
+          <li>Run UAT cycles with selected departments (e.g., one department and one program).</li>
+          <li>Collect feedback, prioritize defects, and apply quick fixes.</li>
+          <li>Deliver training sessions and quick-reference guides (English + Arabic).</li>
+        </ul>
+      </li>
+      <li><strong>Production Deployment & Monitoring</strong>
+        <ul class="muted-list">
+          <li>Provision production environment with backups and disaster recovery plan.</li>
+          <li>Set up monitoring and logging (e.g., Prometheus/Grafana & structured logs).</li>
+          <li>Define support process and escalation path.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- TIMELINE VIEW -->
+  <section>
+    <h2 class="section-title">3. 12-Week Timeline View</h2>
+    <p class="section-lead">
+      The following timeline summarizes the main outcomes that must be achieved by the end of each two-week iteration.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-row">
+        <div class="dot"></div>
+        <div class="content">
+          <strong>Weeks 1–2 (Sprint 1)</strong><br />
+          Architecture, environments, and database schema implemented; key epics and user stories prioritized.
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="dot"></div>
+        <div class="content">
+          <strong>Weeks 3–4 (Sprint 2)</strong><br />
+          Full Criteria and Capabilities modules completed; basic Metric CRUD and linkages in place.
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="dot"></div>
+        <div class="content">
+          <strong>Weeks 5–6 (Sprint 3)</strong><br />
+          Observations, Targets, Metric dependencies, and Evidence repository ready and testable end-to-end.
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="dot"></div>
+        <div class="content">
+          <strong>Weeks 7–8 (Sprint 4)</strong><br />
+          Workflow engine live for observations and evidence; initial ten-criteria dashboard available.
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="dot"></div>
+        <div class="content">
+          <strong>Weeks 9–10 (Sprint 5)</strong><br />
+          Integrations to Drive, report exports, and improved analytics released; pilot programs fully onboarded.
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="dot"></div>
+        <div class="content">
+          <strong>Weeks 11–12 (Sprint 6)</strong><br />
+          UX polish, bilingual refinements, QA, UAT, and production rollout; platform ready for excellence award cycle.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISKS & TEAM -->
+  <section>
+    <h2 class="section-title">4. Risks & Mitigations</h2>
+    <p class="section-lead">Key risks that could threaten the 3-month window and how we will handle them.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Risk</th>
+          <th>Impact</th>
+          <th>Mitigation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Scope creep (extra features requested mid-sprint)</td>
+          <td>Delays core MLP delivery</td>
+          <td>Strict backlog grooming; only accept changes into later sprints; maintain a clear MLP definition.</td>
+        </tr>
+        <tr>
+          <td>Unclear business rules for some criteria or KPIs</td>
+          <td>Rework of metrics and dashboards</td>
+          <td>Run discovery workshops in Phase 1; define “good enough” defaults to refine later.</td>
+        </tr>
+        <tr>
+          <td>Limited availability of key stakeholders</td>
+          <td>Slow decisions and acceptance</td>
+          <td>Nominate a single empowered Product Owner and deputy; fix recurring review slots.</td>
+        </tr>
+        <tr>
+          <td>Integration issues with cloud storage</td>
+          <td>Evidence workflows partially blocked</td>
+          <td>Decouple; allow local file upload MLP, then wire Drive integrations as optional enhancement.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="section-title">5. Delivery Team & Responsibilities</h2>
+    <p class="section-lead">The plan assumes a lean but focused delivery team working in two-week sprints.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Count</th>
+          <th>Key Responsibilities</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Product Owner</td>
+          <td>1</td>
+          <td>Owns backlog, scope, and priorities; approves sprint outcomes; speaks for stakeholders.</td>
+        </tr>
+        <tr>
+          <td>Tech Lead / Architect</td>
+          <td>1</td>
+          <td>Owns architecture, quality gates, and technology decisions; mentors developers.</td>
+        </tr>
+        <tr>
+          <td>Backend Developers</td>
+          <td>2</td>
+          <td>Implement APIs, business logic, workflows, integrations, and unit tests.</td>
+        </tr>
+        <tr>
+          <td>Frontend Developer</td>
+          <td>1</td>
+          <td>Delivers UI, bilingual support, and dashboards; collaborates on UX.</td>
+        </tr>
+        <tr>
+          <td>DevOps Engineer</td>
+          <td>1</td>
+          <td>CI/CD, environments, monitoring, backup, and security hardening.</td>
+        </tr>
+        <tr>
+          <td>QA Engineer</td>
+          <td>1</td>
+          <td>Test design, execution, bug management, and UAT coordination.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="footer-note">
+    This 90-day implementation plan is designed to be realistic for a focused team and to deliver
+    a truly usable Governance & Excellence platform, not just a prototype. Later iterations can
+    extend analytics, benchmarking, and advanced automation once the MLP is successfully adopted.
+  </p>
+</main>
+</body>
+</html>

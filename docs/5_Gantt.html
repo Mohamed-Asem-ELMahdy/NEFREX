@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Gantt Chart — 3-Month Implementation Timeline (HTML Visual)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #020617;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #22c55e;
+    --accent2: #38bdf8;
+    --border: #1e293b;
+    --card: #0b1120;
+    --bar-bg: rgba(56,189,248,0.15);
+    --bar: #38bdf8;
+    --bar2: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #1e293b 0, #020617 60%, #000 100%);
+    color:var(--fg);
+    line-height:1.55;
+    padding-bottom:50px;
+  }
+  header {
+    position:sticky;
+    top:0;
+    z-index:20;
+    padding:16px 20px;
+    background:rgba(2,6,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  header h1 {
+    margin:0;
+    font-size:1.15rem;
+    color:var(--accent);
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+  header .sub {
+    margin-top:3px;
+    font-size:.85rem;
+    color:var(--muted);
+  }
+  main {
+    max-width:1300px;
+    margin:26px auto;
+    padding:0 20px;
+  }
+  h2 {
+    text-transform:uppercase;
+    font-size:1rem;
+    letter-spacing:.06em;
+    margin:24px 0 6px;
+    color:#f1f5f9;
+  }
+  p.lead {
+    margin:0 0 14px;
+    color:var(--muted);
+    font-size:.9rem;
+  }
+
+  /* Gantt table */
+  .gantt-container {
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--card);
+    overflow-x:auto;
+    padding-bottom:20px;
+    box-shadow:0 18px 50px rgba(0,0,0,0.55);
+  }
+  table.gantt {
+    width:1400px;
+    border-collapse:collapse;
+    font-size:.82rem;
+  }
+  table.gantt th {
+    padding:8px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+    color:#e2e8f0;
+    background:rgba(15,23,42,0.9);
+  }
+  table.gantt td {
+    border-bottom:1px solid rgba(148,163,184,0.2);
+    padding:8px;
+    vertical-align:middle;
+  }
+  table.gantt td:first-child {
+    white-space:nowrap;
+    font-weight:500;
+    color:var(--accent2);
+  }
+  .bar {
+    height:14px;
+    border-radius:6px;
+    background:var(--bar);
+    opacity:.9;
+  }
+  .bar2 {
+    height:14px;
+    border-radius:6px;
+    background:var(--bar2);
+    opacity:.9;
+  }
+  .phase-label {
+    font-size:.75rem;
+    color:var(--muted);
+  }
+  .legend {
+    margin-top:20px;
+    padding:12px 16px;
+    border-radius:10px;
+    border:1px dashed var(--border);
+    background:rgba(15,23,42,0.75);
+    font-size:.78rem;
+  }
+  .legend span.box {
+    display:inline-block;
+    width:14px;
+    height:14px;
+    border-radius:4px;
+    margin-right:6px;
+    vertical-align:middle;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Gantt Chart — 3-Month Implementation Timeline</h1>
+  <div class="sub">Visual Timeline for Sprints 1–6 (12 Weeks)</div>
+</header>
+
+<main>
+
+<section>
+  <h2>Overview</h2>
+  <p class="lead">
+    This Gantt chart visualizes the entire implementation plan across six sprints, covering architecture, ERD, metrics,
+    evidence, workflows, dashboards, integrations, and production rollout.
+  </p>
+</section>
+
+<section>
+  <div class="gantt-container">
+    <table class="gantt">
+      <thead>
+        <tr>
+          <th>Workstream</th>
+          <th>Week 1</th>
+          <th>Week 2</th>
+          <th>Week 3</th>
+          <th>Week 4</th>
+          <th>Week 5</th>
+          <th>Week 6</th>
+          <th>Week 7</th>
+          <th>Week 8</th>
+          <th>Week 9</th>
+          <th>Week 10</th>
+          <th>Week 11</th>
+          <th>Week 12</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <!-- Architecture -->
+        <tr>
+          <td>Architecture & DevOps</td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- ERD -->
+        <tr>
+          <td>ERD Implementation</td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- Criteria  -->
+        <tr>
+          <td>Criteria & Capabilities</td>
+          <td></td><td></td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- Metrics -->
+        <tr>
+          <td>KPI / Metric Management</td>
+          <td></td><td></td>
+          <td></td><td></td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- Evidence -->
+        <tr>
+          <td>Evidence Repository</td>
+          <td></td><td></td>
+          <td></td><td></td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- Observation -->
+        <tr>
+          <td>Observations Module</td>
+          <td></td><td></td><td></td><td></td>
+          <td></td>
+          <td></td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- Workflow -->
+        <tr>
+          <td>Workflow Engine</td>
+          <td></td><td></td><td></td><td></td>
+          <td></td>
+          <td></td>
+          <td><div class="bar2"></div></td>
+          <td><div class="bar2"></div></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+
+        <!-- Dashboard -->
+        <tr>
+          <td>Dashboards & Analytics</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+          <td></td><td></td>
+        </tr>
+
+        <!-- Drive Integration -->
+        <tr>
+          <td>Drive Integration (Google/OneDrive)</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+          <td></td><td></td>
+        </tr>
+
+        <!-- Export -->
+        <tr>
+          <td>Export Engine (PDF/DOCX)</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td>
+          <td><div class="bar2"></div></td>
+          <td><div class="bar2"></div></td>
+          <td></td><td></td>
+        </tr>
+
+        <!-- Bilingual UX -->
+        <tr>
+          <td>Bilingual UX (AR/EN)</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+        </tr>
+
+        <!-- QA -->
+        <tr>
+          <td>Testing & QA</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td>
+          <td><div class="bar"></div></td>
+          <td><div class="bar"></div></td>
+        </tr>
+
+        <!-- UAT -->
+        <tr>
+          <td>User Acceptance Testing</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td>
+          <td></td><td></td>
+          <td><div class="bar2"></div></td>
+          <td><div class="bar2"></div></td>
+        </tr>
+
+        <!-- Go Live -->
+        <tr>
+          <td>Production Rollout</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td>
+          <td><div class="bar2"></div></td>
+          <td><div class="bar2"></div></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="legend">
+  <span class="box" style="background:var(--bar);"></span> Feature Development  
+  &nbsp;&nbsp;&nbsp;
+  <span class="box" style="background:var(--bar2);"></span> Critical Path / Approvals & Release  
+</section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>UI/UX Wireframes Specification — Governance & Excellence Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #020617;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #22c55e;
+    --accent2: #38bdf8;
+    --border: #1e293b;
+    --card: #0b1120;
+    --line: rgba(148,163,184,0.3);
+    --wire-bg: rgba(15,23,42,0.75);
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0;
+    background: radial-gradient(circle at top, #1e293b 0, #020617 60%, #000 100%);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color:var(--fg);
+    line-height:1.6;
+    padding-bottom:60px;
+  }
+  header {
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter: blur(12px);
+    background:rgba(2,6,23,0.92);
+    border-bottom:1px solid var(--border);
+    padding:16px 20px;
+  }
+  header h1 {
+    margin:0;
+    font-size:1.15rem;
+    color:var(--accent);
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+  header .sub { margin-top:3px; font-size:.85rem; color:var(--muted); }
+  main { max-width:1200px; margin:30px auto; padding:0 20px; }
+  h2 {
+    text-transform:uppercase;
+    font-size:1.05rem;
+    letter-spacing:.06em;
+    margin:24px 0 6px;
+    color:#f1f5f9;
+  }
+  p.lead { font-size:.9rem; color:var(--muted); margin:0 0 12px; }
+
+  .section {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    margin-top:28px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.55);
+  }
+  .wire {
+    margin-top:14px;
+    border-radius:14px;
+    border:1px dashed var(--line);
+    padding:14px;
+    background:var(--wire-bg);
+  }
+  .wire-title {
+    font-size:.9rem;
+    font-weight:600;
+    margin-bottom:10px;
+    color:var(--accent2);
+  }
+  ul { margin:4px 0 10px 18px; padding:0; font-size:.85rem; }
+  li { margin:4px 0; }
+  .block {
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px;
+    background:rgba(148,163,184,0.05);
+    margin-bottom:10px;
+  }
+  .label {
+    display:inline-block;
+    padding:3px 8px;
+    border-radius:8px;
+    margin-bottom:8px;
+    font-size:.75rem;
+    background:rgba(34,197,94,0.12);
+    color:var(--accent);
+    border:1px solid rgba(34,197,94,0.3);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .footer {
+    margin-top:30px;
+    text-align:center;
+    font-size:.82rem;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+    padding-top:14px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>UI/UX Wireframes Specification</h1>
+  <div class="sub">Governance & Excellence Platform — Nefryx</div>
+</header>
+
+<main>
+
+<section>
+  <h2>Overview</h2>
+  <p class="lead">
+    This document describes the full UI/UX wireframe blueprint for the platform. It is optimized for designers and frontend
+    developers to produce consistent, bilingual, accessible screens with aligned information architecture.
+  </p>
+</section>
+
+<!-- SECTION 1 -->
+<section class="section">
+  <h2>1. Global UX Foundations</h2>
+  <p class="lead">Applies to all screens and components across AR/EN views.</p>
+
+  <ul>
+    <li>Responsive layout targeting desktop-first with tablet support.</li>
+    <li>RTL/LTR switching with mirrored layout for Arabic.</li>
+    <li>Consistent top navigation with user profile + language toggle.</li>
+    <li>Bilingual terminology glossary enforced in UI copy.</li>
+    <li>Accessible color contrast (AA+), clear text hierarchy, and compact spacing.</li>
+  </ul>
+
+  <div class="wire">
+    <div class="wire-title">Global Layout Wireframe</div>
+    <div class="block">Top Bar: Logo | Product Name | Language Toggle | User Avatar</div>
+    <div class="block">Left Sidebar: Dashboard • Criteria • Capabilities • KPIs • Observations • Evidence • Workflows • Settings</div>
+    <div class="block">Content Area: Page title • Filters • Tab group • Data table or form • Pagination</div>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="section">
+  <h2>2. Dashboard & Home</h2>
+  <p class="lead">Role-based homepage with visual scorecards and quick actions.</p>
+
+  <div class="wire">
+    <div class="wire-title">Dashboard Screen Structure</div>
+    <div class="block">Header: “Excellence Dashboard” (AR: لوحة التميز)</div>
+    <div class="block">
+      Row 1 — Key Tiles:
+      <ul>
+        <li>Overall Excellence Score</li>
+        <li>Evidence Completeness</li>
+        <li>Active KPIs</li>
+        <li>Pending Approvals</li>
+      </ul>
+    </div>
+    <div class="block">
+      Row 2 — Criterion Scorecards (10 Cards):
+      <ul>
+        <li>Name + Icon Color</li>
+        <li>Latest KPI Trend</li>
+        <li>Maturity Level</li>
+        <li>Action: "View Criterion"</li>
+      </ul>
+    </div>
+    <div class="block">Row 3 — Recent Activity Feed (Approvals, Evidence, KPIs)</div>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="section">
+  <h2>3. Criterion Module</h2>
+  <p class="lead">Wireframes for viewing, managing, and editing criteria and capabilities.</p>
+
+  <div class="wire">
+    <div class="wire-title">Criterion Browser</div>
+    <div class="block">Page Header: Search box + "Add Criterion"</div>
+    <div class="block">
+      Content:
+      <ul>
+        <li>Table/List of Criteria (Code, Name, Weight, Owner)</li>
+        <li>“View Structure” button (opens hierarchical view)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Criterion Structure View</div>
+    <div class="block">Left Pane: Criterion Details</div>
+    <div class="block">
+      Right Pane:
+      <ul><li>Tree View of Capabilities</li></ul>
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Add/Edit Criterion Form</div>
+    <div class="block">Fields: Code • Name AR/EN • Description AR/EN • Weight • Owner • Maturity • Validity Period</div>
+    <div class="block">Buttons: Save • Cancel</div>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="section">
+  <h2>4. Capability Module</h2>
+  <p class="lead">Capabilities linked under each criterion.</p>
+
+  <div class="wire">
+    <div class="wire-title">Capability Form</div>
+    <div class="block">Fields: Code • Name AR/EN • Description • Responsible Unit • Maturity</div>
+    <div class="block">Parent Criterion selector</div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Capability Detail Screen</div>
+    <div class="block">
+      Tabs:
+      <ul>
+        <li>Overview</li>
+        <li>Metrics (list + add button)</li>
+        <li>Evidence (auto-linked)</li>
+        <li>Audit Log</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="section">
+  <h2>5. KPI / Metric Module</h2>
+  <p class="lead">Wireframes for defining metrics, linking capabilities, targets, and dimensional schemas.</p>
+
+  <div class="wire">
+    <div class="wire-title">Metric List Page</div>
+    <div class="block">
+      Filters: Capability • Criterion • Frequency • Confidentiality  
+      <br>Table Columns: Code • Name • Unit • Status • #Observations • Actions
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Create/Edit Metric</div>
+    <div class="block">
+      Fields:
+      <ul>
+        <li>Code, Name AR/EN</li>
+        <li>Definition AR/EN</li>
+        <li>Unit, Frequency, Trend (up/down/no-trend)</li>
+        <li>Dimensions Schema (JSON builder)</li>
+        <li>Formula (optional)</li>
+        <li>Confidentiality level</li>
+      </ul>
+    </div>
+    <div class="block">Section: Link Capabilities (primary + supporting)</div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Targets Tab</div>
+    <div class="block">
+      Table: Period • Target Value • Tolerance • Status  
+      <br>Button: "Add Target"
+    </div>
+  </div>
+
+</section>
+
+<!-- SECTION 6 -->
+<section class="section">
+  <h2>6. Observation (Measurement) Module</h2>
+  <p class="lead">Wireframes for entering, submitting, reviewing, and approving KPI observations.</p>
+
+  <div class="wire">
+    <div class="wire-title">Observation List</div>
+    <div class="block">
+      Filters: Metric • Period • Status  
+      <br>Columns: Metric • Period • Value • Dimensions • Status • Actions
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Create Observation</div>
+    <div class="block">
+      Fields:
+      <ul>
+        <li>Metric (dropdown)</li>
+        <li>Period Start/End</li>
+        <li>Value</li>
+        <li>Dimensions (JSON editor)</li>
+        <li>Source Type • Raw Payload</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Approve Observation</div>
+    <div class="block">
+      Components:
+      <ul>
+        <li>Read-only fields for observation data</li>
+        <li>Comments box</li>
+        <li>Approve / Reject buttons</li>
+        <li>Workflow History</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- SECTION 7 -->
+<section class="section">
+  <h2>7. Evidence Module</h2>
+  <p class="lead">Complete wireframes for upload, metadata, viewer, and approval workflow.</p>
+
+  <div class="wire">
+    <div class="wire-title">Evidence Library</div>
+    <div class="block">
+      Filters: Criterion • Capability • Metric • Type • Status  
+      <br>Grid/List View with thumbnails
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Upload Evidence</div>
+    <div class="block">
+      Fields:
+      <ul>
+        <li>File Upload OR “Select from Drive”</li>
+        <li>Title • Type • Description</li>
+        <li>Linked Entity (Criterion / Capability / Metric / Observation)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Evidence Viewer</div>
+    <div class="block">
+      Components:
+      <ul>
+        <li>Preview (PDF/Image)</li>
+        <li>Metadata Panel (Uploader, SHA-256, Linked KPIs)</li>
+        <li>Approval Workflow</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8 -->
+<section class="section">
+  <h2>8. Workflow Module</h2>
+  <p class="lead">Approvals inbox and action screens.</p>
+
+  <div class="wire">
+    <div class="wire-title">Approvals Inbox</div>
+    <div class="block">
+      Filters: Type (Evidence/Observation) • Unit • Status  
+      <br>Columns: Item • Submitter • Age • Actions
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Workflow History</div>
+    <div class="block">
+      Timeline:
+      <ul>
+        <li>Submitted by X</li>
+        <li>Approved by Y</li>
+        <li>Rejected w/ comment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9 -->
+<section class="section">
+  <h2>9. Entity (Ent) Module</h2>
+  <p class="lead">Unified model for OrgUnits, Services, Plans, Risks.</p>
+
+  <div class="wire">
+    <div class="wire-title">Organization Browser</div>
+    <div class="block">
+      Sidebar: Org hierarchy tree  
+      <br>Right Pane: Details of selected entity
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Service Detail</div>
+    <div class="block">
+      Tabs:
+      <ul>
+        <li>Overview (SLA, Channels)</li>
+        <li>KPIs</li>
+        <li>Evidence</li>
+        <li>Risks</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10 -->
+<section class="section">
+  <h2>10. Settings & RBAC Module</h2>
+  <p class="lead">User roles, scopes, permissions.</p>
+
+  <div class="wire">
+    <div class="wire-title">User Management</div>
+    <div class="block">
+      Columns: Name • Email • Role(s) • Scope(s) • Status  
+      <br>Button: Assign Role
+    </div>
+  </div>
+
+  <div class="wire">
+    <div class="wire-title">Assign Role & Scope</div>
+    <div class="block">
+      Fields:
+      <ul>
+        <li>User</li>
+        <li>Role (Admin, QO, Reviewer, DS, PC)</li>
+        <li>Scope (Ent picker: OrgUnit/Service)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11 -->
+<section class="section">
+  <h2>11. Export Engine UI</h2>
+  <p class="lead">Interface for generating PDF/DOCX exports.</p>
+
+  <div class="wire">
+    <div class="wire-title">Export Center</div>
+    <div class="block">
+      Fields:
+      <ul>
+        <li>Select Report Type (Self-study, KPI Catalog, Evidence Register)</li>
+        <li>Select Unit / Program</li>
+        <li>Template Options (Logo, Header/Footer)</li>
+        <li>Language (AR / EN)</li>
+      </ul>
+    </div>
+    <div class="block">Button: Generate PDF / Generate DOCX</div>
+  </div>
+</section>
+
+<div class="footer">
+  These wireframes describe the complete user experience required for the 90-day MLP release.
+  The structure is optimized for rapid development, bilingual support, and alignment with the
+  Criterion → Capability → Metric → Observation → Evidence governance model.
+</div>
+
+</main>
+</body>
+</html>

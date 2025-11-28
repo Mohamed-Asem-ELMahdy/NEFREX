@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Backlog Report — User Stories & Acceptance Criteria (Governance & Excellence Platform)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #0b1120;
+    --fg: #e2e8f0;
+    --muted: #64748b;
+    --accent: #38bdf8;
+    --accent2: #22c55e;
+    --border: #1e293b;
+    --chip-bg: #020617;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #1e293b 0, #020617 50%, #000 100%);
+    color: var(--fg);
+    line-height: 1.55;
+    padding-bottom:50px;
+  }
+  header {
+    background: rgba(2,6,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:20;
+    padding:16px 22px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  header h1 {
+    margin:0;
+    font-size:1.25rem;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  header .sub {
+    font-size:.85rem;
+    color:var(--muted);
+  }
+  .pill {
+    margin-left:auto;
+    font-size:.75rem;
+    border-radius:999px;
+    border:1px solid var(--border);
+    padding:6px 12px;
+    color:var(--muted);
+  }
+  main {
+    max-width:1150px;
+    margin:26px auto;
+    padding:0 18px;
+  }
+  h2 {
+    font-size:1.15rem;
+    margin:26px 0 6px;
+    color:#f1f5f9;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  p.lead {
+    font-size:.9rem;
+    color:var(--muted);
+    margin-top:0;
+  }
+  .section {
+    margin-top:28px;
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:16px;
+    padding:18px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.45);
+  }
+  .story {
+    margin-top:14px;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(148,163,184,0.2);
+    background:rgba(15,23,42,0.6);
+  }
+  .story h3 {
+    margin:0 0 6px;
+    font-size:.95rem;
+    color:var(--accent);
+  }
+  .story p {
+    margin:4px 0;
+    color:var(--fg);
+    font-size:.85rem;
+  }
+  .ac {
+    margin-top:8px;
+    padding-left:16px;
+  }
+  .ac li {
+    margin:4px 0;
+    font-size:.82rem;
+    color:var(--muted);
+  }
+  .tag {
+    display:inline-block;
+    font-size:.75rem;
+    padding:3px 8px;
+    border-radius:8px;
+    margin-right:6px;
+    background:rgba(56,189,248,0.12);
+    border:1px solid rgba(56,189,248,0.3);
+    color:var(--accent);
+  }
+  .tag.green {
+    background:rgba(34,197,94,0.12);
+    border-color:rgba(34,197,94,0.3);
+    color:var(--accent2);
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <h1>Backlog — User Stories & Acceptance Criteria</h1>
+    <div class="sub">Governance & Excellence Platform (Criterion → Capability → Metric → Observation → Evidence)</div>
+  </div>
+  <span class="pill">Version: MLP Backlog</span>
+</header>
+
+<main>
+
+<!-- SECTION 1 -->
+<section class="section">
+  <h2>1. User Personas</h2>
+  <p class="lead">The platform revolves around six persona groups aligned with governance & quality operations.</p>
+
+  <ul style="color:var(--muted);font-size:.9rem;">
+    <li><strong>Quality Officer (QO):</strong> Manages criteria, capabilities, evidence, workflows.</li>
+    <li><strong>Data Steward (DS):</strong> Enters observations, ensures data integrity.</li>
+    <li><strong>Criterion Owner (CO):</strong> Owns KPIs and approves related evidence.</li>
+    <li><strong>Reviewer / Auditor (RA):</strong> Validates submissions and compliance.</li>
+    <li><strong>Program Coordinator (PC):</strong> Contributes specific evidence and measurements.</li>
+    <li><strong>Administrator (Admin):</strong> Manages roles, configuration, and system setup.</li>
+  </ul>
+</section>
+
+<!-- SECTION 2 -->
+<section class="section">
+  <h2>2. EPIC: Criterion & Capability Management</h2>
+  <p class="lead">Manage the official 10 criteria structure and the capabilities under each criterion.</p>
+
+  <!-- Story 2.1 -->
+  <div class="story">
+    <h3>US-CC-01 — Create a Criterion</h3>
+    <p><span class="tag green">Quality Officer</span> As a Quality Officer, I want to create a new criterion so that it becomes part of the faculty governance structure.</p>
+    <ul class="ac">
+      <li>Form includes: code, name AR/EN, description, weight, owner, maturity, valid_from/to.</li>
+      <li>Criterion code must be unique.</li>
+      <li>Missing required fields trigger validation errors.</li>
+      <li>Criterion appears immediately in criterion list after creation.</li>
+    </ul>
+  </div>
+
+  <!-- Story 2.2 -->
+  <div class="story">
+    <h3>US-CC-02 — Edit a Criterion</h3>
+    <p><span class="tag green">Quality Officer</span> I want to update the details of a criterion while preserving an audit trail.</p>
+    <ul class="ac">
+      <li>All changes must be recorded in audit logs.</li>
+      <li>Users with appropriate role & scope can edit.</li>
+      <li>Updated criterion renders correctly in dashboards.</li>
+    </ul>
+  </div>
+
+  <!-- Story 2.3 -->
+  <div class="story">
+    <h3>US-CC-03 — Create Capability Under a Criterion</h3>
+    <p><span class="tag green">Quality Officer</span> I want to add capabilities to a criterion to break it down into measurable components.</p>
+    <ul class="ac">
+      <li>Capability includes: code, name AR/EN, description, maturity, responsible unit.</li>
+      <li>Code must be unique within the criterion.</li>
+      <li>The system prevents adding without selecting a parent criterion.</li>
+      <li>Capability appears under the correct criterion in hierarchy view.</li>
+    </ul>
+  </div>
+
+  <!-- Story 2.4 -->
+  <div class="story">
+    <h3>US-CC-04 — View Criterion Structure</h3>
+    <p><span class="tag">Reviewer</span> As a reviewer, I want to browse all criteria with their capabilities.</p>
+    <ul class="ac">
+      <li>Tree/hierarchy view available.</li>
+      <li>Each item shows metadata and number of linked metrics.</li>
+      <li>Supports AR/EN display modes.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="section">
+  <h2>3. EPIC: KPI / Metric Management</h2>
+  <p class="lead">Define metrics, dependencies, dimensionality, targets, and metadata.</p>
+
+  <!-- Story 3.1 -->
+  <div class="story">
+    <h3>US-MET-01 — Create Metric</h3>
+    <p><span class="tag green">Quality Officer</span> As a Quality Officer, I want to create a metric with full metadata so that KPIs are standardized.</p>
+    <ul class="ac">
+      <li>Fields: code, name AR/EN, definition AR/EN, unit, frequency, formula, validation rules, confidentiality.</li>
+      <li>Metric code is globally unique.</li>
+      <li>Dimensions schema stored as JSON.</li>
+      <li>Validation errors shown clearly.</li>
+    </ul>
+  </div>
+
+  <!-- Story 3.2 -->
+  <div class="story">
+    <h3>US-MET-02 — Link Metric to Capabilities</h3>
+    <p><span class="tag green">Quality Officer</span> I want to link metrics to capabilities to reflect their relevance.</p>
+    <ul class="ac">
+      <li>Supports primary capability (1-to-many).</li>
+      <li>Supports supporting capabilities (M2M).</li>
+      <li>Capability selection filtered by criterion.</li>
+      <li>Relations stored via MetricCapability.</li>
+    </ul>
+  </div>
+
+  <!-- Story 3.3 -->
+  <div class="story">
+    <h3>US-MET-03 — Define Derived Metric (MetricDep)</h3>
+    <p><span class="tag green">Quality Officer</span> I want to define a metric that depends on other metrics.</p>
+    <ul class="ac">
+      <li>System allows selecting dependent metrics.</li>
+      <li>MetricDep relations stored.</li>
+      <li>Formula engine can evaluate values when data is available.</li>
+    </ul>
+  </div>
+
+  <!-- Story 3.4 -->
+  <div class="story">
+    <h3>US-MET-04 — Add Target for Metric</h3>
+    <p><span class="tag">Criterion Owner</span> As a Criterion Owner, I want to set period-based targets for a metric.</p>
+    <ul class="ac">
+      <li>Fields: period_key, target_value, tolerance_low/high.</li>
+      <li>Each period_key must be unique per metric.</li>
+      <li>Target appears in analytics immediately.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="section">
+  <h2>4. EPIC: Observation (Measurement) Management</h2>
+  <p class="lead">Record actual KPI values with dimensions, periods, provenance, and workflow.</p>
+
+  <!-- Story 4.1 -->
+  <div class="story">
+    <h3>US-OBS-01 — Submit Observation</h3>
+    <p><span class="tag green">Data Steward</span> As a Data Steward, I want to submit an observation for a metric for a given period.</p>
+    <ul class="ac">
+      <li>Fields: period_start/end, value, dimensions JSON, source_id, raw_payload.</li>
+      <li>System validates dimensions against metric schema.</li>
+      <li>Enforces uniqueness of (metric, period, dimensions).</li>
+      <li>Status starts as <em>Draft</em>.</li>
+    </ul>
+  </div>
+
+  <!-- Story 4.2 -->
+  <div class="story">
+    <h3>US-OBS-02 — Submit for Approval</h3>
+    <p><span class="tag green">Data Steward</span> I want to submit an observation for review.</p>
+    <ul class="ac">
+      <li>Observation transitions from Draft → Submitted.</li>
+      <li>Entry locked from editing until approval/rejection.</li>
+      <li>Workflow instance created.</li>
+    </ul>
+  </div>
+
+  <!-- Story 4.3 -->
+  <div class="story">
+    <h3>US-OBS-03 — Approve Observation</h3>
+    <p><span class="tag">Reviewer</span> As a Reviewer, I want to approve or reject a submitted observation.</p>
+    <ul class="ac">
+      <li>Approve → Status becomes Approved and timestamp recorded.</li>
+      <li>Reject → Must include comment; item goes back to Draft.</li>
+      <li>Only users with Reviewer role & scope can act.</li>
+    </ul>
+  </div>
+
+  <!-- Story 4.4 -->
+  <div class="story">
+    <h3>US-OBS-04 — View Metric Time-Series</h3>
+    <p><span class="tag">Reviewer</span> I want to see the timeline of observations for a metric.</p>
+    <ul class="ac">
+      <li>Supports from/to date filtering.</li>
+      <li>Shows values, status, period, dimensions.</li>
+      <li>Includes target overlay in chart view.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="section">
+  <h2>5. EPIC: Evidence Repository</h2>
+  <p class="lead">Collect and authenticate evidence supporting metrics, capabilities, and criteria.</p>
+
+  <!-- Story 5.1 -->
+  <div class="story">
+    <h3>US-EV-01 — Upload Evidence</h3>
+    <p><span class="tag green">Quality Officer</span> As a Quality Officer, I want to upload evidence files and link them to entities.</p>
+    <ul class="ac">
+      <li>Accepts: PDF, images, documents, videos.</li>
+      <li>Fields: title, entity_id/observation_id, type, source_type.</li>
+      <li>SHA-256 hash generated and stored.</li>
+      <li>Returns download URL.</li>
+    </ul>
+  </div>
+
+  <!-- Story 5.2 -->
+  <div class="story">
+    <h3>US-EV-02 — View Evidence Details</h3>
+    <p><span class="tag">Reviewer</span> I want to view metadata and open the evidence file.</p>
+    <ul class="ac">
+      <li>Shows uploader info, timestamp, hash, related entity.</li>
+      <li>Preview where possible (PDF image preview etc.).</li>
+      <li>Secure download link with access control.</li>
+    </ul>
+  </div>
+
+  <!-- Story 5.3 -->
+  <div class="story">
+    <h3>US-EV-03 — Approve Evidence</h3>
+    <p><span class="tag">Reviewer</span> I want to approve or reject evidence with comments.</p>
+    <ul class="ac">
+      <li>Workflow instance created.</li>
+      <li>Evidence status: Draft → Submitted → Approved/Rejected.</li>
+      <li>Rejected requires comment field.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section class="section">
+  <h2>6. EPIC: Organizational Entity Model (Ent)</h2>
+  <p class="lead">Support for OrgUnits, Services, Risk Items, Plans, etc. using polymorphic entity model.</p>
+
+  <!-- Story 6.1 -->
+  <div class="story">
+    <h3>US-ENT-01 — Create Organizational Unit</h3>
+    <p><span class="tag green">Admin</span> As an Admin, I want to create an OrgUnit to structure the institution.</p>
+    <ul class="ac">
+      <li>Supports hierarchy via parent_entity_id.</li>
+      <li>Fields: code, name AR/EN, type, attrs JSON.</li>
+      <li>Must appear in entity picker for metrics and capabilities.</li>
+    </ul>
+  </div>
+
+  <!-- Story 6.2 -->
+  <div class="story">
+    <h3>US-ENT-02 — Create Service</h3>
+    <p><span class="tag green">Quality Officer</span> I want to define services and link them to owning OrgUnits.</p>
+    <ul class="ac">
+      <li>Fields: SLA JSON, channels JSON, partners JSON.</li>
+      <li>Entity written under Ent with kind = "Service".</li>
+      <li>Displayed in service dashboards.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="section">
+  <h2>7. EPIC: Workflows & Approvals</h2>
+  <p class="lead">Approval lifecycle for evidence, observations, and definition changes.</p>
+
+  <div class="story">
+    <h3>US-WF-01 — View Pending Approvals</h3>
+    <p><span class="tag">Reviewer</span> As a Reviewer, I want to see all items awaiting my approval.</p>
+    <ul class="ac">
+      <li>Supports filtering by type: Evidence, Observation.</li>
+      <li>Shows creation time, submitter, and related entity.</li>
+      <li>Sort by urgency and due date.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <h3>US-WF-02 — Approve or Reject Item</h3>
+    <p><span class="tag">Reviewer</span> I want to act on approval items.</p>
+    <ul class="ac">
+      <li>Approve: records timestamp, approver, comment (optional).</li>
+      <li>Reject: comment required.</li>
+      <li>Workflow history visible to authorized users.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 8 -->
+<section class="section">
+  <h2>8. EPIC: Dashboard & Reporting</h2>
+  <p class="lead">KPI dashboards, criterion scorecards, and exportable reports.</p>
+
+  <div class="story">
+    <h3>US-REP-01 — View Criterion Dashboard</h3>
+    <p><span class="tag">Reviewer</span> As a Reviewer, I want a quick view of criterion performance.</p>
+    <ul class="ac">
+      <li>Shows KPI tiles with trend arrows and targets.</li>
+      <li>Shows evidence completeness and maturity.</li>
+      <li>Responsive layout and bilingual.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <h3>US-REP-02 — Export Self-Study Report</h3>
+    <p><span class="tag green">Quality Officer</span> I want to export a bilingual DOCX/PDF report.</p>
+    <ul class="ac">
+      <li>Includes criterion structure, KPIs, observations, evidence.</li>
+      <li>Supports custom logos, headers, footers.</li>
+      <li>Exports AR & EN versions.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 9 -->
+<section class="section">
+  <h2>9. EPIC: Authentication, RBAC & Scopes</h2>
+  <p class="lead">Secure access based on roles and organizational scope.</p>
+
+  <div class="story">
+    <h3>US-AUTH-01 — Log In</h3>
+    <p><span class="tag green">User</span> As a user, I want to log in using institution credentials.</p>
+    <ul class="ac">
+      <li>Supports SSO or classic password auth.</li>
+      <li>Role and scope loaded at login.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <h3>US-AUTH-02 — Role & Scope Assignment</h3>
+    <p><span class="tag green">Admin</span> As Admin, I want to assign roles and scopes to users.</p>
+    <ul class="ac">
+      <li>Scope tied to Ent (OrgUnit/Service).</li>
+      <li>Changes take effect immediately.</li>
+      <li>Recorded in audit logs.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 10 -->
+<section class="section">
+  <h2>10. EPIC: Integrations (Drive)</h2>
+  <p class="lead">Integrate evidence storage with Google Drive / OneDrive.</p>
+
+  <div class="story">
+    <h3>US-INT-01 — Connect Cloud Account</h3>
+    <p><span class="tag green">User</span> As a user, I want to link my Drive account.</p>
+    <ul class="ac">
+      <li>OAuth2 login for Google/Microsoft.</li>
+      <li>Stores token securely.</li>
+      <li>User may disconnect at any time.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <h3>US-INT-02 — Attach Drive File as Evidence</h3>
+    <p><span class="tag green">Quality Officer</span> I want to attach evidence directly from my Drive.</p>
+    <ul class="ac">
+      <li>Pick file from Drive via file picker.</li>
+      <li>System stores metadata + link + hash if available.</li>
+      <li>Same approval workflow applies.</li>
+    </ul>
+  </div>
+
+</section>
+
+</main>
+</body>
+</html>

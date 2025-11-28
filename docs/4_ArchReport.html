@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Technical Architecture Report — Governance & Excellence Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #020617;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #22c55e;
+    --border: #1e293b;
+    --card: #0b1120;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0;
+    background: radial-gradient(circle at top, #1e293b 0, #020617 50%, #000 100%);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color:var(--fg);
+    line-height:1.55;
+    padding-bottom:60px;
+  }
+  header {
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter: blur(12px);
+    background:rgba(2,6,23,0.92);
+    border-bottom:1px solid var(--border);
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  header h1 {
+    margin:0;
+    font-size:1.25rem;
+    color:var(--accent);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  header .sub {
+    font-size:.85rem;
+    color:var(--muted);
+    margin-top:2px;
+  }
+  main {
+    max-width:1200px;
+    margin:30px auto;
+    padding:0 20px;
+  }
+  h2 {
+    margin:24px 0 6px;
+    font-size:1.1rem;
+    color:#f1f5f9;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  p.lead {
+    margin:0 0 12px;
+    color:var(--muted);
+    font-size:.9rem;
+  }
+  .section {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    margin-top:28px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.55);
+  }
+  .grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:16px;
+  }
+  .card {
+    background:linear-gradient(135deg, rgba(56,189,248,0.12), rgba(34,197,94,0.15));
+    border:1px solid rgba(148,163,184,0.25);
+    border-radius:14px;
+    padding:14px 16px;
+  }
+  .card h3 {
+    margin:0 0 6px;
+    font-size:.95rem;
+    color:var(--accent);
+  }
+  .card p {
+    margin:0 0 6px;
+    font-size:.82rem;
+    color:var(--muted);
+  }
+  ul {
+    margin:4px 0 8px 18px;
+    padding:0;
+    font-size:.85rem;
+  }
+  li { margin:4px 0; }
+
+  .diagram {
+    margin-top:14px;
+    padding:16px;
+    border-radius:12px;
+    border:1px dashed rgba(148,163,184,0.4);
+    font-size:.8rem;
+    color:var(--muted);
+    background:rgba(15,23,42,0.65);
+    overflow:auto;
+  }
+
+  table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:.82rem;
+    margin-top:10px;
+  }
+  th, td {
+    border:1px solid var(--border);
+    padding:8px 10px;
+    text-align:left;
+    vertical-align:top;
+  }
+  th {
+    background:rgba(15,23,42,0.85);
+    color:#e5e7eb;
+    font-weight:500;
+  }
+  tr:nth-child(even) td {
+    background:rgba(15,23,42,0.45);
+  }
+
+  .label {
+    display:inline-block;
+    padding:3px 8px;
+    border-radius:8px;
+    font-size:.75rem;
+    color:var(--accent);
+    border:1px solid rgba(56,189,248,0.3);
+    background:rgba(56,189,248,0.1);
+    margin-bottom:6px;
+  }
+
+  .label.green {
+    color:var(--accent2);
+    border-color:rgba(34,197,94,0.3);
+    background:rgba(34,197,94,0.1);
+  }
+
+  .footer {
+    margin-top:36px;
+    padding-top:14px;
+    border-top:1px solid var(--border);
+    text-align:center;
+    font-size:.82rem;
+    color:var(--muted);
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h1>Technical Architecture Report</h1>
+    <div class="sub">Governance & Excellence Platform — Nefryx</div>
+  </div>
+</header>
+
+<main>
+
+<!-- SECTION 1 -->
+<section class="section">
+  <h2>1. Architectural Overview</h2>
+  <p class="lead">
+    This platform is designed as a modular, API-first governance and operational excellence system modeled on the
+    Criterion → Capability → Metric → Observation → Evidence hierarchy defined in the design reports. The architecture
+    supports bilingual UX (AR/EN), robust workflows, evidence integrity, and multi-unit governance with scoped access.
+  </p>
+
+  <div class="diagram">
+<pre>
+[Clients]  
+    ├── Web Frontend (AR/EN, RTL/LTR, React/Vue)
+    ├── Admin Panel
+    └── External Integrations (Drive Picker, Export Tools)
+
+[Backend API Layer]
+    ├── Auth Service (RBAC, RoleBind, Scope)
+    ├── Criterion Service
+    ├── Capability Service
+    ├── Metric Service
+    ├── Observation Service (+ validation engine)
+    ├── Evidence Service (+ hashing)
+    ├── Workflow Engine
+    ├── Export Engine (PDF/DOCX)
+    └── Integration Service (Google Drive / OneDrive)
+
+[Database Layer]
+    ├── Core Entities (Criterion, Capability, Metric...)
+    ├── Time-Series Data (Observation)
+    ├── Evidence Storage & Hashes
+    ├── Workflow Tables
+    └── RBAC Tables
+
+[Storage]
+    ├── Local/Bucket Storage (evidence)
+    └── External Cloud (Drive Integration)
+
+[DevOps]
+    ├── CI/CD: GitHub Actions
+    ├── Dockerized Services
+    └── Staging + Production Environments
+</pre>
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="section">
+  <h2>2. Core Components</h2>
+  <p class="lead">Each component implements a well-defined part of the governance and quality workflow.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Backend API</h3>
+      <p>REST API following the structure suggested in the design report.</p>
+      <ul>
+        <li>Stateless requests with JWT/Session authentication.</li>
+        <li>OpenAPI/Swagger for documentation.</li>
+        <li>Validation layer for metrics and dimensions.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Frontend Web Client (AR/EN)</h3>
+      <p>Modular UI with bilingual support.</p>
+      <ul>
+        <li>RTL/LTR switch.</li>
+        <li>Admin + Reviewer + Quality Officer dashboards.</li>
+        <li>Evidence viewer + approval UI.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Workflow Engine</h3>
+      <p>Lightweight workflow for evidence & observations.</p>
+      <ul>
+        <li>Draft → Submitted → Approved / Rejected.</li>
+        <li>Audit trail for actions & comments.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Export Engine</h3>
+      <p>Dynamic generation of DOCX/PDF reports.</p>
+      <ul>
+        <li>Self-study reports (AR/EN).</li>
+        <li>KPI catalogs, evidence registers.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Integration Layer</h3>
+      <p>Google Drive & OneDrive connectors.</p>
+      <ul>
+        <li>OAuth2 user authentication.</li>
+        <li>Evidence referencing via Drive URLs.</li>
+        <li>Metadata ingestion.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>RBAC & Scope</h3>
+      <p>Multi-entity scoped roles based on Ent model.</p>
+      <ul>
+        <li>Role → Permission mapping.</li>
+        <li>Scope: org unit, program, service.</li>
+        <li>Auditable role assignments.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="section">
+  <h2>3. ERD Summary (Based on Final Design)</h2>
+  <p class="lead">
+    The ERD defines the canonical structure for all governance, KPI, and evidence operations in the platform. Below is
+    a summarized version aligned with the uploaded design files.
+  </p>
+
+  <div class="diagram">
+<pre>
+Criterion (1) ──< Capability (*)  
+Capability (*) ──< MetricCapability >── (*) Metric  
+Metric (1) ──< Target (*)  
+Metric (1) ──< Observation (*)  
+Metric (*) ──< MetricDep >── (*) Metric  
+Observation (1) ──< Evidence (*)  
+Ent (Base Polymorphic)
+  ├── OrgUnit
+  ├── Service
+  ├── Plan / Task
+  ├── RiskItem
+  └── Digital/Innovation Profiles
+
+WorkflowInstance (generic)
+  ├── Applies to Observation
+  ├── Applies to Evidence
+  └── Tracks states/actions/comments/time
+</pre>
+  </div>
+
+  <h3>Key ERD Insights</h3>
+  <ul>
+    <li><strong>Criterion → Capability</strong> is the backbone of governance structure.</li>
+    <li><strong>Metric</strong> attaches to capabilities (primary + supporting).</li>
+    <li><strong>Observation uniqueness</strong> enforced by (metric, period, dimensions).</li>
+    <li><strong>Evidence</strong> can link either to entities (via Ent) or to specific observations.</li>
+    <li><strong>Ent polymorphism</strong> simplifies modeling of org units, services, plans, risks, etc.</li>
+  </ul>
+</section>
+
+<!-- SECTION 4 -->
+<section class="section">
+  <h2>4. Backend Subsystem Design</h2>
+  <p class="lead">The backend is organized into logical domains reflecting the ERD.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Subsystem</th>
+        <th>Description</th>
+        <th>Key Models</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Criterion Service</td>
+        <td>Manages the 10 main governance criteria.</td>
+        <td>Criterion, Capability</td>
+      </tr>
+
+      <tr>
+        <td>Metric Service</td>
+        <td>Defines KPIs with structure, units, frequency, formulas, dimensions.</td>
+        <td>Metric, MetricCapability, MetricDep, Target</td>
+      </tr>
+
+      <tr>
+        <td>Observation Service</td>
+        <td>Manages data collection, validation, and approvals.</td>
+        <td>Observation, DataSource</td>
+      </tr>
+
+      <tr>
+        <td>Evidence Service</td>
+        <td>Uploads files, generates SHA-256 hashes, links evidence.</td>
+        <td>Evidence</td>
+      </tr>
+
+      <tr>
+        <td>Workflow Engine</td>
+        <td>Controls lifecycle of reviews.</td>
+        <td>WorkflowInstance, WorkflowAction</td>
+      </tr>
+
+      <tr>
+        <td>RBAC & Scope</td>
+        <td>Permissions per org unit and service.</td>
+        <td>Role, Permission, RoleBind, Scope</td>
+      </tr>
+
+      <tr>
+        <td>Entity Model</td>
+        <td>Unified representation of organizational data.</td>
+        <td>Ent, OrgUnit, Service, Plan, RiskItem</td>
+      </tr>
+
+      <tr>
+        <td>Integration Layer</td>
+        <td>External cloud & export connections.</td>
+        <td>DriveFile, ExportJob</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SECTION 5 -->
+<section class="section">
+  <h2>5. Workflow Engine Architecture</h2>
+  <p class="lead">A generic workflow engine powers both evidence and observation approvals.</p>
+
+  <div class="diagram">
+<pre>
+WorkflowInstance
+    id
+    entity_type  (e.g., 'Observation', 'Evidence')
+    entity_id
+    status       (Draft, Submitted, Approved, Rejected)
+    created_at
+    updated_at
+
+WorkflowAction
+    id
+    workflow_instance_id
+    user_id
+    action       (Submit, Approve, Reject)
+    comment
+    timestamp
+</pre>
+  </div>
+
+  <h3>Design Notes</h3>
+  <ul>
+    <li>Single generic engine simplifies maintenance.</li>
+    <li>Easy to extend later to Plans, Risks, or Service definitions.</li>
+    <li>Security enforced via RBAC + scope mapping.</li>
+  </ul>
+</section>
+
+<!-- SECTION 6 -->
+<section class="section">
+  <h2>6. RBAC Model with Scope</h2>
+  <p class="lead">Access control is based on user roles and the organizational entities they are allowed to manage.</p>
+
+  <div class="diagram">
+<pre>
+User
+RoleBind
+    user_id
+    role_id
+    scope_entity_id (Ent.id)
+
+Role
+    name (Admin, QO, Reviewer, DS, PC)
+
+Permission
+    code (e.g., 'metric.edit', 'observation.approve')
+    role_id
+</pre>
+  </div>
+
+  <h3>Principles</h3>
+  <ul>
+    <li>Every user may have multiple roles with different scopes.</li>
+    <li>Scopes are tied to <strong>Ent</strong> records (OrgUnit, Service, Program).</li>
+    <li>Permissions checked per API route.</li>
+    <li>All role assignments auditable.</li>
+  </ul>
+</section>
+
+<!-- SECTION 7 -->
+<section class="section">
+  <h2>7. Integrations Architecture</h2>
+  <p class="lead">
+    The system integrates with external cloud storage for evidence and supports exporting institutional reports.
+  </p>
+
+  <h3 class="label">Google Drive / OneDrive Integration</h3>
+  <ul>
+    <li>OAuth2 authorization per user.</li>
+    <li>Access tokens stored securely with refresh mechanism.</li>
+    <li>Evidence stored as link + metadata (title, mime-type, size, hash).</li>
+    <li>Local fallback for direct uploads.</li>
+  </ul>
+
+  <h3 class="label green">Export Engine (PDF/DOCX)</h3>
+  <ul>
+    <li>Uses HTML templates for consistent bilingual formatting.</li>
+    <li>Supports institutional branding: logos, headers, footers.</li>
+    <li>Exports:
+      <ul>
+        <li>Self-study report</li>
+        <li>KPI catalog</li>
+        <li>Evidence register</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<!-- SECTION 8 -->
+<section class="section">
+  <h2>8. Deployment & DevOps Architecture</h2>
+  <p class="lead">Reliable operations and maintainability are ensured via containerized services and CI/CD pipelines.</p>
+
+  <div class="diagram">
+<pre>
+[GitHub]
+   ├── PR checks (lint, unit tests)
+   ├── CI pipeline (build, test, package)
+   └── CD to Staging
+
+[Dockerized Services]
+   ├── Backend API
+   ├── Frontend UI
+   ├── DB migrations
+   └── Reverse Proxy (NGINX)
+
+[Environments]
+   ├── Staging (auto-deploy)
+   └── Production (manual promote)
+
+[Monitoring]
+   ├── Prometheus (metrics)
+   ├── Grafana (dashboards)
+   └── Structured logs
+</pre>
+  </div>
+
+  <h3>Ops Considerations</h3>
+  <ul>
+    <li>Nightly backups of database + evidence files.</li>
+    <li>Disaster recovery with RPO < 24 hours.</li>
+    <li>Performance: API response target &lt; 500 ms.</li>
+    <li>Security:
+      <ul>
+        <li>HTTPS enforced</li>
+        <li>Secure cookie/session handling</li>
+        <li>Token encryption for integrations</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<div class="footer">
+  This technical architecture represents the minimum required for a robust 90-day MLP
+  delivery of the Governance & Excellence Platform. Additional modules and automation
+  can be layered on top once this foundation is successfully adopted.
+</div>
+
+</main>
+</body>
+</html>
