@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>منصة الحوكمة والتميز – لوحة التحكم</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-mark">ح</div>
+        <div class="platform-title">
+          <div class="platform-title-main">منصة الحوكمة والتميز</div>
+          <div class="platform-title-sub">إدارة المعايير، القدرات، مؤشرات الأداء والأدلة</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-toggle">
+          <button class="lang-chip active">عربي</button>
+          <button class="lang-chip" onclick="window.location.href='index.html'">EN</button>
+        </div>
+        <div class="user-pill">
+          <div class="user-avatar">مس</div>
+          <div class="user-meta">
+            <div class="user-name">مستخدم المنصة</div>
+            <div class="user-role">مسؤول حوكمة</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-section-title">التنقل الرئيسي</div>
+        <ul class="nav-list">
+          <li class="nav-item active">
+            <span class="nav-item-icon">لو</span>
+            <span class="nav-item-label"><a href="index.html">لوحة التحكم</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">مع</span>
+            <span class="nav-item-label"><a href="criteria.html">المعايير</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">قد</span>
+            <span class="nav-item-label"><a href="capabilities.html">القدرات</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">مؤ</span>
+            <span class="nav-item-label"><a href="kpi.html">مؤشرات الأداء</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">قس</span>
+            <span class="nav-item-label"><a href="observations.html">القياسات</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">دل</span>
+            <span class="nav-item-label"><a href="evidence.html">الأدلة</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">سر</span>
+            <span class="nav-item-label"><a href="workflows.html">سير العمل</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">جه</span>
+            <span class="nav-item-label"><a href="entities.html">الجهات</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">إع</span>
+            <span class="nav-item-label"><a href="settings.html">الإعدادات</a></span>
+          </li>
+          <li class="nav-item">
+            <span class="nav-item-icon">تق</span>
+            <span class="nav-item-label"><a href="export.html">التقارير</a></span>
+          </li>
+        </ul>
+        <div class="sidebar-footer">
+          منصة حوكمة و تميز مؤسسي
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <section class="section" id="dashboard">
+          <div class="section-header">
+            <h1 class="section-title">
+              لوحة التميز
+              <span class="section-title-pill">نظرة عامة تنفيذية</span>
+            </h1>
+            <div class="section-actions">
+              <input class="search-input" placeholder="بحث عن جهة أو معيار..." />
+              <button class="btn btn-ghost btn-sm">تخصيص اللوحة</button>
+              <button class="btn btn-primary btn-sm">إنشاء تقرير سريع</button>
+            </div>
+          </div>
+
+          <!-- KPI Summary Cards -->
+          <div class="kpi-row" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:16px;">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span>الدرجة الكلية للتميز</span>
+                <span class="kpi-chip">المستوى المؤسسي</span>
+              </div>
+              <div class="kpi-value-row">
+                <div class="kpi-value">82%</div>
+                <div class="kpi-trend up">
+                  ▲ +4%
+                  <span>عن الفترة السابقة</span>
+                </div>
+              </div>
+              <div class="kpi-footer">
+                آخر تحديث: الربع الثاني - السنة الحالية
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span>اكتمال الأدلة</span>
+                <span class="kpi-chip">جميع المعايير</span>
+              </div>
+              <div class="kpi-value-row">
+                <div class="kpi-value">68%</div>
+                <div class="kpi-trend up">
+                  ▲ +12
+                  <span>ملف جديد هذا الشهر</span>
+                </div>
+              </div>
+              <div class="kpi-footer">
+                عدد الأدلة المطلوبة: 240 | المرفوعة: 163
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span>مؤشرات الأداء النشطة</span>
+                <span class="kpi-chip">تشغيلي + استراتيجي</span>
+              </div>
+              <div class="kpi-value-row">
+                <div class="kpi-value">54</div>
+                <div class="kpi-trend up">
+                  ● 39
+                  <span>ضمن النطاق المستهدف</span>
+                </div>
+              </div>
+              <div class="kpi-footer">
+                8 مؤشرات بحاجة لمراجعة أهداف
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span>الطلبات المعلقة</span>
+                <span class="kpi-chip">سير العمل</span>
+              </div>
+              <div class="kpi-value-row">
+                <div class="kpi-value">17</div>
+                <div class="kpi-trend down" style="background:rgba(239,68,68,0.12);color:#b91c1c;">
+                  ● 5
+                  <span>تجاوزت مدة SLA</span>
+                </div>
+              </div>
+              <div class="kpi-footer">
+                تشمل أدلة، قياسات، وتحديث معايير
+              </div>
+            </div>
+          </div>
+
+          <!-- Criteria Cards Overview -->
+          <div class="criterion-row" style="background:#f9fafb;border-radius:var(--radius-md);padding:12px;border:1px dashed var(--border-strong);margin-bottom:16px;">
+            <div class="criterion-row-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <div class="criterion-row-title" style="font-size:14px;font-weight:500;color:var(--text-muted);">المعايير الرئيسية (10)</div>
+              <a class="btn btn-sm" href="criteria.html">عرض جميع المعايير</a>
+            </div>
+            <div class="criterion-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;">
+              <!-- Sample of five cards; replicate as needed -->
+              <div class="criterion-card" style="background:#ffffff;border-radius:var(--radius-md);border:1px solid var(--border-subtle);padding:10px 10px 8px;display:flex;flex-direction:column;gap:6px;">
+                <div class="criterion-top" style="display:flex;align-items:center;gap:8px;">
+                  <div class="criterion-icon" style="width:28px;height:28px;border-radius:999px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--primary-strong);">١</div>
+                  <div>
+                    <div class="criterion-title" style="font-size:13px;font-weight:500;">القيادة والحوكمة</div>
+                    <div class="criterion-meta" style="display:flex;flex-wrap:wrap;gap:4px;font-size:11px;color:var(--text-soft);">
+                      <span class="criterion-tag" style="padding:2px 6px;border-radius:999px;background:#f3f4f6;">اتجاه KPI: تصاعدي</span>
+                      <span class="criterion-tag" style="padding:2px 6px;border-radius:999px;background:#f3f4f6;">نضج: متقدم</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="criterion-footer" style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+                  <a class="link-btn" href="criteria.html" style="font-size:11px;color:var(--primary-strong);text-decoration:none;">عرض المعيار ⟵</a>
+                  <span class="criterion-tag" style="padding:2px 6px;border-radius:999px;background:#f3f4f6;">وزن: 18%</span>
+                </div>
+              </div>
+              <!-- Additional cards omitted for brevity -->
+            </div>
+          </div>
+
+          <!-- Recent Activity Feed -->
+          <div class="activity-row" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;">
+            <div class="activity-list" style="background:#f9fafb;border-radius:var(--radius-md);border:1px solid var(--border-subtle);padding:10px 10px 6px;display:flex;flex-direction:column;gap:6px;">
+              <div class="activity-title" style="font-size:13px;font-weight:500;margin-bottom:4px;color:var(--text-muted);">أحدث الموافقات</div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e5e7eb;">
+                <span class="activity-item-main" style="color:var(--text-main);">اعتماد دليل حوكمة البيانات</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">منذ ٣ ساعات</span>
+              </div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e5e7eb;">
+                <span class="activity-item-main" style="color:var(--text-main);">موافقة على قياس مؤشر رضا المتعاملين</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">اليوم</span>
+              </div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;">
+                <span class="activity-item-main" style="color:var(--text-main);">إغلاق دورة مراجعة معيار الاستراتيجية</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">أمس</span>
+              </div>
+            </div>
+            <div class="activity-list" style="background:#f9fafb;border-radius:var(--radius-md);border:1px solid var(--border-subtle);padding:10px 10px 6px;display:flex;flex-direction:column;gap:6px;">
+              <div class="activity-title" style="font-size:13px;font-weight:500;margin-bottom:4px;color:var(--text-muted);">حركة الأدلة</div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e5e7eb;">
+                <span class="activity-item-main" style="color:var(--text-main);">رفع ملف: سياسة إدارة المخاطر المؤسسية</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">جهة: مكتب الحوكمة</span>
+              </div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e5e7eb;">
+                <span class="activity-item-main" style="color:var(--text-main);">تحديث دليل: خطة استمرارية الأعمال</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">معيار: الخدمات والعمليات</span>
+              </div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;">
+                <span class="activity-item-main" style="color:var(--text-main);">إضافة نسخة مترجمة لدليل الموارد البشرية</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">باللغتين</span>
+              </div>
+            </div>
+            <div class="activity-list" style="background:#f9fafb;border-radius:var(--radius-md);border:1px solid var(--border-subtle);padding:10px 10px 6px;display:flex;flex-direction:column;gap:6px;">
+              <div class="activity-title" style="font-size:13px;font-weight:500;margin-bottom:4px;color:var(--text-muted);">القياسات الأخيرة</div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e5e7eb;">
+                <span class="activity-item-main" style="color:var(--text-main);">تسجيل قياس: زمن إنجاز الخدمة</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">الربع الثاني</span>
+              </div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e5e7eb;">
+                <span class="activity-item-main" style="color:var(--text-main);">تحديث قياس: مؤشر رضا الموظفين</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">المسح السنوي</span>
+              </div>
+              <div class="activity-item" style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding:4px 0;">
+                <span class="activity-item-main" style="color:var(--text-main);">إضافة قياس تجريبي لمؤشر الابتكار</span>
+                <span class="activity-item-meta" style="font-size:11px;color:var(--text-soft);">تحت المراجعة</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
