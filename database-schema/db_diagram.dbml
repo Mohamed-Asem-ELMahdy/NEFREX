@@ -1,0 +1,185 @@
+table criterion{
+  id UUID [pk]
+  name string
+  code string
+  weight number
+  description text
+  maturity_level text
+}
+
+table capability{
+  id uuid [pk]
+  criterion_id uuid [ref: > criterion.id]
+  name string
+  code string
+  description text
+  maturity_level text
+}
+
+table kpi{
+  id uuid [pk]
+  code string
+  name string
+  description_ar text
+  description_en text
+  frequency number
+  preferred_trend number
+  collection_method text
+  measurement_unit uuid [ref: > measurement_unit.id]
+  capability_id uuid [ref: > capability.id]
+  formula text
+  validations text
+  required_permission uuid
+  created_at date
+  valid_to date
+  
+}
+table measurement_unit{
+  id uuid
+  name text
+  type text
+}
+table target{
+  id uuid [pk]
+  kpi_id uuid
+  target_value number
+  tolerence_low number
+  tolerence_high number
+}
+table observation{
+  id uuid [pk]
+  value number
+  data_source uuid
+  workflow_id uuid
+  raw_data text
+  kpi_id uuid [ref: > kpi.id]
+  entered_by uuid
+  approved_by uuid
+  period_start date
+  period_end date
+  approved_at date
+}
+
+table evidence{
+  id uuid [pk]
+  title text
+  file_url text
+  entity_id uuid
+  hash text
+  uploaded_by uuid
+  uploaded_at date  
+}
+
+table workflow {
+  id uuid [pk]
+  observation_id uuid
+  entity_id uuid
+  description text
+  state text
+  updated_at date
+}
+table workflow_definition{
+  id uuid [pk]
+  workflow_id uuid [ref: > workflow.id]
+  old_state text
+  new_state text
+  approved_by uuid
+  updated_at date
+}
+table entity{
+  id uuid [pk]
+  name text
+  type string
+}
+
+table user{
+  id uuid [pk]
+  user_name string
+  org_unit uuid [ref: > entity.id]
+  display_name text
+  email text
+  role uuid
+  password text
+}
+
+table role{
+  id uuid [pk]
+  name text
+}
+
+table permission{
+  id uuid [pk]
+  name text
+  related_module text
+}
+
+
+table data_source{
+  id uuid [pk]
+  name text
+  responsible_user uuid
+  type string
+}
+
+table task{
+  id uuid [pk]
+  stauts text
+  assigned_to uuid
+  assigned_by uuid
+  related_module text
+  description text
+  assigned_at date
+  deadline date
+  priority text
+}
+table object_permission{
+  id uuid
+  object_id uuid
+  object_type string
+  permission_id uuid
+  indexes {
+    (object_id, object_type, permission_id) [unique]
+  }
+}
+table role_permission{
+  id uuid [pk]
+  role_id uuid
+  permission_id uuid
+  indexes { 
+    (role_id, permission_id) [unique]
+  }
+}
+
+table observation_evidence{
+  id uuid
+  observation_id uuid [ref: > observation.id]
+  evidence_id uuid [ref: > evidence.id]
+  indexes {
+    (observation_id, evidence_id) [unique]
+  }
+}
+
+table system_output{
+  id uuid
+  object_type text
+  desctiption text
+  verification_code text
+  generated_by uuid [ref: > user.id]
+  created_at date
+}
+table kpi_org_unit{
+  id uuid
+  kpi_id uuid [ref: > kpi.id]
+  org_unit_id uuid [ref: > entity.id]
+}
+ref: role_permission.permission_id - permission.id
+ref: role_permission.role_id - role.id
+ref: role.id - user.role
+ref observation_workflow: workflow.observation_id - observation.id
+ref entity_workflow: entity.id - workflow.entity_id
+ref entity_evidence: entity.id - evidence.entity_id
+ref user_work_flow: user.id - workflow_definition.approved_by
+ref user_data_source: user.id - data_source.responsible_user
+ref kpi_target: kpi.id - target.kpi_id
+ref task_user: task.assigned_to - user.id
+ref task_user: task.assigned_by - user.id
