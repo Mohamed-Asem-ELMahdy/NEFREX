@@ -1,0 +1,216 @@
+erDiagram
+
+    %% ======================================
+    %% ENTITIES
+    %% ======================================
+
+    criterion {
+        UUID id PK
+        string name
+        string code
+        number weight
+        text description
+        text maturity_level
+        boolean is_active 
+    }
+
+    capability {
+        uuid id PK
+        uuid criterion_id FK
+        string name
+        string code
+        text description
+        text maturity_level
+        boolean is_active 
+    }
+
+    kpi {
+        uuid id PK
+        string code
+        string name
+        text description_ar
+        text description_en
+        number frequency
+        number preferred_trend
+        text collection_method
+        uuid measurement_unit FK
+        uuid capability_id FK
+        text formula
+        text validations
+        uuid required_permission
+        date created_at
+        date valid_to
+        boolean is_active 
+    }
+
+    measurement_unit {
+        uuid id PK
+        text name
+        text type
+    }
+
+    target {
+        uuid id PK
+        uuid kpi_id FK
+        number target_value
+        number tolerence_low
+        number tolerence_high
+    }
+
+    observation {
+        uuid id PK
+        number value
+        uuid data_source
+        uuid workflow_id
+        text raw_data
+        uuid kpi_id FK
+        uuid entered_by
+        uuid approved_by
+        date period_start
+        date period_end
+        date approved_at
+    }
+
+    evidence {
+        uuid id PK
+        text title
+        text file_url
+        observation_id uuid FK
+        uuid entity_id
+        text hash
+        uuid uploaded_by
+        date uploaded_at
+    }
+
+    workflow {
+        uuid id PK
+        uuid observation_id
+        uuid entity_id
+        text description
+        text state
+        date updated_at
+    }
+
+    workflow_definition {
+        uuid id PK
+        uuid workflow_id FK
+        text old_state
+        text new_state
+        uuid approved_by
+        date updated_at
+    }
+
+    entity {
+        uuid id PK
+        text name
+        string type
+    }
+
+    user {
+        uuid id PK
+        string user_name
+        uuid org_unit FK
+        text display_name
+        text email
+        uuid role
+        text password
+        boolean is_active 
+    }
+
+    role {
+        uuid id PK
+        text name
+        permission_ids arrayField[]
+    }
+
+    permission {
+        uuid id PK
+        text name
+        text related_module
+    }
+
+    data_source {
+        uuid id PK
+        text name
+        uuid responsible_user
+        string type
+    }
+
+    task {
+        uuid id PK
+        text stauts
+        uuid assigned_to
+        uuid assigned_by
+        text related_module
+        text description
+        date assigned_at
+        date deadline
+        text priority
+    }
+
+    object_permission {
+        uuid id PK
+        uuid object_id
+        string object_type
+        uuid permission_id
+    }
+
+
+    system_output {
+        uuid id PK
+        text object_type
+        text desctiption
+        text verification_code
+        uuid generated_by FK
+        date created_at
+    }
+
+    %% this will be created by ManyToManyField in drf
+    kpi_org_unit {
+        uuid id PK
+        uuid kpi_id FK
+        uuid org_unit_id FK
+    }
+
+    %% ======================================
+    %% RELATIONSHIPS
+    %% ======================================
+
+    %% Criterion & Capability
+    criterion ||--o{ capability : "contains"
+    capability }o--|| criterion : "belongs to"
+
+    %% Capability & KPI
+    capability ||--o{ kpi : "has KPIs"
+    measurement_unit ||--o{ kpi : "unit for"
+
+    %% KPI Relations
+    kpi ||--o{ target : "has targets"
+    kpi ||--o{ observation : "has observations"
+
+    %% KPI ↔ Entity (Responsible Unit)
+    entity ||--o{ kpi_org_unit : "unit owns KPI"
+    kpi ||--o{ kpi_org_unit : "assigned to unit"
+
+    %% Observation & Evidence (1:N)
+    observation ||--o{ evidence : "supported by"
+
+    %% User & Workflow
+    observation ||--|| workflow : "has workflow"
+    entity ||--o{ workflow : "workflow for entity"
+    entity ||--o{ evidence : "evidence belongs to entity"
+    user ||--o{ workflow_definition : "approved by"
+
+    %% User data ownership
+    user ||--o{ data_source : "responsible for"
+
+    %% Tasks
+    user ||--o{ task : "assigned to"
+    user ||--o{ task : "assigned by"
+
+    %% System Output
+    user ||--o{ system_output : "generates"
+
+    %% Roles
+    role ||--o{ user : "assigned role"
+    permission ||--o{ object_permission: "granted on"
