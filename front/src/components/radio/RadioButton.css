@@ -1,0 +1,41 @@
+/**************************************************Checkbox**************************************************/
+.RADIOBUTTON { position: relative; display: inline-flex; align-items: center; gap: 5px; }
+.RADIOBUTTON input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+/*----------size----------*/
+.rbtn-m { font-size: 14px; width: 18px; height: 18px; }
+.rbtn-s { font-size: 10px; width: 14px; height: 14px; }
+
+/*----------shape----------*/
+.rbtn-rectangle { border-radius:  2px; }
+.rbtn-circle    { border-radius:100px; }
+
+/* ++++++++++++++++++++++++++++++++++ box ++++++++++++++++++++++++++++++++++ */
+.rbtn-box { border: 1px solid var(--neutral-grey-text-200); transition: all 300ms ease-out; background-color: var(--common-white); }
+
+/*----------hover----------*/
+.RADIOBUTTON:hover .rbtn-box { background-color: var(--primary-blue-50); }
+
+/*----------checked----------*/
+
+
+/*----------disabled----------*/
+.RADIOBUTTON input:disabled + .rbtn-box { background-color: var(--common-white); border-color: var(--neutral-disabled-color-2); }
+
+/* +++++++++++++++++++++++++ inner circle/rectangle +++++++++++++++++++++++++ */
+.rbtn-box::after { content: ""; position: absolute; background-color: transparent; transition: background-color 300ms ease-out; }
+
+/*----------checked----------*/
+.RADIOBUTTON input:checked       + .rbtn-box::after { background-color: var(--primary-blue-400); }
+.RADIOBUTTON input:checked:hover + .rbtn-box::after { background-color: var(--primary-blue-500); }
+
+/*----------disabled----------*/
+.RADIOBUTTON input:disabled + .rbtn-box::after { background-color: var(--neutral-disabled-color-1); }
+
+/*----------size----------*/
+.rbtn-m.rbtn-box::after { width: 12px; height: 12px; transform: translate( 3px, 3px);}
+.rbtn-s.rbtn-box::after { width: 10px; height: 10px; transform: translate( 2px, 2px);}
+
+/*----------shape----------*/
+.rbtn-rectangle.rbtn-box::after { border-radius:   1px; }
+.rbtn-circle.rbtn-box::after    { border-radius: 100px; }

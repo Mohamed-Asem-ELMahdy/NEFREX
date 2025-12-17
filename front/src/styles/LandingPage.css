@@ -1,0 +1,12 @@
+/* Landing page background color */
+body{
+	background-color: #F3F4FA;
+	min-height: 100vh;
+}
+
+/*Optionally, a page-scoped container can use the same color:
+.landingPage {
+	background-color: #F3F4FA;
+	min-height: 100vh;
+}
+*/

@@ -1,0 +1,78 @@
+/* Container for the whole navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  margin: 2rem 4rem;
+  border-radius: 5%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 50; /* Keeps it on top of other content */
+  min-height: 4rem;
+}
+
+/* Logo styling */
+.logo{
+  width: 140px; /* default width, adjust as needed */
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.logo > img {
+  width: 100%;
+  height: auto;
+}
+
+/* Navigation Links */
+.navLinks {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: #4b5563;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navLinks a:hover {
+  color: #2563eb; /* Blue highlight on hover */
+}
+
+/* Action buttons container */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.langToggle {
+  background: none;
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ctaButton {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ctaButton:hover {
+  background-color: #1d4ed8;
+}

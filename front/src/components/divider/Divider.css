@@ -1,0 +1,10 @@
+/**************************************************Divider**************************************************/
+.DIVIDER { width: 100%; }
+
+/*----------variant----------*/
+.dvr-1 { border: 0.5px solid var(--neutral-grey-text-200); }
+.dvr-2 { border: 0.5px solid var(--neutral-grey-text-300); }
+.dvr-3 { border: 0.5px solid var(--neutral-grey-text-400); }
+.dvr-4 { border:   1px solid var(--neutral-grey-text-200); }
+.dvr-5 { border:   1px solid var(--neutral-grey-text-300); }
+.dvr-6 { border:   1px solid var(--neutral-grey-text-400); }

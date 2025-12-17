@@ -1,0 +1,144 @@
+/**************************************************Inputs**************************************************/
+.input-wrapper { position: relative; width: fit-content; }
+.INPUT { font-family: "SF Pro", sans-serif; font-weight: 400; letter-spacing: 0px; transition: all 300ms ease-out; outline: none; padding: 0px 30px 0px 12px; width: 237px; }
+
+/*----------size----------*/
+.input-l .INPUT:not(.input-text-area) { font-size: 13px; line-height: 16px; height: 40px; }
+.input-m .INPUT:not(.input-text-area) { font-size: 13px; line-height: 16px; height: 34px; }
+.input-s .INPUT:not(.input-text-area) { font-size: 12px; line-height: 15px; height: 25px; } 
+
+.input-l .INPUT.input-text-area { font-size: 13px; line-height: 16px; height: 100px; resize: none; padding: 5px 25px 5px 12px; overflow: hidden; }
+.input-m .INPUT.input-text-area { font-size: 13px; line-height: 16px; height:  80px; resize: none; padding: 5px 25px 5px 12px; overflow: hidden; }
+.input-s .INPUT.input-text-area { font-size: 12px; line-height: 15px; height:  60px; resize: none; padding: 5px 25px 5px 12px; overflow: hidden; }
+
+/*----------shape----------*/
+.input-rectangle .INPUT{ border-radius:   4px; }
+.input-circle    .INPUT{ border-radius: 100px; }
+
+/* ++++++++++++++++++++++++++++++++++ state ++++++++++++++++++++++++++++++++++ */
+/*----------placeholder in all states----------*/
+.INPUT::placeholder                                                       { color: var(--neutral-grey-text-300); }
+.input-wrapper:has(input:disabled, textarea:disabled) .INPUT::placeholder { color: var(--neutral-disabled-color-2); }
+
+/*----------default----------*/
+.input-default                                  .INPUT { border: 1px solid var(--neutral-grey-text-100); background-color: var(--common-white); color: var(--neutral-grey-text-900); }
+.input-default:hover                            .INPUT { border-color: var(--primary-blue-500); }
+.input-default:has(input:focus, textarea:focus) .INPUT { border-color: var(--primary-blue-500); background-color: var(--primary-blue-50);  box-shadow: 0px 0px 0px 2px hsla(237, 100%, 94%, 1); }
+
+/*----------error----------*/
+.input-error                                               .INPUT { background-color: var(--common-white); border: 1px solid var(--secondary-red-500); color: var(--secondary-red-500); }
+.input-error:is(:hover, :has(input:focus, textarea:focus)) .INPUT { background-color: var(--secondary-red-50); color: var(--neutral-grey-text-900); }
+
+/*----------warning----------*/
+.input-warning                                               .INPUT { background-color: var(--common-white); border: 1px solid var(--secondary-yellow-500); color: var(--secondary-yellow-500); }
+.input-warning:is(:hover, :has(input:focus, textarea:focus)) .INPUT { background-color: var(--secondary-yellow-50); color: var(--neutral-grey-text-900); }
+
+/*----------success----------*/
+.input-success                                               .INPUT { background-color: var(--common-white); border: 1px solid var(--secondary-green-500); color: var(--secondary-green-500);}
+.input-success:is(:hover, :has(input:focus, textarea:focus)) .INPUT { background-color: var(--secondary-green-50); color: var(--neutral-grey-text-900); }
+
+/*----------disabled----------*/
+.input-wrapper:has(input:disabled, textarea:disabled) .INPUT { color: var(--neutral-disabled-color-2); border-color: var(--neutral-disabled-color-2); background-color: var(--neutral-disabled-color-1); }
+
+/* ++++++++++++++++++++++++++++++++++ icon inside input ++++++++++++++++++++++++++++++++++ */
+/*----------icon color----------*/
+.input-wrapper:is(.input-default, .input-error, .input-warning, .input-success):is(:hover, :has(input:focus)) .input-icon:is(.icon-text, .icon-password, .icon-date, .icon-increase, .icon-decrease, .icon-select, .icon-search) { color: var(--neutral-grey-text-900); }
+.input-default .input-icon:is(.icon-date, .icon-increase, .icon-decrease, .icon-select, .icon-search)  { color: var(--neutral-grey-text-900); }
+.input-error   .input-icon:is(.icon-date, .icon-increase, .icon-decrease, .icon-select, .icon-search)  { color: var(--secondary-red-500);     }
+.input-warning .input-icon:is(.icon-date, .icon-increase, .icon-decrease, .icon-select, .icon-search)  { color: var(--secondary-yellow-500);  }
+.input-success .input-icon:is(.icon-date, .icon-increase, .icon-decrease, .icon-select, .icon-search)  { color: var(--secondary-green-500);   }
+.input-wrapper:is(.input-default, .input-error, .input-warning, .input-success):has(input:disabled) .input-icon:is(.icon-date, .icon-increase, .icon-decrease, .icon-select, .icon-search) { color: var(--neutral-disabled-color-2); pointer-events: none; }
+
+/*----------icon for {text, password}----------*/
+.input-icon:is(.icon-text, .icon-password) { position: absolute; font-size: 14px; cursor: pointer; opacity: 0; pointer-events: none; } 
+/*----------when icon show for {text, password}----------*/
+.input-wrapper:not(:has(input:disabled)):hover .INPUT:not(:placeholder-shown) + .input-icon:is(.icon-text, .icon-password) { opacity: 1; pointer-events: all; }
+.INPUT:focus:not(:placeholder-shown)                + .input-icon:is(.icon-text, .icon-password) { opacity: 1; pointer-events: all; }
+
+/*----------icon for {date, number, select, search}----------*/
+.input-icon:is(.icon-date, .icon-increase, .icon-decrease, .icon-select, .icon-search) { position: absolute; font-size: 14px; cursor: pointer; opacity: 1; pointer-events: all; }
+
+/*----------place of icon for {text, password, date, number, select }----------*/
+.input-l .input-icon:is(.icon-text, .icon-password, .icon-date) { transform: translate( -26px, 14px); }
+.input-m .input-icon:is(.icon-text, .icon-password, .icon-date) { transform: translate( -26px, 11px); }
+.input-s .input-icon:is(.icon-text, .icon-password, .icon-date) { transform: translate( -26px,  7px); }
+
+.input-l .input-icon.icon-increase { transform: translate( -26px, 9px);  }
+.input-l .input-icon.icon-decrease { transform: translate( -26px, 19px); }
+.input-m .input-icon.icon-increase { transform: translate( -26px, 6px);  }
+.input-m .input-icon.icon-decrease { transform: translate( -26px, 16px); }
+.input-s .input-icon.icon-increase { transform: translate( -26px, 2px);  }
+.input-s .input-icon.icon-decrease { transform: translate( -26px, 12px); }
+
+.input-l .input-icon:is(.icon-select, .icon-search ) { transform: translate( -26px, 14px); rotate: (0deg); }
+.input-m .input-icon:is(.icon-select, .icon-search ) { transform: translate( -26px, 11px); rotate: (0deg); }
+.input-s .input-icon:is(.icon-select, .icon-search ) { transform: translate( -26px,  7px); rotate: (0deg); }
+
+/* ++++++++++++++++++++++++++++++++++ MESSAGE BELOW INPUT ++++++++++++++++++++++++++++++++++ */
+.input-message { margin-top: 6px; gap:4px; display: flex; justify-items: center; align-items: center; width: fit-content; } 
+
+/*---------- color ----------*/
+.message-default { color: var(--neutral-grey-text-500); }
+.message-error   { color: var(--secondary-red-500);     }
+.message-warning { color: var(--secondary-yellow-500);  }
+.message-success { color: var(--secondary-green-600);   }
+.input-wrapper:has(input:disabled) +.input-message { color: var(--neutral-grey-text-500); }
+
+/*---------- text-size ----------*/
+.message-l { font-size: 14px; line-height: 14px; } 
+.message-m { font-size: 14px; line-height: 14px; }
+.message-s { font-size: 13px; line-height: 13px; }
+
+/*---------- icon-size ----------*/
+.message-icon-l { font-size: 18px; }
+.message-icon-m { font-size: 18px; }
+.message-icon-s { font-size: 16px; }
+
+/* ++++++++++++++++++++++++++++++++++ special cases ++++++++++++++++++++++++++++++++++ */
+/*___________________for {select, search}___________________*/
+.icon-select { transition: transform 0.3s ease-out; }
+
+.input-wrapper:focus-within.input-l .icon-select {transform: translate(-26px, 14px) rotate(180deg); }
+.input-wrapper:focus-within.input-m .icon-select {transform: translate(-26px, 11px) rotate(180deg); }
+.input-wrapper:focus-within.input-s .icon-select {transform: translate(-26px,  7px) rotate(180deg); }
+
+.icon-search { transition: transform 0.3s ease-out; }
+
+.input-wrapper:focus-within.input-l .icon-search {transform: translate(-26px, 14px) rotate(90deg); }
+.input-wrapper:focus-within.input-m .icon-search {transform: translate(-26px, 11px) rotate(90deg); }
+.input-wrapper:focus-within.input-s .icon-search {transform: translate(-26px,  7px) rotate(90deg); }
+
+.input-select-dropdown {
+    position: absolute;
+    z-index: 100;              
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    list-style: none;
+    overflow-y: auto;
+    background: var(--common-white);;           
+    max-height: 180px;
+    border-radius: 10px;
+    padding: 4px 0;
+    width: 100%;
+    margin: 6px 0 0;
+}
+
+.input-select-dropdown li { padding: 10px 14px; font-size: 14px; transition: background-color 200ms ease-out; }
+
+.input-select-dropdown li.input-unselected       { background: var(--common-white); color: var(--neutral-grey-text-900); border-radius: 10px; }
+.input-select-dropdown li.input-unselected:hover { background-color: var(--neutral-disabled-color-1); }
+
+.input-select-dropdown li.input-selected       { background-color: var(--secondary-green-500); color: var(--common-white); font-weight: 500; border-radius: 10px; }
+.input-select-dropdown li.input-selected:hover { background-color: var(--secondary-green-400) }
+
+.input-select-dropdown li.input-empty { padding: 10px 14px; color: var(--neutral-disabled-color-2); }
+
+/*___________________temporary for date___________________*/
+input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+}
+
+/* Firefox */
+input[type="date"]::-moz-calendar-picker-indicator {
+    display: none;
+}
