@@ -27,6 +27,41 @@ build-job:       # This job runs in the build stage, which runs first.
     - echo "Compiling the code..."
     - echo "Compile complete."
 
+variables:
+  DB_DIR: database-schema/database
+  TEST_DIR: database-schema/database/test
+  SCHEMA_FILE: schema.sql
+  TEST_FILE: tests.sql
+
+.postgres-job:
+  image: postgres:18
+  services:
+    - name: postgres:18
+      alias: postgres
+  variables:
+    POSTGRES_DB: test_db
+    POSTGRES_USER: test_user
+    POSTGRES_PASSWORD: test_password
+  before_script:
+    - echo "Waiting for Postgres to be ready..."
+    - |
+      for i in {1..30}; do
+        pg_isready -h postgres -U "$POSTGRES_USER" && break
+        sleep 1
+      done
+    - echo "Postgres is ready."
+
+test-database-job:
+  stage: test
+  extends: .postgres-job
+  script:
+    - echo "Setting up test database..."
+    - echo "Applying schema"
+    - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f "$DB_DIR/$SCHEMA_FILE"
+    - echo "Running tests"
+    - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f "$TEST_DIR/$TEST_FILE"
+    - echo "Test database is set up."
+
 unit-test-job:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
