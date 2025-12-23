@@ -1,0 +1,358 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{sectsty}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{needspace}
+\usepackage{etoolbox}
+
+\setstretch{1.3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+\sectionfont{\LARGE}
+\subsectionfont{\Large}
+
+% Main titles start on a new page
+\pretocmd{\section}{\clearpage}{}{}
+
+% Prevent subtitle orphaning (subtitle alone at page bottom)
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+
+\begin{document}
+
+% ================== TITLE PAGE ==================
+\begin{center}
+{\Huge\textbf{NEFREX}}
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+{\Large Minia University, Faculty of Engineering}\\
+{\Large Computer and Systems Department}\\
+\vspace{0.5cm}
+{\Large Graduation Project}\\
+{\Large 2025 -- 2026}
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+{\Large\textbf{Prepared By:}}
+
+\vspace{0.3cm}
+
+{\large Eng. Eslam Taha}\\
+{\large Eng. Mahmoud Saber}\\
+{\large Eng. Mohamed Asem}\\
+{\large Eng. Mohamed Atef}
+\end{center}
+
+\vspace{0.8cm}
+
+\begin{center}
+{\Large\textbf{Supervised By:}}
+
+\vspace{0.3cm}
+
+{\large Dr. Ahmed Mahmoud}\\
+{\large Eng. Abdo Aid}
+\end{center}
+
+% ================== PROJECT OVERVIEW ==================
+\section*{1) Project Overview}
+
+    \subsection*{1.1) Problem statement}
+
+        In many faculties and government institutions, paper-based transactions remain the standard method for record-keeping and administrative processes. However, this reliance on physical documents introduces significant challenges and inefficiencies:
+
+        \begin{itemize}
+            \item \textbf{Human Errors:} Data entry mistakes, misfiling, and document loss are common, leading to inaccurate records and operational disruptions. 
+            \item \textbf{Process and Workflow Inefficiencies:} Manual handling of papers causes delays in processing, slowing down administrative workflows. 
+            \item \textbf{Storage and Physical Risks:} Documents are vulnerable to damage from fire, water, or natural deterioration, and long-term storage consumes substantial physical space. 
+            \item \textbf{Communication and Traceability Issues:} Handwritten notes can be misinterpreted, and tracking document handling is difficult, resulting in inconsistent records and costly corrections. 
+            \item \textbf{Data Aggregation Challenges:} \textbf{:} Paper-based information is hard to summarize, analyze, and share across departments, delaying decision-making and reducing organizational efficiency. 
+        \end{itemize}
+
+        These issues collectively hinder operational effectiveness, increase costs, and create barriers to timely and informed decision-making. Therefore, there is a need for a modern, digital system that can replace paper-based processes with a secure, efficient, and easily traceable solution.
+
+    \newpage
+    \subsection*{1.2) Short Description}
+
+        This system is designed to replace traditional paper-based processes in faculties and government institutions by providing a digital platform for managing and monitoring operations. It offers comprehensive statistics on quality management, including circuit performance and continuous monitoring, while ensuring accurate, traceable, and easily accessible records. The system enhances decision-making by presenting data clearly through interactive visualizations such as charts and graphs, reducing errors, improving workflow efficiency, and enabling timely, informed administrative actions.
+
+    \subsection*{1.3) Goals}
+
+        \begin{enumerate}[label=\roman*.]
+            \item \textbf{Eliminate errors and inefficiencies} -- Minimize human mistakes and paper-related delays by providing accurate, digital records.
+            \item \textbf{Monitor quality continuously} -- Track circuit performance and other quality metrics in real-time for consistent oversight.
+            \item \textbf{Analyze data effectively} -- Offer clear, actionable statistics to evaluate performance and quality across processes.
+            \item \textbf{Support informed decision-making} -- Present insights through intuitive visualizations such as charts and graphs, enabling timely, data-driven decisions.
+            \item \textbf{Enhance overall quality management} -- Identify trends, detect issues early, and optimize processes to maintain high standards across operations.
+        \end{enumerate}
+
+    \newpage
+    \subsection*{1.4) Objectives}
+
+        \begin{itemize}
+            \item \textbf{Digitize quality management processes to reduce reliance on paper-based transactions and minimize human errors.} 
+            \item \textbf{Provide continuous and real-time monitoring of circuit performance and key quality metrics}. 
+            \item \textbf{Ensure data accuracy and consistency through validation logic and controlled data entry}. 
+            \item \textbf{Support informed decision-making by presenting data through clear dashboards, charts, and analytical reports}. 
+            \item \textbf{Enable role-based access to the system to meet the needs of different users, including quality engineers, managers, and executives}.
+            \item \textbf{Facilitate efficient reporting and data exporting to support documentation and auditing requirements.} 
+            \item \textbf{Improve system accessibility and usability through responsive design and multilingual support (English/Arabic) with automatic RTL/LTR layout switching}. 
+            \item \textbf{Enhance overall quality management by identifying trends, detecting issues early, and supporting continuous improvement initiatives.} 
+        \end{itemize}
+
+    \newpage
+    \subsection*{1.5) Target Users}
+
+        \begin{itemize}
+            \item \textbf{Quality Control Engineers} – Professionals responsible for monitoring and maintaining quality standards across processes. 
+            \item \textbf{Operations Managers} – Individuals making informed decisions based on performance metrics and workflow data. 
+            \item \textbf{Process Analysts} – Users analyzing circuits, operations, and workflows to identify areas for improvement. 
+            \item \textbf{Management \& Executives} – Decision-makers who rely on clear, visual reports to guide strategy and policy. 
+            \item \textbf{Technical Teams} – Staff implementing improvements based on monitored statistics and quality insights.
+        \end{itemize}
+
+% ================== TECHNOLOGIES ==================
+\section*{2) Technologies Used}
+
+    \subsection*{2.1) Frameworks}
+    
+        React.js (for frontend).
+
+    \subsection*{2.2) Libraries}
+    
+        \begin{enumerate}[label=\roman*.]
+            \item   \textbf{React Icons} – Provides a huge collection of icons from multiple sets (Font Awesome, Material Icons, Bootstrap Icons, etc.).
+        \end{enumerate}
+
+    \subsection*{2.3) Tools}
+
+        \begin{enumerate}[label=\roman*.]
+            \item \textbf{VS Code} – Code editor with rich extensions for React and JavaScript development.  
+            \item \textbf{Git} – Version control system to track code changes and collaborate with others.  
+            \item \textbf{GitLab} – Platforms for hosting repositories and managing code collaboration. 
+            \item \textbf{Node.js \& npm} – Runtime environment and package managers for managing dependencies. 
+            \item \textbf{Figma} - Design and prototyping tools for UI/UX. 
+            \item \textbf{Mermaid } - Tool for creating diagrams using Markdown-like text. 
+        \end{enumerate}
+
+% ================== INSTALLATION ==================
+\section*{3) Installation \& Setup}
+
+    \subsection*{3.1) Requirements}
+
+        \begin{enumerate}[label=\roman*.]
+            \item \textbf{Node.js v18+.}  
+            \item \textbf{npm.}  
+            \item \textbf{Git.}
+        \end{enumerate}
+
+    \subsection*{3.2) How to install dependencies}
+
+        \begin{enumerate}[label=\roman*.]  
+            \item \textbf{Clone the repository:} git clone.
+            \item \textbf{Navigate to project folder:} cd erp.  
+            \item \textbf{Install packages:} npm install.
+        \end{enumerate}
+
+    \subsection*{3.3) How to run the project}
+
+        \begin{enumerate}[label=\roman*.] 
+            \item \textbf{npm start.}
+        \end{enumerate}
+
+% ================== ARCHITECTURE ==================
+\section*{4) System Architecture / Design}
+
+    \subsection*{4.1) Overview}
+
+        This platform is designed as a modular, API-first governance and operational excellence system modeled on the Criterion → Capability → Metric → Observation → Evidence hierarchy defined in the design reports. The architecture supports bilingual UX (AR/EN), robust workflows, evidence integrity, and multi-unit governance with scoped access.
+
+        {\large \textbf{Clients}}
+
+            \begin{itemize}
+                \item \textbf{ Web Frontend (AR/EN, RTL/LTR, React/Vue).}
+                \item \textbf{ Admin Panel.}
+                \item \textbf{ External Integrations (Drive Picker, Export Tools).}
+            \end{itemize}
+
+        {\large \textbf{Backend API Layer}}
+
+            \begin{itemize}
+                \item \textbf{Authentication Service (RBAC, Role Binding, Scopes).}
+                \item \textbf{Criterion Service.}
+                \item \textbf{Capability Service.}
+                \item \textbf{Metric Service.}
+                \item \textbf{Observation Service (with Validation Engine).}
+                \item \textbf{Evidence Service (with Hashing).}
+                \item \textbf{Workflow Engine.}
+                \item \textbf{Export Engine (PDF / DOCX).}
+                \item \textbf{Integration Service (Google Drive /OneDrive).}
+            \end{itemize}
+
+        \newpage
+        {\large \textbf{Database Layer}}
+
+            \begin{itemize}
+                \item \textbf{Core Entities (Criterion, Capability, Metric, etc.)}
+                \item \textbf{Time-Series Data (Observations).}
+                \item \textbf{Evidence Storage and Hash Records.}
+                \item \textbf{Workflow Tables.}
+                \item \textbf{RBAC Tables.}
+            \end{itemize}
+
+        {\large \textbf{Storage}}
+
+            \begin{itemize}
+                \item \textbf{Local or Bucket Storage (Evidence Files).}
+                \item \textbf{External Cloud Storage (Drive Integration).}
+            \end{itemize}
+
+        {\large \textbf{DevOps}}
+
+            \begin{itemize}
+                \item \textbf{CI/CD Pipeline (GitHub Actions).}
+                \item \textbf{Dockerized Services.}
+                \item \textbf{Staging and Production Environments.}
+            \end{itemize}
+
+    \newpage
+    \subsection*{4.2) Modules}
+
+    \subsection*{4.3) Data Flow}
+
+        The system follows a hierarchical data flow where high-level governance criteria are broken down into measurable observations, which are then validated and transformed into actionable insights.
+
+        {\large \textbf{Data Acquisition \& Entry}} 
+
+            \begin{itemize}
+                \item \textbf{Source Identification: }Data Stewards identify data sources defined in the data\_source table.
+                \item \textbf{Observation Submission:}Users enter raw data into the observation table. This input is tied to a specific kpi\_id and includes time-series data such as period\_start and period\_end.
+                \item \textbf{Evidence Attachment:} For every observation, users upload supporting documents to the evidence table. The system generates a hash for these files to ensure data integrity.
+            \end{itemize}
+
+        {\large \textbf{Validation \& Governance Workflow}}
+        
+            \begin{itemize}
+                \item \textbf{State Transition: }Upon submission, an observation triggers a record in the workflow table.
+                \item \textbf{Review Process:} Criterion Owners review the observation and its linked evidence.
+                \item \textbf{History Tracking:} Every change in the workflow state (e.g., "Pending" to "Approved") is logged in the workflow\_definition table to maintain a full audit trail.
+            \end{itemize}
+
+    \newpage
+    \subsection*{4.4) Database Design}
+
+        The database is designed using a Relational Schema optimized for Role-Based Access Control (RBAC) and hierarchical governance. 
+
+        {\large \textbf{Governance Hierarchy Tables }} 
+
+            \begin{itemize}
+                \item \textbf{Criterion:}The highest level of the quality framework (e.g., Academic Excellence).
+                \item \textbf{Capability: }Specific sub-sections under a criterion that define organizational abilities.
+                \item \textbf{KPI: } Key Performance Indicators with localized descriptions and formulas.
+            \end{itemize}
+
+        {\large \textbf{Operational \& Transactional Tables}} 
+
+            \begin{itemize}
+                \item \textbf{Observation: }Stores the actual measured values. It is the core of the "Time-Series" data layer.
+                \item \textbf{Evidence: }Stores metadata and URLs for files. It includes a hash field to meet the "Evidence Integrity" requirement.
+                \item \textbf{Target: } Defines the benchmarks (low/high tolerance) for each KPI to measure performance.
+            \end{itemize}
+
+        {\large \textbf{Identity \& Access Management (RBAC)}}
+
+            The schema utilizes a granular permission system: 
+            \begin{itemize}
+                \item \textbf{role \& permission: }Define global capabilities.
+                \item \textbf{object\_permission: }Allows for "Scoped Access," ensuring users only see data relevant to their specific entity.
+            \end{itemize}
+
+        {\large \textbf{Workflow \& Audit}}  
+
+            \begin{itemize}
+                \item \textbf{workflow: }Manages the current status of observations.
+                \item \textbf{workflow\_definition: }Acts as the immutable ledger for all administrative actions and approvals, satisfying the "Traceability" requirement.
+            \end{itemize}
+
+% ================== PROJECT STRUCTURE ==================
+\section*{5) Project Structure}
+
+    \subsection*{5.1) Folder Overview}
+    \subsection*{5.2) File Naming \& Organization}
+
+% ================== FEATURES ==================
+\section*{6) Features}
+
+    \subsection*{6.1) User Features}
+
+        \begin{enumerate}[label=\roman*.]
+            \item The platform revolves around six persona groups aligned with governance \& quality operations:
+            {
+                \begin{itemize}
+                    \item \textbf{Quality Officer (QO):} Manages criteria, capabilities, evidence, workflows.
+                    \item \textbf{Data Steward (DS):} Enters observations, ensures data integrity.
+                    \item \textbf{Criterion Owner (CO):} Owns KPIs and approves related evidence.
+                    \item \textbf{Reviewer/Auditor (RA):} Validates submissions and compliance.
+                    \item \textbf{Program Coordinator (PC):} Contributes specific evidence and measurements.
+                    \item \textbf{Administrator (Admin):} Manages roles, configuration, and system setup.
+                \end{itemize}
+            }    
+            \item Real-time monitoring of circuit performance and quality metrics.
+            \item Search and filtering of records for easy access to relevant data.
+            \item Notifications and alerts for important events or anomalies.
+        \end{enumerate}
+
+    \subsection*{6.2) Reporting \& Visualization}
+
+        \begin{itemize}
+            \item \textbf{Interactive charts, dashboards, and visual analytics.}
+            \item \textbf{Exporting reports in multiple formats (PDF, Excel, etc.).}
+            \item \textbf{Trend analysis to support informed decision-making.}
+        \end{itemize}
+
+    \subsection*{6.3) System Enhancements}
+
+        \begin{itemize}
+            \item \textbf{Multilingual support (English/Arabic) with automatic RTL/LTR layout switching.}
+            \item \textbf{Fully responsive design for desktop, tablet devices.}
+        \end{itemize}
+
+% ================== SECURITY ==================
+\section*{7) Security Considerations}
+
+    \subsection*{7.1) Authentication}
+    \subsection*{7.2) Data Protection}
+    \subsection*{7.3) Access Control}
+
+% ================== TESTING ==================
+\section*{8) Testing \& Quality Assurance}
+
+    \subsection*{8.1) Testing Methods}
+    \subsection*{8.2) Testing Tools}
+    \subsection*{8.3) Test Cases}
+    \subsection*{8.4) Bug Tracking \& Fixes}
+
+% ================== LIMITATIONS ==================
+\section*{9) Known Issues / Limitations}
+
+    \subsection*{9.1) Features Not Implemented Yet}
+    \subsection*{9.2) Edge Cases}
+
+% ================== FUTURE WORK ==================
+\section*{10) Future Enhancements / Improvement}
+
+    \subsection*{10.1) Planned Features}
+    \subsection*{10.2) Refactoring Ideas}
+
+\end{document}
