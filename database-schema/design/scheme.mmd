@@ -33,11 +33,11 @@ erDiagram
         number frequency
         number preferred_trend
         text collection_method
-        uuid measurement_unit FK
+        uuid measurement_unit_id FK
         uuid capability_id FK
+        uuid required_permission FK
         text formula
         text validations
-        uuid required_permission
         date created_at
         date valid_to
         boolean is_active 
@@ -53,19 +53,19 @@ erDiagram
         uuid id PK
         uuid kpi_id FK
         number target_value
-        number tolerence_low
-        number tolerence_high
+        number tolerance_low
+        number tolerance_high
     }
 
     observation {
         uuid id PK
         number value
-        uuid data_source
+        uuid data_source FK
         uuid workflow_id
         text raw_data
         uuid kpi_id FK
-        uuid entered_by
-        uuid approved_by
+        uuid entered_by FK
+        uuid approved_by FK
         date period_start
         date period_end
         date approved_at
@@ -75,17 +75,17 @@ erDiagram
         uuid id PK
         text title
         text file_url
-        observation_id uuid FK
-        uuid entity_id
+        uuid observation_id FK
+        uuid entity_id FK
         text hash
-        uuid uploaded_by
+        uuid uploaded_by FK
         date uploaded_at
     }
 
     workflow {
         uuid id PK
-        uuid observation_id
-        uuid entity_id
+        uuid observation_id FK
+        uuid entity_id FK
         text description
         text state
         date updated_at
@@ -96,14 +96,25 @@ erDiagram
         uuid workflow_id FK
         text old_state
         text new_state
-        uuid approved_by
+        uuid approved_by FK
         date updated_at
     }
 
     entity {
         uuid id PK
+        string type FK
+        string code
+    }
+
+    entity_type {
+        string code PK
+        text description
+    }
+
+    org_unit {
+        uuid id PK
         text name
-        string type
+        uuid parent_unit_id FK
     }
 
     user {
@@ -112,7 +123,7 @@ erDiagram
         uuid org_unit FK
         text display_name
         text email
-        uuid role
+        uuid role FK
         text password
         boolean is_active 
     }
@@ -120,7 +131,7 @@ erDiagram
     role {
         uuid id PK
         text name
-        permission_ids arrayField[]
+        uuid permission_ids[]
     }
 
     permission {
@@ -132,15 +143,15 @@ erDiagram
     data_source {
         uuid id PK
         text name
-        uuid responsible_user
+        uuid responsible_user FK
         string type
     }
 
     task {
         uuid id PK
-        text stauts
-        uuid assigned_to
-        uuid assigned_by
+        text status
+        uuid assigned_to FK
+        uuid assigned_by FK
         text related_module
         text description
         date assigned_at
@@ -152,20 +163,18 @@ erDiagram
         uuid id PK
         uuid object_id
         string object_type
-        uuid permission_id
+        uuid permission_id FK
     }
-
 
     system_output {
         uuid id PK
         text object_type
-        text desctiption
+        text description
         text verification_code
         uuid generated_by FK
         date created_at
     }
 
-    %% this will be created by ManyToManyField in drf
     kpi_org_unit {
         uuid id PK
         uuid kpi_id FK
@@ -176,41 +185,33 @@ erDiagram
     %% RELATIONSHIPS
     %% ======================================
 
-    %% Criterion & Capability
     criterion ||--o{ capability : "contains"
-    capability }o--|| criterion : "belongs to"
-
-    %% Capability & KPI
     capability ||--o{ kpi : "has KPIs"
+
     measurement_unit ||--o{ kpi : "unit for"
 
-    %% KPI Relations
     kpi ||--o{ target : "has targets"
     kpi ||--o{ observation : "has observations"
 
-    %% KPI ↔ Entity (Responsible Unit)
+    entity_type ||--o{ entity : "classifies"
+    entity ||--|| org_unit : "is"
+
     entity ||--o{ kpi_org_unit : "unit owns KPI"
     kpi ||--o{ kpi_org_unit : "assigned to unit"
 
-    %% Observation & Evidence (1:N)
     observation ||--o{ evidence : "supported by"
 
-    %% User & Workflow
     observation ||--|| workflow : "has workflow"
-    entity ||--o{ workflow : "workflow for entity"
-    entity ||--o{ evidence : "evidence belongs to entity"
-    user ||--o{ workflow_definition : "approved by"
+    workflow ||--o{ workflow_definition : "state change"
 
-    %% User data ownership
     user ||--o{ data_source : "responsible for"
+    user ||--o{ observation : "entered"
+    user ||--o{ observation : "approved"
 
-    %% Tasks
     user ||--o{ task : "assigned to"
     user ||--o{ task : "assigned by"
 
-    %% System Output
     user ||--o{ system_output : "generates"
 
-    %% Roles
     role ||--o{ user : "assigned role"
-    permission ||--o{ object_permission: "granted on"
+    permission ||--o{ object_permission : "granted on"

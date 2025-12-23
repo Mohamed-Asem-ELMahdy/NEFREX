@@ -1,4 +1,4 @@
 # Database Schema 
 Initial schema
 
-![Database Schema](./scheme.svg)
+![Database Schema](./design/scheme.svg)
