@@ -17,6 +17,7 @@
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
 stages:          # List of stages for jobs, and their order of execution
+  - setup
   - build
   - test
   - deploy
@@ -27,13 +28,30 @@ build-job:       # This job runs in the build stage, which runs first.
     - echo "Compiling the code..."
     - echo "Compile complete."
 
+build-front:
+  stage: build
+  image: node:latest
+  script:
+    - echo "Starting build..."
+    - cd front
+    - npm install
+    - npm run build
+    - echo "Build complete, starting the app..."
+    - npm start &
+    - echo "Frontend runs successfully."
+  artifacts:
+    paths:
+      - build
+      - node_modules/
+
 variables:
   DB_DIR: database-schema/database
   TEST_DIR: database-schema/database/test
   SCHEMA_FILE: schema.sql
   TEST_FILE: tests.sql
 
-.postgres-job:
+.setup-postgres:
+  stage: setup
   image: postgres:18
   services:
     - name: postgres:18
@@ -51,9 +69,9 @@ variables:
       done
     - echo "Postgres is ready."
 
-test-database-job:
+test-database:
   stage: test
-  extends: .postgres-job
+  extends: .setup-postgres
   script:
     - echo "Setting up test database..."
     - echo "Applying schema"

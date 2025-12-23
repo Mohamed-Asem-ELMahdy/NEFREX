@@ -1,5 +1,4 @@
 import './Button.css';
-import { ChevronDown } from "../../Assets/Icons";
 
 export default function Button({
     mode     = "default",         //{ default, icon, fab }

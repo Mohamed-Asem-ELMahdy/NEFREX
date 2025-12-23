@@ -1,5 +1,5 @@
 /**************************************************Buttons**************************************************/
-.BUTTON {display: flex; align-items: center; justify-content: center; transition: all 300ms ease-out; outline: none;}
+.BUTTON {display: flex; align-items: center; justify-content: center; transition: all 300ms ease-out; outline: none; cursor: pointer;}
 
 /* ======================= DEFAULT MODE ======================= */
 .btn-default { font-family: "SF Pro", sans-serif; font-weight: 500; letter-spacing: 0px; gap: 8px;}
