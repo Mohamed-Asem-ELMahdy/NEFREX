@@ -1,102 +1,82 @@
-# This file is a template, and might need editing before it works on your project.
-# This is a sample GitLab CI/CD configuration file that should run without any modifications.
-# It demonstrates a basic 3 stage CI/CD pipeline. Instead of real tests or scripts,
-# it uses echo commands to simulate the pipeline execution.
-#
-# A pipeline is composed of independent jobs that run scripts, grouped into stages.
-# Stages run in sequential order, but jobs within stages run in parallel.
-#
-# For more information, see: https://docs.gitlab.com/ee/ci/yaml/#stages
-#
-# You can copy and paste this template into a new `.gitlab-ci.yml` file.
-# You should not add this template to an existing `.gitlab-ci.yml` file by using the `include:` keyword.
-#
-# To contribute improvements to CI/CD templates, please follow the Development guide at:
-# https://docs.gitlab.com/development/cicd/templates/
-# This specific template is located at:
+# Due to the excess usage of pipeline minutes, we decided to remove example jobs: build-job, unit-test-job,
+# lint-test-job, and deploy-job. They can be found in this template located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
-stages:          # List of stages for jobs, and their order of execution
+stages:
   - setup
   - build
   - test
   - deploy
 
-build-job:       # This job runs in the build stage, which runs first.
+build-job:       # This job is added to resolve the hanging on "Checking pipeline status"
   stage: build
   script:
-    - echo "Compiling the code..."
-    - echo "Compile complete."
+    - echo "At least one stage ran"
 
 build-front:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths:
+          - front
   stage: build
   image: node:latest
   script:
-    - echo "Starting build..."
-    - cd front
-    - npm install
-    - npm run build
-    - echo "Build complete, starting the app..."
-    - npm start &
-    - echo "Frontend runs successfully."
-  artifacts:
-    paths:
-      - build
-      - node_modules/
+    - |
+      echo "Starting build..."
+      cd front
+      npm install
+      npm run build
+      echo "Build complete, starting the app..."
+      npm start &
+      echo "Frontend runs successfully."
+  # we don't need artifacts right now
+  # artifacts:
+  #   paths:
+  #     - build
 
-variables:
-  DB_DIR: database-schema/database
-  TEST_DIR: database-schema/database/test
-  SCHEMA_FILE: schema.sql
-  TEST_FILE: tests.sql
-
+# Database jobs
 .setup-postgres:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths:
+          - database-schema
   stage: setup
+  variables:
+    DB_DIR: database-schema/database
+    TEST_DIR: database-schema/database/test
+    SCHEMA_FILE: schema.sql
+    TEST_FILE: tests.sql
+    POSTGRES_DB: test_db
+    POSTGRES_USER: test_user
+    POSTGRES_PASSWORD: test_password
   image: postgres:18
   services:
     - name: postgres:18
       alias: postgres
-  variables:
-    POSTGRES_DB: test_db
-    POSTGRES_USER: test_user
-    POSTGRES_PASSWORD: test_password
   before_script:
-    - echo "Waiting for Postgres to be ready..."
     - |
+      echo "Waiting for Postgres to be ready..."
       for i in {1..30}; do
         pg_isready -h postgres -U "$POSTGRES_USER" && break
         sleep 1
       done
-    - echo "Postgres is ready."
+      echo "Postgres is ready."
 
 test-database:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths:
+          - database-schema
   stage: test
   extends: .setup-postgres
   script:
-    - echo "Setting up test database..."
-    - echo "Applying schema"
-    - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f "$DB_DIR/$SCHEMA_FILE"
-    - echo "Running tests"
-    - PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f "$TEST_DIR/$TEST_FILE"
-    - echo "Test database is set up."
-
-unit-test-job:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
-  script:
-    - echo "Running unit tests... This will take about 60 seconds."
-    - sleep 60
-    - echo "Code coverage is 90%"
-
-lint-test-job:   # This job also runs in the test stage.
-  stage: test    # It can run at the same time as unit-test-job (in parallel).
-  script:
-    - echo "Linting code... This will take about 10 seconds."
-    - sleep 10
-    - echo "No lint issues found."
-
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
-  environment: production
-  script:
-    - echo "Deploying application..."
-    - echo "Application successfully deployed."
+    - |
+      echo "Setting up test database..."
+      echo "Applying schema"
+      PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f "$DB_DIR/$SCHEMA_FILE"
+      echo "Running tests"
+      PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f "$TEST_DIR/$TEST_FILE"
+      echo "Test database is set up."
