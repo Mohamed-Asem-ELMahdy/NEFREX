@@ -64,6 +64,7 @@ build-front:
       done
       echo "Postgres is ready."
 
+
 test-database:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -80,3 +81,17 @@ test-database:
       echo "Running tests"
       PGPASSWORD="$POSTGRES_PASSWORD" psql -h postgres -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f "$TEST_DIR/$TEST_FILE"
       echo "Test database is set up."
+
+pages:
+  rules:
+      - if: $CI_COMMIT_BRANCH == "main"
+  stage: deploy
+  image: alpine:latest
+  script:
+    - ls -R
+    - mkdir public
+    - mkdir public/schema
+    - cp -r database-schema/design/* public/schema/
+  artifacts:
+    paths:
+      - public/
