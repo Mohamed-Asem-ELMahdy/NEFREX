@@ -1,0 +1,82 @@
+[
+  {
+    "id": 101,
+    "code": "CR-01",
+    "name_ar": "التخطيط الاستراتيجي",
+    "score": 90,
+    "trend_direction": "up",
+    "maturity_level": "متقدم"
+  },
+  {
+    "id": 102,
+    "code": "CR-02",
+    "name_ar": "الحوكمة والقيادة",
+    "score": 80,
+    "trend_direction": "up",
+    "maturity_level": "متميز"
+  },
+  {
+    "id": 103,
+    "code": "CR-03",
+    "name_ar": "الموارد المالية",
+    "score": 64,
+    "trend_direction": "down",
+    "maturity_level": "متوسط"
+  },
+  {
+    "id": 104,
+    "code": "CR-04",
+    "name_ar": "الموارد البشرية",
+    "score": 78,
+    "trend_direction": "neutral",
+    "maturity_level": "جيد"
+  },
+  {
+    "id": 105,
+    "code": "CR-05",
+    "name_ar": "البنية التحتية",
+    "score": 55,
+    "trend_direction": "up",
+    "maturity_level": "مبتدئ"
+  },
+  {
+    "id": 106,
+    "code": "CR-06",
+    "name_ar": "التعليم والتعلم",
+    "score": 88,
+    "trend_direction": "up",
+    "maturity_level": "متقدم"
+  },
+  {
+    "id": 107,
+    "code": "CR-07",
+    "name_ar": "البحث العلمي",
+    "score": 42,
+    "trend_direction": "down",
+    "maturity_level": "حرج"
+  },
+  {
+    "id": 108,
+    "code": "CR-08",
+    "name_ar": "المشاركة المجتمعية",
+    "score": 70,
+    "trend_direction": "neutral",
+    "maturity_level": "جيد"
+  },
+  {
+    "id": 109,
+    "code": "CR-09",
+    "name_ar": "ضمان الجودة",
+    "score": 95,
+    "trend_direction": "up",
+    "maturity_level": "متميز"
+  },
+  {
+    "id": 110,
+    "code": "CR-10",
+    "name_ar": "الابتكار وريادة الأعمال",
+    "score": 35,
+    "trend_direction": "down",
+    "maturity_level": "حرج"
+  }
+]

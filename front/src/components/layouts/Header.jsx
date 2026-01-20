@@ -1,0 +1,88 @@
+import React from "react";
+import { 
+  Menu, LogOut, Settings, Bell, ChevronDown, ChevronLeft, PanelLeftClose, User 
+} from "lucide-react";
+import { useLayout } from "../../context/LayoutContext";
+import { useAuth } from "../../context/AuthContext"; // 1. Import Auth Hook
+
+export default function Header() {
+  const { collapsed, setCollapsed, setShowMobileSidebar } = useLayout();
+  const { user, logout } = useAuth(); // 2. Get user data
+
+  return (
+    <header className="sticky top-0 z-30 h-16 px-6 flex items-center justify-between bg-brand-header border-b border-brand-border shadow-sm">
+      
+      {/* RIGHT SIDE (Start in RTL) */}
+      <div className="flex items-center gap-4">
+        <button onClick={() => setShowMobileSidebar(true)} className="lg:hidden p-2 text-slate-500 cursor-pointer">
+          <Menu size={24} />
+        </button>
+
+        <button 
+          onClick={() => setCollapsed(!collapsed)}
+          className="hidden lg:flex p-2 text-slate-400 hover:text-brand-accent hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+        >
+          {collapsed ? <ChevronLeft size={20} /> : <PanelLeftClose size={20} />}
+        </button>
+
+        <h1 className="text-lg font-bold text-brand-text-main hidden sm:block">
+          لوحة التحكم
+        </h1>
+      </div>
+
+      {/* LEFT SIDE (End in RTL) */}
+      <div className="flex items-center gap-2 sm:gap-4">
+        
+        {/* User Profile Dropdown */}
+        {user ? (
+          <button className="flex items-center gap-3 px-2 py-1 hover:bg-slate-50 rounded-lg transition-colors group">
+            <div className="h-9 w-9 rounded-full bg-slate-200 border-2 border-white shadow-sm overflow-hidden flex items-center justify-center">
+               {/* 6. Check if avatar exists, otherwise show icon */}
+               {user.avatar ? (
+                 <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
+               ) : (
+                 <User size={20} className="text-slate-400" />
+               )}
+            </div>
+            <div className="hidden md:flex flex-col items-end">
+              {/* 4. Display Dynamic Name */}
+              <span className="text-sm font-bold text-brand-text-main group-hover:text-brand-accent transition-colors">
+                {user.name}
+              </span>
+              {/* 5. Display Dynamic Role */}
+              <span className="text-[10px] text-slate-400">
+                {user.role}
+              </span>
+            </div>
+            <ChevronDown size={14} className="text-slate-400 hidden md:block cursor-pointer" />
+          </button>
+        ) : (
+          // Fallback if no user is logged in
+          <button className="text-sm font-medium text-brand-accent">تسجيل الدخول</button>
+        )}
+
+        <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
+
+        {/* Action Icons */}
+        <div className="flex items-center gap-1">
+           <button className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer">
+             <Bell size={20} />
+             <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-brand-danger border border-white"></span>
+           </button>
+           <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
+           <button className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors cursor-pointer">
+             <Settings size={20} />
+           </button>
+           <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
+           <button 
+             onClick={logout} // 3. Wire up Logout
+             className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer"
+             title="تسجيل الخروج"
+           >
+             <LogOut size={20} className="rotate-180" />
+           </button>
+        </div>
+      </div>
+    </header>
+  );
+}
