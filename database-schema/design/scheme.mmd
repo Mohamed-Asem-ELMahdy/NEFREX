@@ -33,16 +33,11 @@ erDiagram
         uuid id PK
         string code
         string name
-        text description_ar
-        text description_en
+        text description
         number frequency
         number preferred_trend
-        text collection_method
         uuid measurement_unit_id FK
-        uuid capability_id FK
-        uuid required_permission FK
         text formula
-        text validations
         date created_at
         date valid_to
         boolean is_active 
@@ -66,9 +61,9 @@ erDiagram
         uuid id PK
         number value
         uuid data_source FK
-        uuid workflow_id
+        text variable_name
+        text description
         text raw_data
-        uuid kpi_id FK
         uuid entered_by FK
         uuid approved_by FK
         date period_start
@@ -107,14 +102,11 @@ erDiagram
 
     entity {
         uuid id PK
-        string type FK
-        string code
-    }
-
-    entity_type {
-        string code PK
+        text type
+        text code
         text description
     }
+
 
     org_unit {
         uuid id PK
@@ -124,9 +116,8 @@ erDiagram
 
     user {
         uuid id PK
-        string user_name
+        text user_name
         uuid org_unit FK
-        text display_name
         text email
         uuid role FK
         text password
@@ -191,18 +182,17 @@ erDiagram
     %% ======================================
 
     criterion ||--o{ capability : "contains"
-    capability ||--o{ kpi : "has KPIs"
+    capability }o--o{ kpi : "has KPIs"
 
     measurement_unit ||--o{ kpi : "unit for"
 
     kpi ||--o{ target : "has targets"
-    kpi ||--o{ observation : "has observations"
+    kpi ||--|{ observation : "implicitly linked by logic"
+    kpi }o--|{ kpi_org_unit : "assigned to unit"
 
-    entity_type ||--o{ entity : "classifies"
     entity ||--|| org_unit : "is"
 
-    entity ||--o{ kpi_org_unit : "unit owns KPI"
-    kpi ||--o{ kpi_org_unit : "assigned to unit"
+    org_unit ||--o{ kpi_org_unit : "unit owns KPI"
 
     observation ||--o{ evidence : "supported by"
 
@@ -220,3 +210,5 @@ erDiagram
 
     role ||--o{ user : "assigned role"
     permission ||--o{ object_permission : "granted on"
+
+

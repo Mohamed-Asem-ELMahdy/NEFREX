@@ -1,19 +1,12 @@
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
-CREATE TABLE IF NOT EXISTS entity_type
-(
-    code varchar(50) PRIMARY KEY,
-    description text,
-    CONSTRAINT uq_entity_code UNIQUE (code)
-);
 
 CREATE TABLE IF NOT EXISTS entity (
     id UUID DEFAULT gen_random_uuid(),
     type VARCHAR(50) NOT NULL,
     code varchar(50) NOT NULL,
+    description TEXT,
     CONSTRAINT pk_entity PRIMARY KEY (id),
-    CONSTRAINT uq_code UNIQUE (code),
-    CONSTRAINT fk_entity_type
-        FOREIGN KEY (type) REFERENCES entity_type(code)
+    CONSTRAINT uq_code UNIQUE (code)
 
 );
 CREATE TABLE org_unit (
@@ -46,9 +39,8 @@ CREATE TABLE IF NOT EXISTS permission (
 );
 CREATE TABLE IF NOT EXISTS "user" (
     id UUID DEFAULT gen_random_uuid(),
-    user_name VARCHAR(100) NOT NULL,
+    user_name TEXT NOT NULL,
     org_unit UUID,
-    display_name TEXT,
     email TEXT,
     role UUID,
     password TEXT NOT NULL,
@@ -104,16 +96,11 @@ CREATE TABLE IF NOT EXISTS kpi (
     id UUID DEFAULT gen_random_uuid(),
     code VARCHAR(100) NOT NULL,
     name VARCHAR(255) NOT NULL,
-    description_ar TEXT,
-    description_en TEXT,
+    description TEXT,
     frequency NUMERIC,
     preferred_trend NUMERIC,
-    collection_method TEXT,
     measurement_unit_id UUID,
-    capability_id UUID,
-    required_permission UUID,
     formula TEXT NOT NULL,
-    validations TEXT,
     created_at DATE DEFAULT CURRENT_DATE,
     valid_to DATE,
     is_active BOOLEAN DEFAULT TRUE,
@@ -121,12 +108,22 @@ CREATE TABLE IF NOT EXISTS kpi (
     CONSTRAINT pk_kpi PRIMARY KEY (id),
     CONSTRAINT uq_kpi_code UNIQUE (code),
     CONSTRAINT fk_kpi_measurement_unit FOREIGN KEY (measurement_unit_id)
-        REFERENCES measurement_unit(id),
-    CONSTRAINT fk_kpi_capability FOREIGN KEY (capability_id)
-        REFERENCES capability(id),
-    CONSTRAINT fk_kpi_permission FOREIGN KEY (required_permission)
-        REFERENCES permission(id)
+        REFERENCES measurement_unit(id)
 );
+
+CREATE TABLE IF NOT EXISTS kpi_capability(
+    id UUID DEFAULT gen_random_uuid(),
+    kpi_id UUID,
+    capability_id UUID,
+
+    CONSTRAINT pk_kpi_capability PRIMARY KEY (id),
+    CONSTRAINT uq_kpi_capability UNIQUE (kpi_id, capability_id),
+    CONSTRAINT fk_kpi_capability_kpi FOREIGN KEY (kpi_id)
+        REFERENCES kpi(id),
+    CONSTRAINT fk_kpi_capability_capability FOREIGN KEY (capability_id)
+        REFERENCES capability(id)
+);
+
 CREATE TABLE IF NOT EXISTS target (
     id UUID DEFAULT gen_random_uuid(),
     kpi_id UUID,
@@ -151,20 +148,18 @@ CREATE TABLE IF NOT EXISTS data_source (
 );
 CREATE TABLE IF NOT EXISTS observation (
     id UUID DEFAULT gen_random_uuid(),
-    kpi_id UUID,
     value NUMERIC,
+    description TEXT,
+    variable_name TEXT,
     data_source UUID,
-    workflow_id UUID,
     raw_data TEXT,
     entered_by UUID,
     approved_by UUID,
     period_start DATE,
     period_end DATE,
-    approved_at DATE,
+    approved_at TIMESTAMP,
 
     CONSTRAINT pk_observation PRIMARY KEY (id),
-    CONSTRAINT fk_observation_kpi FOREIGN KEY (kpi_id)
-        REFERENCES kpi(id),
     CONSTRAINT fk_observation_data_source FOREIGN KEY (data_source)
         REFERENCES data_source(id),
     CONSTRAINT fk_observation_entered_by FOREIGN KEY (entered_by)
@@ -196,7 +191,7 @@ CREATE TABLE IF NOT EXISTS workflow (
     entity_id UUID,
     description TEXT,
     state TEXT,
-    updated_at DATE,
+    updated_at TIMESTAMP,
 
     CONSTRAINT pk_workflow PRIMARY KEY (id),
     CONSTRAINT uq_workflow_observation UNIQUE (observation_id),
@@ -211,7 +206,7 @@ CREATE TABLE IF NOT EXISTS workflow_definition (
     old_state TEXT,
     new_state TEXT,
     approved_by UUID,
-    updated_at DATE,
+    updated_at TIMESTAMP,
 
     CONSTRAINT pk_workflow_definition PRIMARY KEY (id),
     CONSTRAINT fk_workflow_def_workflow FOREIGN KEY (workflow_id)

@@ -1,69 +1,61 @@
 BEGIN;
--- ======================================
--- insert some data into entity types
--- ======================================
-INSERT INTO entity_type (code, description)
-VALUES
-    ('ORG_UNIT', 'Organizational Unit')
-ON CONFLICT DO NOTHING;
 
 -- ======================================
--- insert some data into entity
+-- 1. Insert Entities 
+-- (We create the base IDs here first)
 -- ======================================
-INSERT INTO entity (type, code)
+INSERT INTO entity (type, code, description)
 VALUES
-    ('ORG_UNIT', 'FACULTY'),
-    ('ORG_UNIT', 'VICE_EDU_STUDENTS'),
-    ('ORG_UNIT', 'VICE_POSTGRAD_RESEARCH'),
-    ('ORG_UNIT', 'VICE_COMMUNITY_ENV'),
-    ('ORG_UNIT', 'KPI_DATA_SOURCE_POSTGRAD');
+    ('ORG_UNIT', 'FACULTY', 'Main Faculty Unit'),
+    ('ORG_UNIT', 'VICE_EDU_STUDENTS', 'Vice Dean Office'),
+    ('ORG_UNIT', 'VICE_POSTGRAD_RESEARCH', 'Vice Dean Office'),
+    ('ORG_UNIT', 'VICE_COMMUNITY_ENV', 'Vice Dean Office'),
+    ('ORG_UNIT', 'IT-01', 'IT Department')
+ON CONFLICT (code) DO NOTHING;
+
 -- ======================================
--- insert org_unit details
+-- 2. Insert Org Units 
+-- (We extend the Entities created above)
 -- ======================================
+-- Root Unit (Faculty)
 INSERT INTO org_unit (id, name, parent_unit_id)
 SELECT id, 'Faculty', NULL
 FROM entity
-WHERE code = 'FACULTY';
--- ======================================
--- Vice Dean for Education and Students Affairs
--- ======================================
+WHERE code = 'FACULTY'
+ON CONFLICT (id) DO NOTHING;
+
+-- Vice Deans (Children of Faculty)
 INSERT INTO org_unit (id, name, parent_unit_id)
-SELECT
-    e.id,
-    'Vice Dean for Education and Students Affairs',
-    p.id
+SELECT e.id, 'Vice Dean for Education and Students', p.id
 FROM entity e
 JOIN entity p ON p.code = 'FACULTY'
-WHERE e.code = 'VICE_EDU_STUDENTS';
+WHERE e.code = 'VICE_EDU_STUDENTS'
+ON CONFLICT (id) DO NOTHING;
 
--- ======================================
--- Vice Dean for Postgraduate Studies and Research
--- ======================================
 INSERT INTO org_unit (id, name, parent_unit_id)
-SELECT
-    e.id,
-    'Vice Dean for Postgraduate Studies and Research',
-    p.id
+SELECT e.id, 'Vice Dean for Postgraduate Studies', p.id
 FROM entity e
 JOIN entity p ON p.code = 'FACULTY'
-WHERE e.code = 'VICE_POSTGRAD_RESEARCH';
+WHERE e.code = 'VICE_POSTGRAD_RESEARCH'
+ON CONFLICT (id) DO NOTHING;
 
--- ======================================
--- Vice Dean for Community Service and Environmental Development
--- ======================================
 INSERT INTO org_unit (id, name, parent_unit_id)
-SELECT
-    e.id,
-    'Vice Dean for Community Service and Environmental Development',
-    p.id
+SELECT e.id, 'Vice Dean for Community Service', p.id
 FROM entity e
 JOIN entity p ON p.code = 'FACULTY'
-WHERE e.code = 'VICE_COMMUNITY_ENV';
+WHERE e.code = 'VICE_COMMUNITY_ENV'
+ON CONFLICT (id) DO NOTHING;
 
-
+-- IT Department (Child of Faculty)
+INSERT INTO org_unit (id, name, parent_unit_id)
+SELECT e.id, 'Information Technology', p.id
+FROM entity e
+JOIN entity p ON p.code = 'FACULTY'
+WHERE e.code = 'IT-01'
+ON CONFLICT (id) DO NOTHING;
 
 -- ======================================
--- insert some data into permission
+-- 3. Insert Permissions
 -- ======================================
 INSERT INTO permission (name, related_module)
 VALUES
@@ -72,7 +64,7 @@ VALUES
     ('APPROVE_KPI', 'WORKFLOW');
 
 -- ======================================
--- insert some data into role
+-- 4. Insert Roles
 -- ======================================
 INSERT INTO role (name, permission_ids)
 SELECT
@@ -81,12 +73,11 @@ SELECT
 FROM permission;
 
 -- ======================================
--- insert some data into user
+-- 5. Insert Users
 -- ======================================
-INSERT INTO "user" (user_name, display_name, email, password, role, org_unit)
+INSERT INTO "user" (user_name, email, password, role, org_unit)
 SELECT
     'admin',
-    'System Admin',
     'admin@example.com',
     'hashed_password',
     r.id,
@@ -94,18 +85,20 @@ SELECT
 FROM role r
 JOIN entity e on e.code = 'IT-01'
 JOIN org_unit org ON org.id = e.id
-WHERE r.name = 'KPI_MANAGER';
+WHERE r.name = 'KPI_MANAGER'
+ON CONFLICT (user_name) DO NOTHING;
 
 -- ======================================
--- insert some data into criterion
+-- 6. Insert Criteria
 -- ======================================
 INSERT INTO criterion (name, code, weight, is_active)
 VALUES
     ('Governance', 'CRIT-01', 1.0, TRUE),
-    ('Efficiency', 'CRIT-02', 1.0, TRUE);
+    ('Efficiency', 'CRIT-02', 1.0, TRUE)
+ON CONFLICT (code) DO NOTHING;
 
 -- ======================================
--- insert some data into capability
+-- 7. Insert Capabilities
 -- ======================================
 INSERT INTO capability (criterion_id, name, code, is_active)
 SELECT
@@ -114,10 +107,11 @@ SELECT
     'CAP-01',
     TRUE
 FROM criterion
-WHERE code = 'CRIT-01';
+WHERE code = 'CRIT-01'
+ON CONFLICT (code) DO NOTHING;
 
 -- ======================================
--- insert some data into measurement_unit
+-- 8. Insert Measurement Units
 -- ======================================
 INSERT INTO measurement_unit (name, type)
 VALUES
@@ -125,7 +119,7 @@ VALUES
     ('Count', 'ABSOLUTE');
 
 -- ======================================
--- insert some data into kpi
+-- 9. Insert KPIs
 -- ======================================
 INSERT INTO kpi (
     code,
@@ -133,9 +127,7 @@ INSERT INTO kpi (
     frequency,
     preferred_trend,
     measurement_unit_id,
-    capability_id,
     formula,
-    validations,
     created_at,
     is_active
 )
@@ -145,17 +137,27 @@ SELECT
     30,
     1,
     mu.id,
-    c.id,
-    'uptime / total_time * 100',   -- ✅ formula added
-    'value >= 0 AND value <= 100', -- optional but good
+    'uptime / total_time * 100',
     CURRENT_DATE,
     TRUE
 FROM measurement_unit mu
-JOIN capability c ON c.code = 'CAP-01'
-WHERE mu.name = 'Percentage';
+WHERE mu.name = 'Percentage'
+ON CONFLICT (code) DO NOTHING;
 
 -- ======================================
--- insert some data into target
+-- 10. Link KPI to Capability
+-- ======================================
+INSERT INTO kpi_capability (kpi_id, capability_id)
+SELECT
+    k.id,
+    c.id
+FROM kpi k
+JOIN capability c ON c.code = 'CAP-01'
+WHERE k.code = 'KPI-01'
+ON CONFLICT (kpi_id, capability_id) DO NOTHING;
+
+-- ======================================
+-- 11. Insert Targets
 -- ======================================
 INSERT INTO target (
     kpi_id,
@@ -172,7 +174,7 @@ FROM kpi
 WHERE code = 'KPI-01';
 
 -- ======================================
--- insert some data into data_source
+-- 12. Insert Data Source
 -- ======================================
 INSERT INTO data_source (name, type, responsible_user)
 SELECT
@@ -183,10 +185,10 @@ FROM "user"
 WHERE user_name = 'admin';
 
 -- ======================================
--- insert some data into observation
+-- 13. Insert Observation (CORRECTED)
 -- ======================================
 INSERT INTO observation (
-    kpi_id,
+    variable_name,
     value,
     data_source,
     entered_by,
@@ -194,19 +196,18 @@ INSERT INTO observation (
     period_end
 )
 SELECT
-    k.id,
+    'UPTIME_SCORE',
     97,
     ds.id,
     u.id,
     '2025-01-01',
     '2025-01-31'
-FROM kpi k
-JOIN data_source ds ON ds.name = 'Monitoring System'
+FROM data_source ds 
 JOIN "user" u ON u.user_name = 'admin'
-WHERE k.code = 'KPI-01';
+WHERE ds.name = 'Monitoring System';
 
 -- ======================================
--- insert some data into workflow
+-- 14. Insert Workflow
 -- ======================================
 INSERT INTO workflow (
     observation_id,
@@ -222,10 +223,11 @@ SELECT
     'PENDING',
     CURRENT_DATE
 FROM observation o
-JOIN entity e ON e.code = 'IT-01';
+JOIN entity e ON e.code = 'IT-01'
+WHERE o.variable_name = 'UPTIME_SCORE';
 
 -- ======================================
--- insert some data into workflow_definition
+-- 15. Insert Workflow History (Definition)
 -- ======================================
 INSERT INTO workflow_definition (
     workflow_id,
@@ -244,7 +246,7 @@ FROM workflow w
 JOIN "user" u ON u.user_name = 'admin';
 
 -- ======================================
--- insert some data into evidence
+-- 16. Insert Evidence
 -- ======================================
 INSERT INTO evidence (
     observation_id,
@@ -268,7 +270,7 @@ JOIN entity e ON e.code = 'IT-01'
 JOIN "user" u ON u.user_name = 'admin';
 
 -- ======================================
--- insert some data into task
+-- 17. Insert Tasks
 -- ======================================
 INSERT INTO task (
     status,
@@ -293,7 +295,7 @@ FROM "user" u
 WHERE u.user_name = 'admin';
 
 -- ======================================
--- insert some data into system_output
+-- 18. Insert System Output
 -- ======================================
 INSERT INTO system_output (
     object_type,
@@ -312,7 +314,7 @@ FROM "user"
 WHERE user_name = 'admin';
 
 -- ======================================
--- insert some data into kpi_org_unit
+-- 19. Link KPI to Org Unit
 -- ======================================
 INSERT INTO kpi_org_unit (
     kpi_id,
@@ -323,6 +325,7 @@ SELECT
     e.id
 FROM kpi k
 JOIN entity e ON e.code = 'IT-01'
-WHERE k.code = 'KPI-01';
+WHERE k.code = 'KPI-01'
+ON CONFLICT (kpi_id, org_unit_id) DO NOTHING;
 
-COMMIT ;
+COMMIT;

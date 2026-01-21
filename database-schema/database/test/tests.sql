@@ -1,24 +1,14 @@
-CREATE OR REPLACE FUNCTION test.get_kpi_ratio(kpi_code TEXT)
+CREATE OR REPLACE FUNCTION test.get_kpi_ratio(numerator TEXT, denominator TEXT)
 RETURNS numeric AS $$
 DECLARE kpi_result NUMERIC;
 BEGIN
 
 
     SELECT
-        SUM(value) FILTER (WHERE raw_data = 'number of students') /
-        SUM(value) FILTER (WHERE raw_data = 'number of professors')
+        COALESCE(SUM(value) FILTER (WHERE variable_name = numerator), 0) /
+        NULLIF(SUM(value) FILTER (WHERE variable_name = denominator), 0)
     INTO kpi_result
-    FROM observation o
-    JOIN kpi k ON k.id = o.kpi_id
-    WHERE k.code = 'KPI-01';
-
-    SELECT
-        SUM(value) FILTER (WHERE raw_data = 'number of students') /
-        SUM(value) FILTER (WHERE raw_data = 'number of professors')
-    INTO kpi_result
-    FROM public.observation o
-    JOIN public.kpi k ON k.id = o.kpi_id
-    WHERE k.code = kpi_code;
+    FROM public.observation;
 
     RETURN kpi_result;
 END;
@@ -30,28 +20,26 @@ DO $$
         result numeric;
 BEGIN
 
-    DELETE FROM public.observation o
-    USING public.kpi k
-    WHERE o.kpi_id = k.id
-      AND k.code = 'KPI-01';
+    DELETE FROM public.observation
+    WHERE variable_name IN ('NUM_OF_STUDENTS', 'NUM_OF_PROFESSORS');
 
-    DELETE FROM public.kpi WHERE code = 'KPI-01';
 
     INSERT INTO kpi(code, name, formula) VALUES ('KPI-01', 'ratio of students to professors', 'number of students / number of professors');
 
-    INSERT INTO observation(kpi_id, value, raw_data)
-    select k.id, 20, 'number of students'
-        FROM kpi AS k
-        WHERE k.code = 'KPI-01';
+    INSERT INTO observation(variable_name, value, period_start)
+    VALUES('NUM_OF_STUDENTS', 20, CURRENT_DATE);
 
-    INSERT INTO observation(kpi_id, value, raw_data)
-    SELECT k.id, 5, 'number of professors'
-        FROM kpi AS k
-        WHERE k.code = 'KPI-01';
+    INSERT INTO observation(variable_name, value, period_start)
+    VALUES('NUM_OF_PROFESSORS', 5, CURRENT_DATE);
 
-    SELECT INTO result test.get_kpi_ratio('KPI-01');
 
-    assert result =4, 'Wrong result';
+    result := test.get_kpi_ratio('NUM_OF_STUDENTS', 'NUM_OF_PROFESSORS');
+
+    IF result <> 4 THEN
+        RAISE EXCEPTION 'Test Failed: Expected 4, got %', result;
+    ELSE
+        RAISE NOTICE 'Test Passed: Result is %', result;
+    END IF;
 ROLLBACK;
 END;
 $$
