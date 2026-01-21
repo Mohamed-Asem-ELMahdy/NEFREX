@@ -56,6 +56,8 @@ This system is designed to replace traditional paper-based processes in facultie
 
 5. **Enhance overall quality management:** Identify trends, detect issues early, and optimize processes to maintain high standards across operations.
 
+6. **Governance of State and Societal Institutions:** The process of managing and regulating public, private, and civil society institutions to ensure efficiency, transparency, accountability, and compliance with laws in order to prevent corruption.
+
 ### 1.4) Objectives
 
 1. Digitize quality management processes to reduce reliance on paper-based transactions and minimize human errors.
@@ -286,3 +288,9 @@ The schema utilizes a granular permission system:
 ### 10.1) Planned Features
 
 ### 10.2) Refactoring Ideas
+
+## 11) FinOps
+
+### 11.1) Cloud cost visibility and allocation
+
+### 11.2) Budgeting, Forecasting, and Cost Control
