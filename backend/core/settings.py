@@ -16,8 +16,6 @@ SECRET_KEY = 'django-insecure-bct+fn-n*29_a(hlg^)e6p)s2y-eyesxgch_#11fj$3afndahu
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
 
 # Application definition
 
@@ -29,8 +27,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'drf_spectacular',
-    'criterion_module',
+    'criteria',
+
 ]
 
 MIDDLEWARE = [
@@ -119,7 +117,7 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 REST_FRAMEWORK = {
-    
+
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
@@ -128,3 +126,4 @@ SPECTACULAR_SETTINGS = {
     'DESCRIPTION': 'API documentation for the Core project',
     'VERSION': '1.0.0',
 }
+

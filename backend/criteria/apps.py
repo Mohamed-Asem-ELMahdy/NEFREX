@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class CriterionModuleConfig(AppConfig):
+class CriteriaConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'criterion_module'
+    name = 'criteria'

@@ -4,6 +4,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Logs
+logs/
+
 # C extensions
 *.so
 
@@ -120,3 +123,8 @@ used queries
 1
 
 .idea
+
+
+
+
+
