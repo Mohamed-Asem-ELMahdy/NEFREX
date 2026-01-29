@@ -26,3 +26,8 @@
 
 For a high-level explanation, visit:  
 [Non Technical Overview](./docs/non_technical_overview)
+
+### KPI samples
+
+For KPI Samples, visit:  
+[KPI Samples](./samples_extraction.md)
