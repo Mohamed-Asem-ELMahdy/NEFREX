@@ -1,10 +1,10 @@
-# Database Schema 
+# Database Schema
 
 ![Database Schema](./design/scheme.svg)
 
 ## Here you can find interactive schema
 
-[Interactive Schema]()
+[Interactive Schema](https://neferx.gitlab.io/-/NEFREX/-/jobs/12785759470/artifacts/public/schema/index.html)
 
 * to start it locally you have to start server using:
   * go live in vscode
@@ -31,3 +31,8 @@ For a high-level explanation, visit:
 
 For KPI Samples, visit:  
 [KPI Samples](./samples_extraction.md)
+
+### Table Columns Definition and some notes about the schema
+
+For tables columns definition, visit:
+[Tables Colums Definition](./tables_columns_def.md)

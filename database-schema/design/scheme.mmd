@@ -35,7 +35,7 @@ erDiagram
         string name
         text description
         number frequency
-        number preferred_trend
+        boolean preferred_trend
         uuid measurement_unit_id FK
         text formula
         date created_at
@@ -47,6 +47,7 @@ erDiagram
         uuid id PK
         text name
         text type
+        boolean is_active
     }
 
     target {
@@ -55,6 +56,15 @@ erDiagram
         number target_value
         number tolerance_low
         number tolerance_high
+        boolean is_active
+    }
+
+    academic_term{
+        uuid id PK
+        text name
+        date start_date
+        date end_date
+        boolean is_active
     }
 
     observation {
@@ -66,52 +76,50 @@ erDiagram
         text raw_data
         uuid entered_by FK
         uuid approved_by FK
-        date period_start
-        date period_end
         date approved_at
+        uuid academic_term_id FK
+        boolean is_active
     }
 
     evidence {
         uuid id PK
         text title
-        text file_url
         uuid observation_id FK
-        uuid entity_id FK
-        text hash
+        text description
+        date updated_at
+        boolean is_active
+
+    }
+
+    evidence_object{
+        uuid id PK
+        uuid evidence_id FK
+        text object_type
+        text object_url
+        text description
         uuid uploaded_by FK
-        date uploaded_at
+        data uploaded_at
+        boolean is_active
+
     }
 
     workflow {
         uuid id PK
         uuid observation_id FK
-        uuid entity_id FK
         text description
         text state
-        date updated_at
-    }
-
-    workflow_definition {
-        uuid id PK
-        uuid workflow_id FK
-        text old_state
-        text new_state
         uuid approved_by FK
+        date created_at
         date updated_at
-    }
-
-    entity {
-        uuid id PK
-        text type
-        text code
-        text description
+        boolean is_active
     }
 
 
-    org_unit {
+    organization_unit {
         uuid id PK
         text name
         uuid parent_unit_id FK
+        boolean is_active
     }
 
     user {
@@ -119,15 +127,10 @@ erDiagram
         text user_name
         uuid org_unit FK
         text email
-        uuid role FK
+        uuid other_permissions[]
+        boolean can_write
         text password
         boolean is_active 
-    }
-
-    role {
-        uuid id PK
-        text name
-        uuid permission_ids[]
     }
 
     permission {
@@ -141,6 +144,7 @@ erDiagram
         text name
         uuid responsible_user FK
         string type
+        boolean is_active
     }
 
     task {
@@ -153,6 +157,7 @@ erDiagram
         date assigned_at
         date deadline
         text priority
+        boolean is_active
     }
 
     object_permission {
@@ -160,6 +165,7 @@ erDiagram
         uuid object_id
         string object_type
         uuid permission_id FK
+        boolean is_active
     }
 
     system_output {
@@ -171,33 +177,24 @@ erDiagram
         date created_at
     }
 
-    kpi_org_unit {
-        uuid id PK
-        uuid kpi_id FK
-        uuid org_unit_id FK
-    }
+  
 
     %% ======================================
     %% RELATIONSHIPS
     %% ======================================
 
-    criterion ||--o{ capability : "contains"
-    capability }o--o{ kpi : "has KPIs"
+    criterion ||--|{ capability : "contains"
+    capability }|--|{ kpi : "has KPIs"
 
-    measurement_unit ||--o{ kpi : "unit for"
+    measurement_unit ||--|{ kpi : "unit for"
 
-    kpi ||--o{ target : "has targets"
-    kpi ||--|{ observation : "implicitly linked by logic"
-    kpi }o--|{ kpi_org_unit : "assigned to unit"
+    kpi ||--|| target : "has targets"
+    kpi }|--|{ observation : "implicitly linked by logic"
 
-    entity ||--|| org_unit : "is"
-
-    org_unit ||--o{ kpi_org_unit : "unit owns KPI"
-
+    kpi }o--|{ organization_unit : "responsible for"
     observation ||--o{ evidence : "supported by"
 
-    observation ||--|| workflow : "has workflow"
-    workflow ||--o{ workflow_definition : "state change"
+    observation ||--|{ workflow : "has workflow"
 
     user ||--o{ data_source : "responsible for"
     user ||--o{ observation : "entered"
@@ -207,8 +204,12 @@ erDiagram
     user ||--o{ task : "assigned by"
 
     user ||--o{ system_output : "generates"
+    user ||--o{ evidence_object : "uploads"
 
-    role ||--o{ user : "assigned role"
-    permission ||--o{ object_permission : "granted on"
+    user ||--o{ workflow : "approves"
 
+    evidence ||--|{ evidence_object : "contains"
 
+    permission ||--|{ object_permission : "granted on"
+
+    academic_term ||--o{ observation : "groups data for"

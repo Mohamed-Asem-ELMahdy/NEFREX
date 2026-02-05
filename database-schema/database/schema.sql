@@ -1,34 +1,16 @@
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
-CREATE TABLE IF NOT EXISTS entity (
-    id UUID DEFAULT gen_random_uuid(),
-    type VARCHAR(50) NOT NULL,
-    code varchar(50) NOT NULL,
-    description TEXT,
-    CONSTRAINT pk_entity PRIMARY KEY (id),
-    CONSTRAINT uq_code UNIQUE (code)
-
-);
-CREATE TABLE org_unit (
-    id UUID,
-    name TEXT,
-    parent_unit_id UUID,
-    CONSTRAINT pk_org_unit PRIMARY KEY (id),
-    CONSTRAINT fk_org_unit_entity
-        FOREIGN KEY (id) REFERENCES entity(id)
-        ON DELETE CASCADE,
-    CONSTRAINT fk_org_unit_parent FOREIGN KEY (parent_unit_id)
-        REFERENCES org_unit(id)
-);
-
-
-CREATE TABLE IF NOT EXISTS role (
+CREATE TABLE IF NOT EXISTS organization_unit (
     id UUID DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
-    permission_ids UUID[],
+    parent_unit_id UUID,
+    is_active BOOLEAN DEFAULT TRUE,
 
-    CONSTRAINT pk_role PRIMARY KEY (id)
+    CONSTRAINT pk_organization_unit PRIMARY KEY (id),
+    CONSTRAINT fk_org_unit_parent FOREIGN KEY (parent_unit_id)
+        REFERENCES organization_unit(id)
 );
+
 
 CREATE TABLE IF NOT EXISTS permission (
     id UUID DEFAULT gen_random_uuid(),
@@ -42,17 +24,16 @@ CREATE TABLE IF NOT EXISTS "user" (
     user_name TEXT NOT NULL,
     org_unit UUID,
     email TEXT,
-    role UUID,
     password TEXT NOT NULL,
+    other_permissions UUID[],
+    can_write BOOLEAN DEFAULT FALSE,
     is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_user PRIMARY KEY (id),
     CONSTRAINT uq_user_username UNIQUE (user_name),
     CONSTRAINT uq_user_email UNIQUE (email),
     CONSTRAINT fk_user_org_unit FOREIGN KEY (org_unit)
-        REFERENCES org_unit(id),
-    CONSTRAINT fk_user_role FOREIGN KEY (role)
-        REFERENCES role(id)
+        REFERENCES organization_unit(id)
 );
 
 CREATE TABLE IF NOT EXISTS criterion (
@@ -86,6 +67,7 @@ CREATE TABLE IF NOT EXISTS measurement_unit (
     id UUID DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
     type TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_measurement_unit PRIMARY KEY (id)
 );
@@ -122,6 +104,18 @@ CREATE TABLE IF NOT EXISTS kpi_capability(
         REFERENCES kpi(id),
     CONSTRAINT fk_kpi_capability_capability FOREIGN KEY (capability_id)
         REFERENCES capability(id)
+
+);
+
+
+CREATE TABLE IF NOT EXISTS kpi_responsible_org_unit (
+    id UUID DEFAULT gen_random_uuid(),
+    kpi_id UUID,
+    org_unit_id UUID,
+    CONSTRAINT pk_kpi_org_unit PRIMARY KEY (id),
+    CONSTRAINT uq_kpi_org_unit UNIQUE (kpi_id, org_unit_id),
+    CONSTRAINT fk_kpi_org_unit_kpi FOREIGN KEY (kpi_id) REFERENCES kpi(id),
+    CONSTRAINT fk_kpi_org_unit_org FOREIGN KEY (org_unit_id) REFERENCES organization_unit(id)
 );
 
 CREATE TABLE IF NOT EXISTS target (
@@ -130,10 +124,21 @@ CREATE TABLE IF NOT EXISTS target (
     target_value NUMERIC,
     tolerance_low NUMERIC,
     tolerance_high NUMERIC,
+    is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_target PRIMARY KEY (id),
     CONSTRAINT fk_target_kpi FOREIGN KEY (kpi_id)
         REFERENCES kpi(id)
+);
+
+CREATE TABLE IF NOT EXISTS academic_term (
+    id UUID DEFAULT gen_random_uuid(),
+    name TEXT NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    is_active BOOLEAN DEFAULT FALSE,
+
+    CONSTRAINT pk_academic_term PRIMARY KEY (id)
 );
 
 CREATE TABLE IF NOT EXISTS data_source (
@@ -141,6 +146,7 @@ CREATE TABLE IF NOT EXISTS data_source (
     name TEXT NOT NULL,
     responsible_user UUID,
     type VARCHAR(50),
+    is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_data_source PRIMARY KEY (id),
     CONSTRAINT fk_data_source_user FOREIGN KEY (responsible_user)
@@ -155,9 +161,9 @@ CREATE TABLE IF NOT EXISTS observation (
     raw_data TEXT,
     entered_by UUID,
     approved_by UUID,
-    period_start DATE,
-    period_end DATE,
+    academic_term_id UUID,
     approved_at TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_observation PRIMARY KEY (id),
     CONSTRAINT fk_observation_data_source FOREIGN KEY (data_source)
@@ -165,55 +171,58 @@ CREATE TABLE IF NOT EXISTS observation (
     CONSTRAINT fk_observation_entered_by FOREIGN KEY (entered_by)
         REFERENCES "user"(id),
     CONSTRAINT fk_observation_approved_by FOREIGN KEY (approved_by)
-        REFERENCES "user"(id)
+        REFERENCES "user"(id),
+    CONSTRAINT fk_observation_term FOREIGN KEY (academic_term_id)
+        REFERENCES academic_term(id)
 );
 CREATE TABLE IF NOT EXISTS evidence (
     id UUID DEFAULT gen_random_uuid(),
     observation_id UUID,
-    entity_id UUID,
     title TEXT,
-    file_url TEXT,
-    hash TEXT,
-    uploaded_by UUID,
-    uploaded_at DATE DEFAULT CURRENT_DATE,
+    description TEXT,
+    uploaded_at TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_evidence PRIMARY KEY (id),
     CONSTRAINT fk_evidence_observation FOREIGN KEY (observation_id)
-        REFERENCES observation(id),
-    CONSTRAINT fk_evidence_entity FOREIGN KEY (entity_id)
-        REFERENCES entity(id),
-    CONSTRAINT fk_evidence_uploaded_by FOREIGN KEY (uploaded_by)
+        REFERENCES observation(id)
+);
+
+CREATE TABLE IF NOT EXISTS evidence_object (
+    id UUID DEFAULT gen_random_uuid(),
+    evidence_id UUID,
+    object_type TEXT,
+    object_url TEXT,
+    description TEXT,
+    uploaded_by UUID,
+    uploaded_at TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE,
+
+    CONSTRAINT pk_evidence_object PRIMARY KEY (id),
+    CONSTRAINT fk_evidence_obj_evidence FOREIGN KEY (evidence_id)
+        REFERENCES evidence(id),
+    CONSTRAINT fk_evidence_obj_user FOREIGN KEY (uploaded_by)
         REFERENCES "user"(id)
 );
+
 CREATE TABLE IF NOT EXISTS workflow (
     id UUID DEFAULT gen_random_uuid(),
     observation_id UUID,
-    entity_id UUID,
     description TEXT,
     state TEXT,
     updated_at TIMESTAMP,
+    approved_by UUID,
+    created_at TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_workflow PRIMARY KEY (id),
     CONSTRAINT uq_workflow_observation UNIQUE (observation_id),
     CONSTRAINT fk_workflow_observation FOREIGN KEY (observation_id)
         REFERENCES observation(id),
-    CONSTRAINT fk_workflow_entity FOREIGN KEY (entity_id)
-        REFERENCES entity(id)
-);
-CREATE TABLE IF NOT EXISTS workflow_definition (
-    id UUID DEFAULT gen_random_uuid(),
-    workflow_id UUID,
-    old_state TEXT,
-    new_state TEXT,
-    approved_by UUID,
-    updated_at TIMESTAMP,
-
-    CONSTRAINT pk_workflow_definition PRIMARY KEY (id),
-    CONSTRAINT fk_workflow_def_workflow FOREIGN KEY (workflow_id)
-        REFERENCES workflow(id),
-    CONSTRAINT fk_workflow_def_user FOREIGN KEY (approved_by)
+    CONSTRAINT fk_workflow_approver FOREIGN KEY (approved_by)
         REFERENCES "user"(id)
 );
+
 CREATE TABLE IF NOT EXISTS task (
     id UUID DEFAULT gen_random_uuid(),
     status TEXT,
@@ -224,6 +233,7 @@ CREATE TABLE IF NOT EXISTS task (
     assigned_at DATE,
     deadline DATE,
     priority TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_task PRIMARY KEY (id),
     CONSTRAINT fk_task_assigned_to FOREIGN KEY (assigned_to)
@@ -236,6 +246,7 @@ CREATE TABLE IF NOT EXISTS object_permission (
     object_id UUID NOT NULL,
     object_type VARCHAR(50) NOT NULL,
     permission_id UUID,
+    is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_object_permission PRIMARY KEY (id),
     CONSTRAINT fk_object_permission_permission FOREIGN KEY (permission_id)
@@ -253,16 +264,5 @@ CREATE TABLE IF NOT EXISTS system_output (
     CONSTRAINT fk_system_output_user FOREIGN KEY (generated_by)
         REFERENCES "user"(id)
 );
-CREATE TABLE IF NOT EXISTS kpi_org_unit (
-    id UUID DEFAULT gen_random_uuid(),
-    kpi_id UUID,
-    org_unit_id UUID,
 
-    CONSTRAINT pk_kpi_org_unit PRIMARY KEY (id),
-    CONSTRAINT uq_kpi_org_unit UNIQUE (kpi_id, org_unit_id),
-    CONSTRAINT fk_kpi_org_unit_kpi FOREIGN KEY (kpi_id)
-        REFERENCES kpi(id),
-    CONSTRAINT fk_kpi_org_unit_entity FOREIGN KEY (org_unit_id)
-        REFERENCES org_unit(id)
-);
 CREATE SCHEMA IF NOT EXISTS test;
