@@ -51,9 +51,9 @@ export default function SelectInput({
 
     const msgColors = { default: "text-neutral-500", error: "text-red-500", warning: "text-yellow-500", success: "text-green-600" }[disabled ? 'default' : state];
 
-    useEffect(() => { if (onBlur) onBlur(); }, [value]);
+    useEffect(() => { if (onBlur) onBlur(); }, [value, onBlur]);
 
-    const handleBlur = (e) => {
+    const handleBlur = () => {
         // Small delay to allow click on dropdown items to register
         setTimeout(() => {
             setOpen(false);

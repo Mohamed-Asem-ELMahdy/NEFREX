@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import { useQuery } from '@tanstack/react-query';
 import CriterionCard from "./CriterionCard";
 import CriterionModal from "./CriterionModal";
@@ -21,7 +21,7 @@ export default function CriteriaGrid() {
   // Handlers
   const handleOpenModal = (code) => setSelectedCode(code);
   const handleCloseModal = () => setSelectedCode(null);
-  const handleEdit = (code) => {
+  const handleEdit = () => {
     handleCloseModal();
   };
 

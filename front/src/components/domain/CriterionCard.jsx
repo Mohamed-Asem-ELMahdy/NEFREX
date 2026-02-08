@@ -1,20 +1,6 @@
-import React from "react";
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
 import Button from "../ui/Button";
 import { MoveLeft } from "lucide-react";
 
-function cn(...inputs) {
-  return twMerge(clsx(inputs));
-}
-
-// const getTrendStyles = (t) => {
-//   switch (t) {
-//     case "up": return "text-green-600 bg-green-50";
-//     case "down": return "text-red-500 bg-red-50";
-//     default: return "text-slate-500 bg-slate-100";
-//   }
-// };
 const getMaturity = (x) => {
   switch (x) {
     case "HIGH": return "عالي";
@@ -26,8 +12,9 @@ const getMaturity = (x) => {
 export default function CriterionCard({
   code = "CRIT-0000",
   name = "اسم المعيار",
-  performance = 0,
-  trend = "neutral",
+  // TODO: Reserved for future use
+  // performance = 0,
+  // trend = "neutral",
   maturity_level = "LOW",
   onView,
 }) {

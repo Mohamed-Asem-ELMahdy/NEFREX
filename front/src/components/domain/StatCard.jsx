@@ -1,4 +1,3 @@
-import React from "react";
 import { ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -10,7 +9,7 @@ function cn(...inputs) {
 export default function StatCard({
   title,
   value,
-  icon: Icon,
+  icon,
   trend,
   trendValue,
   colorClass,
@@ -31,6 +30,8 @@ export default function StatCard({
     down: `${downBgColor} ${downTextColor}`,
     neutral: `${neutralBgColor} ${neutralTextColor}`,
   };
+
+  const Icon = icon;
 
   return (
     <div className={cn(`p-6 rounded-md border shadow-sm`, bgColor, borderColor)}>

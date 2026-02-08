@@ -23,7 +23,7 @@ export default function MenuButton({
     // Sync external onBlur logic
     useEffect(() => {
         if (onBlur) onBlur();
-    }, [value]);
+    }, [value, onBlur]);
 
     // Close dropdown when clicking outside
     useEffect(() => {

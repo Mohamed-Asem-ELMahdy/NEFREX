@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 import { 
     Info, CircleAlert, CheckCircle, TriangleAlert, ChevronUp, ChevronDown 
 } from 'lucide-react';
@@ -22,7 +22,11 @@ export default function NumberInput({
     const inputRef = useRef(null);
     const holdIntervalRef = useRef(null);
     const valueRef = useRef(value);
-    valueRef.current = value;
+    
+    useEffect(() => {
+        valueRef.current = value;
+    }, [value]);
+    
     const StateIcon = icons[state] || icons.default;
 
     // Styles
@@ -59,30 +63,40 @@ export default function NumberInput({
         if (onBlur) onBlur();
     };
 
-    const startHold = (action) => (e) => {
-        e.preventDefault();
-        if (disabled || holdIntervalRef.current) return;
-        action();
-        if (inputRef.current) inputRef.current.focus();
-        holdIntervalRef.current = setInterval(() => { action(); }, 100);
-    };
-
-    const stopHold = () => {
-        clearInterval(holdIntervalRef.current);
-        holdIntervalRef.current = null;
-    };
-
-    const increase = () => {
+    const increase = useCallback(() => {
         const typed = Number(valueRef.current);
         const num = Number.isNaN(typed) ? 0 : typed;
         if (onChange) onChange({ target: { value: Math.min(num + 1, max) } });
-    };
+    }, [onChange, max]);
 
-    const decrease = () => {
+    const decrease = useCallback(() => {
         const typed = Number(valueRef.current);
         const num = Number.isNaN(typed) ? 0 : typed;
         if (onChange) onChange({ target: { value: Math.max(num - 1, min) } });
-    };
+    }, [onChange, min]);
+
+    const stopHold = useCallback(() => {
+        clearInterval(holdIntervalRef.current);
+        holdIntervalRef.current = null;
+    }, []);
+
+     
+    const handleIncreaseHold = useCallback((e) => {
+        e.preventDefault();
+        if (disabled || holdIntervalRef.current) return;
+        increase();
+        if (inputRef.current) inputRef.current.focus();
+        holdIntervalRef.current = setInterval(increase, 100);
+    }, [disabled, increase]);
+
+     
+    const handleDecreaseHold = useCallback((e) => {
+        e.preventDefault();
+        if (disabled || holdIntervalRef.current) return;
+        decrease();
+        if (inputRef.current) inputRef.current.focus();
+        holdIntervalRef.current = setInterval(decrease, 100);
+    }, [disabled, decrease]);
 
     return (
         <div className={wrapperClasses}>
@@ -102,11 +116,11 @@ export default function NumberInput({
                 <div className={`absolute right-2 top-1/2 -translate-y-1/2 flex flex-col gap-[2px] ${disabled ? 'pointer-events-none' : ''}`}>
                     <ChevronUp 
                         className={`w-3 h-3 cursor-pointer hover:scale-110 active:scale-90 ${iconColor}`} 
-                        onMouseDown={startHold(increase)} onMouseUp={stopHold} onMouseLeave={stopHold}
+                        onMouseDown={handleIncreaseHold} onMouseUp={stopHold} onMouseLeave={stopHold}
                     />
                     <ChevronDown 
                         className={`w-3 h-3 cursor-pointer hover:scale-110 active:scale-90 ${iconColor}`} 
-                        onMouseDown={startHold(decrease)} onMouseUp={stopHold} onMouseLeave={stopHold}
+                        onMouseDown={handleDecreaseHold} onMouseUp={stopHold} onMouseLeave={stopHold}
                     />
                 </div>
             </div>

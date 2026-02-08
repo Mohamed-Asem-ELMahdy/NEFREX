@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default function Text({
-    as: Component = "div",       // { p, div, span, h1... }
+    as = "div",                  // { p, div, span, h1... }
     align = "left",              // { left, center, right }
     variant = "body",            // { larg-title, title1, title2, headline, body... }
     weight = "regular",          // { regular, medium, semi-bold, bold, heavy }
@@ -67,9 +67,11 @@ export default function Text({
         "dark-vibrant-tertiary":  "text-[hsla(0,0%,25%,1)]",
     }[color] || "text-[hsla(0,0%,0%,0.85)]";
 
+    const Element = as;
+
     return (
-        <Component className={`${baseClasses} ${aligns} ${variants} ${weights} ${colors} ${className}`}>
+        <Element className={`${baseClasses} ${aligns} ${variants} ${weights} ${colors} ${className}`}>
             {children}
-        </Component>
+        </Element>
     );
 }

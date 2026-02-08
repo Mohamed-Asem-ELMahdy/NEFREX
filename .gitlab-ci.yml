@@ -16,6 +16,26 @@ build-job: # This job is added to resolve the hanging on "Checking pipeline stat
   script:
     - echo "At least one stage ran"
 
+##############################################################
+########################## FRONTEND ##########################
+##############################################################
+lint-front:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths:
+          - front/**/*
+  stage: build
+  image: node:latest
+  script:
+    - |
+      echo "Installing linting tools..."
+      cd front
+      npm install
+      echo "Running ESLint..."
+      npm run lint
+      echo "Linting completed successfully."
+
 build-front:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -30,14 +50,15 @@ build-front:
       cd front
       npm install
       npm run build
-      echo "Build complete, starting the app..."
-      npm start &
-      echo "Frontend runs successfully."
+      echo "Build completed successfully."
   # we don't need artifacts right now
   # artifacts:
   #   paths:
   #     - build
 
+##############################################################
+########################## BACKEND ###########################
+##############################################################
 build-backend:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -110,7 +131,9 @@ lint-backend:
         path: backend/coverage.xml
     when: always
 
-# Database jobs
+##############################################################
+########################## DATABASE ##########################
+##############################################################
 .setup-postgres:
   variables:
     POSTGRES_DB: test_db
@@ -165,3 +188,8 @@ pages:
   artifacts:
     paths:
       - public/
+
+# Cache node_modules to speed up subsequent builds. Disabled for now.
+.cache:
+  paths:
+    - front/node_modules/
