@@ -1,11 +1,14 @@
-from django.db import models
-from criteria.utils.code_generator import Generator
 import uuid
 
+from django.db import models
+
+from criteria.utils.code_generator import Generator
+
+
 class MaturityLevel(models.TextChoices):
-    LOW = "LOW", "Low"
-    MEDIUM = "MEDIUM", "Medium"
-    HIGH = "HIGH", "High"
+    LOW = 'LOW', 'Low'
+    MEDIUM = 'MEDIUM', 'Medium'
+    HIGH = 'HIGH', 'High'
 
 
 class Criterion(models.Model):
@@ -33,21 +36,20 @@ class Criterion(models.Model):
     is_active = models.BooleanField(default=True)
 
     class Meta:
-        verbose_name = "Criterion"
-        verbose_name_plural = "Criterions"
-        db_table = "criterion"
+        verbose_name = 'Criterion'
+        verbose_name_plural = 'Criterions'
+        db_table = 'criterion'
         constraints = [
             models.CheckConstraint(
                 check=models.Q(weight__gte=0.0) & models.Q(weight__lte=1.0),
-                name="weight_between_0_and_1",
+                name='weight_between_0_and_1',
             )
         ]
 
+    def __str__(self):
+        return f'{self.name}-({self.code})'
+
     def save(self, *args, **kwargs):
         if not self.code:
-            self.code = Generator.generate_code(prefix="CRIT", entity=Criterion)
+            self.code = Generator.generate_code(prefix='CRIT', entity=Criterion)
         super().save(*args, **kwargs)
-
-
-    def __str__(self):
-        return f"{self.name}-({self.code})"

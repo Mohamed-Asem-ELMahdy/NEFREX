@@ -1,9 +1,14 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework import status
-from criteria.service.criterion_service import create_criterion, update_criterion, delete_criterion
-from criteria.selectors.criterion_selectors import criterion_list, get_criterion_by_id,get_criterion_by_code
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from criteria.selectors.criterion_selectors import criterion_list, get_criterion_by_code
 from criteria.serializers import CriterionInputSerializer, CriterionOutputSerializer
+from criteria.service.criterion_service import (
+    create_criterion,
+    delete_criterion,
+    update_criterion,
+)
 
 
 class CriterionListCreateAPI(APIView):
@@ -24,13 +29,13 @@ class CriterionDetailAPI(APIView):
     def get(self, request, criterion_code):
         instance = get_criterion_by_code(code=criterion_code)
         if not instance:
-            return Response({"detail": "Criterion not found"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'detail': 'Criterion not found'}, status=status.HTTP_404_NOT_FOUND)
         return Response(CriterionOutputSerializer(instance).data)
 
     def patch(self, request, criterion_code):
         instance = get_criterion_by_code(code=criterion_code)
         if not instance:
-            return Response({"detail": "Criterion not found"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'detail': 'Criterion not found'}, status=status.HTTP_404_NOT_FOUND)
 
         serializer = CriterionInputSerializer(data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
@@ -41,7 +46,10 @@ class CriterionDetailAPI(APIView):
     def delete(self, request, criterion_code):
         instance = get_criterion_by_code(code=criterion_code)
         if not instance:
-            return Response({"detail": "Criterion not found"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({'detail': 'Criterion not found'}, status=status.HTTP_404_NOT_FOUND)
 
         delete_criterion(instance=instance)
-        return Response({"details":"Criterion Deleted Successfully"},status=status.HTTP_204_NO_CONTENT)
+        return Response(
+            {'details': 'Criterion Deleted Successfully'},
+            status=status.HTTP_204_NO_CONTENT,
+        )

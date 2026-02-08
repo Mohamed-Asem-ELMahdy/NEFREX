@@ -8,7 +8,10 @@ stages:
   - test
   - deploy
 
-build-job:       # This job is added to resolve the hanging on "Checking pipeline status"
+default:
+  interruptible: true # This allows GitLab to cancel redundant pipelines, saving CI minutes and resources.
+
+build-job: # This job is added to resolve the hanging on "Checking pipeline status"
   stage: build
   script:
     - echo "At least one stage ran"
@@ -18,7 +21,7 @@ build-front:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
         paths:
-          - front
+          - front/**/*
   stage: build
   image: node:latest
   script:
@@ -35,44 +38,111 @@ build-front:
   #   paths:
   #     - build
 
-# Database jobs
-.setup-postgres:
+build-backend:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
         paths:
-          - database-schema
-  stage: setup
+          - backend/**/*
+  stage: build
+  image: python:3.14
+  needs: []
+  script:
+    - |
+      echo "Starting Django build..."
+      cd backend
+      pip install --upgrade pip
+      pip install -r req.txt
+      python manage.py check
+      echo "Django build completed successfully."
+
+lint-backend:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths:
+          - backend/**/*
+  stage: build
+  image: python:3.14
+  needs: []
+  script:
+    - |
+      echo "Installing linting tools..."
+      pip install --upgrade pip
+      pip install ruff
+      cd backend
+      echo "Running Ruff linter..."
+      ruff check . --output-format=gitlab
+      echo "Running Ruff formatter check..."
+      ruff format . --check
+      echo "Linting completed successfully."
+
+# TODO: Enable this stage once we have backend tests
+.test-backend:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths:
+          - backend/**/*
+  stage: test
+  image: python:3.14
+  needs:
+    - job: build-backend
+    - job: lint-backend
+  extends: .setup-postgres
+  script:
+    - |
+      echo "Installing dependencies..."
+      cd backend
+      pip install --upgrade pip
+      pip install -r req.txt
+      pip install pytest pytest-django pytest-cov
+      echo "Running migrations..."
+      python manage.py migrate --noinput
+      echo "Running tests with coverage..."
+      pytest --cov=. --cov-report=term --cov-report=xml -v || python manage.py test
+      echo "Tests completed successfully."
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: backend/coverage.xml
+    when: always
+
+# Database jobs
+.setup-postgres:
   variables:
-    DB_DIR: database-schema/database
-    TEST_DIR: database-schema/database/test
-    SCHEMA_FILE: schema.sql
-    TEST_FILE: tests.sql
     POSTGRES_DB: test_db
     POSTGRES_USER: test_user
     POSTGRES_PASSWORD: test_password
-  image: postgres:18
+    POSTGRES_HOST: postgres
+    DATABASE_URL: postgres://test_user:test_password@postgres:5432/test_db
   services:
     - name: postgres:18
       alias: postgres
   before_script:
     - |
+      echo "Installing PostgreSQL client..."
+      apt-get update && apt-get install -y postgresql-client
       echo "Waiting for Postgres to be ready..."
-      for i in {1..30}; do
-        pg_isready -h postgres -U "$POSTGRES_USER" && break
-        sleep 1
-      done
+      timeout 30 bash -c 'until pg_isready -h postgres -U "$POSTGRES_USER"; do sleep 1; done'
       echo "Postgres is ready."
-
 
 test-database:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:
         paths:
-          - database-schema
+          - database-schema/**/*
   stage: test
+  image: postgres:18
   extends: .setup-postgres
+  variables:
+    DB_DIR: database-schema/database
+    TEST_DIR: database-schema/database/test
+    SCHEMA_FILE: schema.sql
+    TEST_FILE: tests.sql
   script:
     - |
       echo "Setting up test database..."
@@ -84,7 +154,7 @@ test-database:
 
 pages:
   rules:
-      - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "main"
   stage: deploy
   image: alpine:latest
   script:

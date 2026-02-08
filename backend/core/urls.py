@@ -1,8 +1,7 @@
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path
 from django.views.decorators.csrf import csrf_exempt
-from django.http import JsonResponse
-
 
 api_v1_patterns = [
     path('criteria/', include('criteria.urls')),
@@ -34,4 +33,3 @@ def handler404(request, exception=None):
 @csrf_exempt
 def handler500(request):
     return JsonResponse({'error': 'Internal Server Error'}, status=500)
-
