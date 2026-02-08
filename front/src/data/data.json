@@ -3,7 +3,7 @@
     "id": 101,
     "code": "CR-01",
     "name_ar": "التخطيط الاستراتيجي",
-    "score": 90,
+    "score": 80,
     "trend_direction": "up",
     "maturity_level": "متقدم"
   },
@@ -11,8 +11,8 @@
     "id": 102,
     "code": "CR-02",
     "name_ar": "الحوكمة والقيادة",
-    "score": 80,
-    "trend_direction": "up",
+    "score": 50,
+    "trend_direction": "down",
     "maturity_level": "متميز"
   },
   {
@@ -70,13 +70,5 @@
     "score": 95,
     "trend_direction": "up",
     "maturity_level": "متميز"
-  },
-  {
-    "id": 110,
-    "code": "CR-10",
-    "name_ar": "الابتكار وريادة الأعمال",
-    "score": 35,
-    "trend_direction": "down",
-    "maturity_level": "حرج"
   }
 ]

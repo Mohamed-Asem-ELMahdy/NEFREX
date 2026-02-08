@@ -1,14 +1,38 @@
 import React from "react";
+import { Routes, Route } from 'react-router-dom';
+import { AuthProvider } from "./context/AuthContext";
+
 import AppLayout from "./components/layouts/AppLayout";
 import Dashboard from "./pages/Dashboard";
-import { AuthProvider } from "./context/AuthContext"; // Import Provider
+
 
 function App() {
   return (
     // Wrap everything in AuthProvider
     <AuthProvider>
       <AppLayout>
-        <Dashboard />
+        <Routes>
+          {/* Dashboard / Home */}
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/notifications" element={<div>صفحة الإشعارات (قريباً)</div>} />
+
+          {/* Structural Pages */}
+          <Route path="/criteria" element={<div>صفحة المعايير (قريباً)</div>} />
+          <Route path="/capabilities" element={<div>صفحة القدرات (قريباً)</div>} />
+          <Route path="/kpis" element={<div>صفحة مؤشرات الأداء (قريباً)</div>} />
+
+          {/* Operational Pages */}
+          <Route path="/measurements" element={<div>صفحة القياسات (قريباً)</div>} />
+          <Route path="/evidence" element={<div>صفحة الأدلة (قريباً)</div>} />
+          <Route path="/workflow" element={<div>صفحة سير العمل (قريباً)</div>} />
+
+          {/* Admin Pages */}
+          <Route path="/users" element={<div>صفحة المستخدمين (قريباً)</div>} />
+          <Route path="/org-units" element={<div>صفحة الوحدات التنظيمية (قريباً)</div>} />
+
+          {/* 4. Fallback (404) */}
+          <Route path="*" element={<div className="p-10 text-center">404 - الصفحة غير موجودة</div>} />
+        </Routes>
       </AppLayout>
     </AuthProvider>
   );

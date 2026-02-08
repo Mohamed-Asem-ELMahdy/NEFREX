@@ -65,12 +65,12 @@ export default function Header() {
 
         {/* Action Icons */}
         <div className="flex items-center gap-1">
-           <button className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer">
+           <button title="التنبيهات" className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer">
              <Bell size={20} />
              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-brand-danger border border-white"></span>
            </button>
            <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
-           <button className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors cursor-pointer">
+           <button title="الإعدادات" className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors cursor-pointer">
              <Settings size={20} />
            </button>
            <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
@@ -79,7 +79,7 @@ export default function Header() {
              className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer"
              title="تسجيل الخروج"
            >
-             <LogOut size={20} className="rotate-180" />
+            <LogOut size={20} color="red" className="" />
            </button>
         </div>
       </div>

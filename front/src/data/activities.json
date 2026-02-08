@@ -1,0 +1,34 @@
+[
+    {
+      "id": "1",
+      "user": { "name": "محمود صابر", "avatar": "/path/to/img.jpg" },
+      "actionType": "approval",
+      "description": "وافق على الملاحظة لـ",
+      "target": "KPI-001: معدل رضا الطلاب",
+      "timestamp": "2023-10-26T10:30:00Z"
+    },
+    {
+      "id": "2",
+      "user": { "name": "أحمد حسن", "avatar": "" },
+      "actionType": "upload",
+      "description": "رفع دليل جديد",
+      "target": "دقائق_الاجتماع_أكتوبر.pdf",
+      "timestamp": "2023-10-26T09:15:00Z"
+    },
+    {
+      "id": "3",
+      "user": { "name": "النظام", "avatar": "" },
+      "actionType": "rejection",
+      "description": "رفض تلقائي لتقديم غير مكتمل",
+      "target": "ملاحظة-2023-Q3 لـ KPI-042",
+      "timestamp": "2023-10-25T16:00:00Z"
+    },
+    {
+      "id": "4",
+      "user": { "name": "النظام", "avatar": "" },
+      "actionType": "rejection",
+      "description": "رفض تلقائي لتقديم غير مكتمل",
+      "target": "ملاحظة-2023-Q3 لـ KPI-042",
+      "timestamp": "2025-12-25T16:00:00Z"
+    }
+]

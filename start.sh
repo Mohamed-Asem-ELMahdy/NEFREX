@@ -119,6 +119,12 @@ else
     pip install -r req.txt
 fi
 
+# Check for new migrations
+echo -e "  ${YELLOW}→${NC} Checking for new migrations..."
+$PYTHON_CMD manage.py makemigrations --no-input 2>/dev/null || {
+    echo -e "  ${YELLOW}!${NC} Could not check for migrations"
+}
+
 # Run migrations
 echo -e "  ${YELLOW}→${NC} Running database migrations..."
 $PYTHON_CMD manage.py migrate --no-input 2>/dev/null || {
@@ -169,19 +175,6 @@ BACKEND_PID=$!
 # Wait a moment for backend to start
 sleep 2
 
-# -----------------------------------------------------------------------------
-# TODO: Remove this static data server once the backend API is fully integrated
-# This is a temporary workaround to serve static JSON data for frontend development
-# -----------------------------------------------------------------------------
-MAGENTA='\033[0;35m'
-echo -e "${MAGENTA}Starting static data server on http://localhost:8000 (TEMPORARY)${NC}"
-cd "$SCRIPT_DIR/front/src/data"
-$PYTHON_CMD -m http.server 8000 --bind localhost &
-DATA_SERVER_PID=$!
-
-# Wait a moment for static data server to start
-sleep 1
-
 # Start Vite frontend
 echo -e "${BLUE}Starting Vite frontend on http://localhost:5173${NC}"
 cd "$SCRIPT_DIR/front"
@@ -196,10 +189,9 @@ echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}   All services started successfully!${NC}"
 echo -e "${GREEN}========================================${NC}"
 echo ""
-echo -e "  ${BLUE}Frontend:${NC}    http://localhost:5173"
-echo -e "  ${BLUE}Backend:${NC}     http://localhost:8000"
-echo -e "  ${BLUE}Admin:${NC}       http://localhost:8000/admin"
-echo -e "  ${MAGENTA}Static Data:${NC} http://localhost:8000 (TEMPORARY)"
+echo -e "  ${BLUE}Frontend:${NC}  http://localhost:5173"
+echo -e "  ${BLUE}Backend:${NC}   http://localhost:8000"
+echo -e "  ${BLUE}Admin:${NC}     http://localhost:8000/admin"
 echo ""
 echo -e "${YELLOW}Press Ctrl+C to stop all services${NC}"
 echo ""
