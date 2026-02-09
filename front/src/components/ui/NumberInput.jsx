@@ -1,109 +1,121 @@
 import React, { useRef, useEffect, useCallback } from 'react';
-import { 
-    Info, CircleAlert, CheckCircle, TriangleAlert, ChevronUp, ChevronDown 
-} from 'lucide-react';
+import { Info, CircleAlert, CheckCircle, TriangleAlert, ChevronUp, ChevronDown } from 'lucide-react';
 
-const icons = { default: Info, error: CircleAlert, success: CheckCircle, warning: TriangleAlert };
+// 1. CONSTANTS & CONFIG (Static - Move outside component)
+const ICONS = { default: Info, error: CircleAlert, success: CheckCircle, warning: TriangleAlert };
+const SIZES = { 
+    l: "h-10     text-[13px] px-3 pr-8", 
+    m: "h-[34px] text-[13px] px-3 pr-8", 
+    s: "h-[25px] text-[12px] px-3 pr-8" 
+};
+const SHAPES = {
+    rectangle: "rounded", 
+    circle:    "rounded-full" 
+};
+const STATES = {
+    default: "bg-white border border-neutral-200 text-neutral-900 hover:border-primary-500 focus:border-primary-500 focus:bg-primary-50 focus:ring-2 focus:ring-primary-100",
+    error:   "bg-white border border-red-500 text-red-500 hover:bg-red-50 hover:text-neutral-900 focus:bg-red-50 focus:text-neutral-900",
+    warning: "bg-white border border-yellow-500 text-yellow-500 hover:bg-yellow-50 hover:text-neutral-900 focus:bg-yellow-50 focus:text-neutral-900",
+    success: "bg-white border border-green-500 text-green-500 hover:bg-green-50 hover:text-neutral-900 focus:bg-green-50 focus:text-neutral-900",
+};
+const INPUT_BASE_STYLE = "w-full transition-all duration-300 ease-out outline-none font-sans font-normal placeholder-neutral-300 disabled:placeholder-neutral-200 disabled:bg-neutral-100 disabled:text-neutral-300 disabled:border-neutral-200 disabled:cursor-not-allowed";
+const ICON_COLORS = {
+    default:  "text-neutral-900",
+    error:    "text-red-500",
+    warning:  "text-yellow-500",
+    success:  "text-green-500",
+    disabled: "text-neutral-300"
+};
+const MSG_COLORS = { 
+    default: "text-neutral-500", 
+    error:   "text-red-500", 
+    warning: "text-yellow-500", 
+    success: "text-green-600" 
+};
 
 export default function NumberInput({
-    size = "l",
-    shape = "rectangle",
-    placeholder = "placeholder",
-    disabled = false,
-    max = 1000000000,
-    min = -1000000000,
-    value,
-    state = "default",
-    message,
-    onChange,
-    onBlur,
-    className = ""
+    size         = "l",               //{ l, m, s }
+    shape        = "rectangle",       //{ rectangle, circle }
+    placeholder  = "placeholder",     //{ text displayed inside the input field }
+    disabled     = false,             //{ true, false }
+    step         = 1,                 //{ The incremental value by which the number changes when clicking the increase or decrease buttons }
+    max          = 1000000000,        //{ maximum number inside the input field }
+    min          =-1000000000,        //{ minimum number inside the input field }
+    state        = "default",         //{ default, error, warning, success }
+    className    = "",                //{ Allow extra classes override }
+    value,                            //{ the value of this input }
+    message,                          //{ message you want to display }
+    onChange,                         //{ function to call when Input is Changed } 
+    onBlur,                           //{ function to call when the user leaves the input }
 }) {
+
+    // 2. STATES & REFS
     const inputRef = useRef(null);
     const holdIntervalRef = useRef(null);
-    const valueRef = useRef(value);
-    
+
+    // 3. DERIVED VALUES (Calculated every render)
+    const StateIcon = ICONS[state] || ICONS.default;
+    const wrapperClasses = `relative w-full group ${className}`;
+    const iconColor = disabled ? ICON_COLORS.disabled : (ICON_COLORS[state] || ICON_COLORS.default);
+    const msgColors = MSG_COLORS[disabled ? 'default' : state];
+
+    // 4. EFFECTS
     useEffect(() => {
-        valueRef.current = value;
-    }, [value]);
-    
-    const StateIcon = icons[state] || icons.default;
+        return () => clearInterval(holdIntervalRef.current);
+    }, []);
 
-    // Styles
-    const wrapperClasses = `relative w-fit group ${className}`;
-    const inputBase = "w-[237px] transition-all duration-300 ease-out outline-none font-sans font-normal placeholder-neutral-300 disabled:placeholder-neutral-200 disabled:bg-neutral-100 disabled:text-neutral-300 disabled:border-neutral-200 disabled:cursor-not-allowed";
-    const sizes = { l: "h-10 text-[13px] px-3 pr-8", m: "h-[34px] text-[13px] px-3 pr-8", s: "h-[25px] text-[12px] px-3 pr-8" }[size];
-    const shapes = { rectangle: "rounded", circle: "rounded-full" }[shape];
-    const states = {
-        default: "bg-white border border-neutral-200 text-neutral-900 hover:border-primary-500 focus:border-primary-500 focus:bg-primary-50 focus:ring-2 focus:ring-primary-100",
-        error: "bg-white border border-red-500 text-red-500 hover:bg-red-50 hover:text-neutral-900 focus:bg-red-50 focus:text-neutral-900",
-        warning: "bg-white border border-yellow-500 text-yellow-500 hover:bg-yellow-50 hover:text-neutral-900 focus:bg-yellow-50 focus:text-neutral-900",
-        success: "bg-white border border-green-500 text-green-500 hover:bg-green-50 hover:text-neutral-900 focus:bg-green-50 focus:text-neutral-900",
-    }[state];
-
-    // Icon Color
-    const iconColor = {
-        default: "text-neutral-900",
-        error: "text-red-500",
-        warning: "text-yellow-500",
-        success: "text-green-500",
-    }[disabled ? 'disabled' : state] || "text-neutral-300";
-
-    const msgColors = { default: "text-neutral-500", error: "text-red-500", warning: "text-yellow-500", success: "text-green-600" }[disabled ? 'default' : state];
-
-    // Handlers
-    const handleChange = (e) => {
+    // 5. HANDLERS
+    const handleChange = useCallback((e) => {
         const next = e.target.value;
-        if (onChange && (next === "" || next === "-" || /^-?\d*\.?\d*$/.test(next))) onChange(e);
-    };
-
-    const handleBlur = () => {
-        const num = Number(value);
-        if (onChange) onChange({ target: { value: Number.isNaN(num) ? 0 : Math.min(Math.max(num, min), max) } });
-        if (onBlur) onBlur();
-    };
-
-    const increase = useCallback(() => {
-        const typed = Number(valueRef.current);
-        const num = Number.isNaN(typed) ? 0 : typed;
-        if (onChange) onChange({ target: { value: Math.min(num + 1, max) } });
-    }, [onChange, max]);
-
-    const decrease = useCallback(() => {
-        const typed = Number(valueRef.current);
-        const num = Number.isNaN(typed) ? 0 : typed;
-        if (onChange) onChange({ target: { value: Math.max(num - 1, min) } });
-    }, [onChange, min]);
-
+        if (onChange && (next === "" || next === "-" || /^-?\d*\.?\d*$/.test(next))) {
+            onChange(e);
+        }
+    }, [onChange]);
+    
+    const handleBlur = useCallback(() => {
+        let num = parseFloat(value);
+        if (Number.isNaN(num)) num = Math.max(0, min);
+        
+        const validated = Math.min(Math.max(num, min), max);
+        const fixed = parseFloat(validated.toFixed(10));
+        
+        onChange?.({ target: { value: fixed.toString() } });
+        onBlur?.();
+    }, [value, min, max, onChange, onBlur]);
+    
+    const startHold = useCallback((action) => (e) => {
+        e.preventDefault();
+        if (disabled || holdIntervalRef.current) return;
+        
+        action();
+        inputRef.current?.focus();
+        
+        holdIntervalRef.current = setInterval(action, 100);
+    }, [disabled]);
+    
     const stopHold = useCallback(() => {
         clearInterval(holdIntervalRef.current);
         holdIntervalRef.current = null;
     }, []);
-
-     
-    const handleIncreaseHold = useCallback((e) => {
-        e.preventDefault();
-        if (disabled || holdIntervalRef.current) return;
-        increase();
-        if (inputRef.current) inputRef.current.focus();
-        holdIntervalRef.current = setInterval(increase, 100);
-    }, [disabled, increase]);
-
-     
-    const handleDecreaseHold = useCallback((e) => {
-        e.preventDefault();
-        if (disabled || holdIntervalRef.current) return;
-        decrease();
-        if (inputRef.current) inputRef.current.focus();
-        holdIntervalRef.current = setInterval(decrease, 100);
-    }, [disabled, decrease]);
+    
+    // Improve the increment logic for better precision
+    const stepValue = useCallback((delta) => {
+        const current = parseFloat(value) || 0;
+        const next = Math.min(Math.max(current + delta, min), max);
+        const fixed = parseFloat(next.toFixed(10));
+        
+        onChange?.({ target: { value: fixed.toString() } });
+    }, [value, min, max, onChange]);
+    
+    const increase = useCallback(() => stepValue(step), [stepValue, step]);
+    const decrease = useCallback(() => stepValue(-step), [stepValue, step]);
 
     return (
         <div className={wrapperClasses}>
             <div className="relative">
                 <input
                     type="text"
-                    className={`${inputBase} ${sizes} ${shapes} ${states}`}
+                    className={`${INPUT_BASE_STYLE} ${SIZES[size]} ${SHAPES[shape]} ${STATES[state]}`}
                     placeholder={placeholder}
                     disabled={disabled}
                     value={value}
@@ -111,23 +123,27 @@ export default function NumberInput({
                     onBlur={handleBlur}
                     onChange={handleChange}
                 />
-                
-                {/* Spinners Container */}
-                <div className={`absolute right-2 top-1/2 -translate-y-1/2 flex flex-col gap-[2px] ${disabled ? 'pointer-events-none' : ''}`}>
-                    <ChevronUp 
-                        className={`w-3 h-3 cursor-pointer hover:scale-110 active:scale-90 ${iconColor}`} 
-                        onMouseDown={handleIncreaseHold} onMouseUp={stopHold} onMouseLeave={stopHold}
+                <div className={`absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-[2px] ${disabled ? 'pointer-events-none' : ''}`}>
+                    <ChevronUp
+                        strokeWidth={3}
+                        className={`w-3 h-3 cursor-pointer hover:scale-110 active:scale-90 ${iconColor}`}
+                        onMouseDown={startHold(increase)}
+                        onMouseUp={stopHold}
+                        onMouseLeave={stopHold}
                     />
-                    <ChevronDown 
-                        className={`w-3 h-3 cursor-pointer hover:scale-110 active:scale-90 ${iconColor}`} 
-                        onMouseDown={handleDecreaseHold} onMouseUp={stopHold} onMouseLeave={stopHold}
+                    <ChevronDown
+                        strokeWidth={3}
+                        className={`w-3 h-3 cursor-pointer hover:scale-110 active:scale-90 ${iconColor}`}
+                        onMouseDown={startHold(decrease)}
+                        onMouseUp={stopHold}
+                        onMouseLeave={stopHold}
                     />
                 </div>
             </div>
             {message && (
-                <div className={`mt-1.5 flex items-center gap-1 text-[13px] leading-tight ${msgColors}`}>
-                    <StateIcon className="w-4 h-4" />
-                    <span>{message}</span>
+                <div className={`mt-1.5 flex items-start gap-1.5 text-[13px] leading-normal ${msgColors}`}>
+                    <StateIcon className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span className="break-words min-w-0 flex-1">{message}</span>
                 </div>
             )}
         </div>

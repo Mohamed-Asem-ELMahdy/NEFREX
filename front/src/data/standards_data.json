@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "name": "رؤية مصر 2030",
+        "code": "CRIT-001",
+        "weight":0.5,
+        "description": "تحقيق الرؤية والأهداف الاستراتيجية الوطنية ",
+        "type": "رئيسي",
+        "maturity_level":"medium",
+        "is_active": true,
+        "number_of_indicators": 10,
+        "number_of_capacities": 4
+    },
+    {
+        "id": 2,
+        "name": "المهام الرئيسية",
+        "code": "CRIT-002",
+        "weight":0.5,
+        "description": "تنفيذ المهام والمشاريع الاساسية للكلية",
+        "type": "تشغيلي",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 21,
+        "number_of_capacities": 0
+    },
+    {
+        "id": 3,
+        "name": "خدمات السبع نجوم",
+        "code": "CRIT-003",
+        "weight":0.5,
+        "description": "تطوير الخدمات المقدمة للمتعاملين و الشركاء",
+        "type": "تشغيلي",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 12,
+        "number_of_capacities": 0
+    },
+    {
+        "id": 4,
+        "name": "الحوكمة الذكية",
+        "code": "CRIT-004",
+        "weight":0.5,
+        "description": "التحول الرقمي و تطبيق الانظمة الذكية",
+        "type": "تقني",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 14,
+        "number_of_capacities": 0
+    },
+    {
+        "id": 5,
+        "name": "استشراف المستقبل",
+        "code": "CRIT-005",
+        "weight":0.5,
+        "description": "الدراسات المستقبلية ومواكبة التوجهات العالمية",
+        "type": "استراتيجي",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 5,
+        "number_of_capacities": 0
+    },
+    {
+        "id": 6,
+        "name": "إدارة الابتكار",
+        "code": "CRIT-006",
+        "weight":0.5,
+        "description": "دعم الابتكار والبحث العلمي وبراءات الاختراع",
+        "type": "استراتيجي",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 6,
+        "number_of_capacities": 0
+    },
+    {
+        "id": 7,
+        "name": "رأس المال البشري",
+        "code": "CRIT-007",
+        "weight":0.5,
+        "description": "تطوير الكوادر البشرية بيئة العمل",
+        "type": "ممكنات",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 10,
+        "number_of_capacities": 0
+    },
+    {
+        "id": 8,
+        "name": "الممتلكات والموارد",
+        "code": "CRIT-008",
+        "weight":0.5,
+        "description": "إدارة الموارد المالية والأصول والمرافق",
+        "type": "ممكنات",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 16,
+        "number_of_capacities": 0
+    },
+    {
+        "id": 9,
+        "name": "الحوكمة",
+        "code": "CRIT-009",
+        "weight":0.5,
+        "description": "الشفافية والمساءلة والالتزام المؤسسي",
+        "type": "ممكنات",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 10,
+        "number_of_capacities": 0
+    },
+    {
+        "id": 10,
+        "name": "إدارة المخاطر",
+        "code": "CRIT-010",
+        "weight":0.5,
+        "description": "إدارة المخاطر واستمرارية الأعمال",
+        "type": "ممكنات",
+        "maturity_level":"medium",
+        "is_active":true,
+        "number_of_indicators": 7,
+        "number_of_capacities": 0
+    }
+]

@@ -4,7 +4,7 @@ import { AuthProvider } from "./context/AuthContext";
 
 import AppLayout from "./components/layouts/AppLayout";
 import Dashboard from "./pages/Dashboard";
-
+import Standards from "./pages/Standards";
 
 function App() {
   return (
@@ -17,7 +17,7 @@ function App() {
           <Route path="/notifications" element={<div>صفحة الإشعارات (قريباً)</div>} />
 
           {/* Structural Pages */}
-          <Route path="/criteria" element={<div>صفحة المعايير (قريباً)</div>} />
+          <Route path="/criteria" element={<Standards/>} />
           <Route path="/capabilities" element={<div>صفحة القدرات (قريباً)</div>} />
           <Route path="/kpis" element={<div>صفحة مؤشرات الأداء (قريباً)</div>} />
 

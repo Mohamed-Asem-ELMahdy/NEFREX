@@ -2,17 +2,17 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react'; // Standard replacement for custom icons
 
 export default function DropdownMenu({
-    size = "l",           // { l, m, s }
-    style = "default",    // { default, red }
-    label = "",
-    disabled = false,
-    notifications = 0,
-    icon: Icon,
-    value,
-    selected,
-    onClick,
-    children,
-    className = ""
+    size          = "l",               //{ l, m, s }
+    style         = "default",         //{ default -> normal row, red -> logout }
+    label         = "",                //{ What the user sees in the dropdown }
+    disabled      = false,             //{ true, false }
+    notifications = 0,                 //{ number of notifications }
+    className     = "",                //{ Allow extra classes override }
+    icon:         Icon,                //{ give it icon name } 
+    value,                             //{ What your code uses internally when the user selects it }
+    selected,                          //{ the selected value }
+    onClick,                           //{ function to call when DropdownMenu is clicked }
+    children,                          //{ The nested menu items inside this menu item }
 }) {
     const [open, setOpen] = useState(false);
     const hasChildren = Boolean(children);

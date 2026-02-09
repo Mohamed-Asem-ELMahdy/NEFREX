@@ -1,14 +1,14 @@
 import React from 'react';
 
 export default function Switch({
-    variant = "ios",      // { ios, material, custom }
-    size = "m",           // { m, s }
-    disabled = false,
-    value,
-    selected,
-    onClick,
-    children,
-    className = ""
+    variant   = "ios",           //{ ios, material, custom }
+    size      = "m",             //{ m, s }
+    disabled  = false,           //{ true, false }
+    className = "",              //{ Allow extra classes override }
+    value,                       //{ the value of this Switch }
+    selected,                    //{ the currently selected value in the group }
+    onClick,                     //{ function to call when Switch is clicked }
+    children,                    //{ the text or inner content }
 }) {
     // Determine checked state
     const isChecked = selected === value || selected === true;

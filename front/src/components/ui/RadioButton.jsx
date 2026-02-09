@@ -1,101 +1,69 @@
 import React from 'react';
 
+// 1. CONSTANTS & CONFIG (Static - Move outside component)
+const SIZES = {
+    m: "w-[18px] h-[18px]",
+    s: "w-[14px] h-[14px]",
+};
+const INNER_SIZES = {
+    m: "w-[12px] h-[12px]",
+    s: "w-[10px] h-[10px]",
+};
+const SHAPES = {
+    rectangle: "rounded-[2px]",
+    circle:    "rounded-full",
+};
+const INNER_SHAPES = {
+    rectangle: "rounded-[1px]",
+    circle:    "rounded-full",
+};
+const STATES = "border-neutral-200 group-hover:bg-primary-50 peer-checked:border-primary-500";
+const BOX_BASE = "flex items-center justify-center border transition-all duration-300 ease-out bg-white shrink-0";
+const INNER_BASE = "transition-all duration-300 ease-out transform";
+
 export default function RadioButton({
-    size = "m",               // { m, s }
-    shape = "rectangle",      // { rectangle, circle }
-    disabled = false,
-    value,
-    selected,
-    onClick,
-    children,
-    className = ""
+    size      = "m",                  //{ m, s }
+    shape     = "rectangle",          //{ rectangle, circle }
+    disabled  = false,                //{ true, false }
+    className = "",                   //{ Allow extra classes override }
+    value,                            //{ the value of this RadioButton }
+    selected,                         //{ the currently selected value in the group }
+    onClick,                          //{ function to call when RadioButton is clicked }
+    children,                         //{ the text or inner content } 
 }) {
+
+    // 2. DERIVED VALUES (Calculated every render)
     const isChecked = selected === value;
-
-    // 1. Label Container Styles
-    const labelClasses = `
-        group relative inline-flex items-center gap-[5px] 
-        ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'}
-        ${className}
-    `;
-
-    // 2. Outer Box Styles (Border & Background)
-    const boxBase = "flex items-center justify-center border transition-all duration-300 ease-out bg-white";
-    
-    // Size: Mapped from .rbtn-m (18px) and .rbtn-s (14px)
-    const boxSizes = {
-        m: "w-[18px] h-[18px]",
-        s: "w-[14px] h-[14px]",
-    }[size];
-
-    // Shape: Mapped from .rbtn-rectangle (2px) and .rbtn-circle (100px)
-    const boxShapes = {
-        rectangle: "rounded-[2px]",
-        circle: "rounded-full",
-    }[shape];
-
-    // Interaction Styles
-    const boxStateClasses = `
-        /* Default Border */
-        border-neutral-200 
-        
-        /* Hover (Container) -> Change Box Background */
-        group-hover:bg-primary-50
-
-        /* Disabled State */
-        ${disabled 
-            ? 'border-neutral-300 bg-white group-hover:bg-white' 
-            : ''
-        }
-    `;
-
-    // 3. Inner Indicator Styles (The Dot/Square)
-    const innerBase = "transition-colors duration-300 ease-out";
-    
-    // Inner Size: Mapped from css (12px for m, 10px for s)
-    const innerSizes = {
-        m: "w-[12px] h-[12px]",
-        s: "w-[10px] h-[10px]",
-    }[size];
-
-    // Inner Shape: Mapped from css (1px for rect, full for circle)
-    const innerShapes = {
-        rectangle: "rounded-[1px]",
-        circle: "rounded-full",
-    }[shape];
-
-    // Inner Color Logic
-    // CSS: transparent by default. Checked = primary-400. Checked+Hover = primary-500.
-    let innerColorClass = "bg-transparent"; 
-
-    if (isChecked) {
-        if (disabled) {
-            innerColorClass = "bg-neutral-200"; // Mapped from neutral-disabled-color-1
-        } else {
-            innerColorClass = "bg-primary-400 group-hover:bg-primary-500";
-        }
-    }
+    const labelClasses = `group relative inline-flex items-center gap-[5px] ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${className}`;
+    const stateClasses = disabled 
+        ? "border-neutral-300 bg-neutral-50 cursor-not-allowed" 
+        : STATES;
+    const innerColorClass = !isChecked 
+        ? "bg-transparent scale-50 opacity-0" 
+        : disabled 
+            ? "bg-neutral-300 scale-100 opacity-100" 
+            : "bg-primary-400 group-hover:bg-primary-500 scale-100 opacity-100";
 
     return (
         <label className={labelClasses}>
             <input 
-                type="radio" 
+                type="checkbox" 
                 className="peer sr-only" // Visually hidden but accessible
                 disabled={disabled} 
                 checked={isChecked} 
                 onChange={onClick ? (e) => onClick(e) : undefined}
                 value={value}
             />
-
+            
             {/* Visual Box (Outer) */}
-            <div className={`${boxBase} ${boxSizes} ${boxShapes} ${boxStateClasses}`}>
+            <div className={`${BOX_BASE} ${SIZES[size]} ${SHAPES[shape]} ${stateClasses}`}>
                 {/* Visual Indicator (Inner) */}
-                <div className={`${innerBase} ${innerSizes} ${innerShapes} ${innerColorClass}`}></div>
+                <div className={`${INNER_BASE} ${INNER_SIZES[size]} ${INNER_SHAPES[shape]} ${innerColorClass}`}></div>
             </div>
-
+            
             {/* Label Text */}
             {children && (
-                <div className={`select-none text-[14px] ${disabled ? 'text-neutral-300' : 'text-neutral-900'}`}>
+                <div className={`select-none text-[14px] leading-none ${disabled ? 'text-neutral-300' : 'text-neutral-900'}`}>
                     {children}
                 </div>
             )}

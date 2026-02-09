@@ -80,3 +80,19 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-neutral-200;
 }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0; 
+}
