@@ -8,267 +8,183 @@ import Checkbox      from "../components/ui/Checkbox";
 import NumberInput   from "../components/ui/NumberInput";
 import StandardGrid  from "../components/domain/StandardGrid";
 import { Plus }      from 'lucide-react';
+import * as validators from "../utils/standardValidations";
+import { standardService } from "../services/standardService";
 
-// 1. CONSTANTS & CONFIG
-const API_BASE_URL = "/api/v1/criteria/criterion";
-const standardMaturity = [
+// --- 1. CONFIG & CONSTANTS ---
+const maturityMap = [
     { label: "منخفض", value: "LOW" },
     { label: "متوسط", value: "MEDIUM" },
     { label: "مرتفع", value: "HIGH" }
 ];
 const initialForm = {
-    code: "",
-    name: "",
-    weight: "",
+    code:     "",
+    name:     "",
+    weight:   "",
     maturity: "",
-    desc: "",
+    desc:     "",
     active: true
 };
 const initialFeedback = {
-    code: { state: "default", msg: "" },
-    name: { state: "default", msg: "" },
-    weight: { state: "default", msg: "" },
+    code:     { state: "default", msg: "" },
+    name:     { state: "default", msg: "" },
+    weight:   { state: "default", msg: "" },
     maturity: { state: "default", msg: "" },
-    desc: { state: "default", msg: "" }
+    desc:     { state: "default", msg: "" }
 };
 
 export default function Standards() {
     // --- 2. State Management ---
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [standards, setStandards] = useState(null);
+    const [standards, setStandards] = useState([]);
     const [loading, setLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
+    const [isSaveSuccess, setIsSaveSuccess] = useState(false);
     const [error, setError] = useState(null);
     const [editingItem, setEditingItem] = useState(null);
-    
-    const standardsLookup = useMemo(() => {
-        const codeMap = new Set();
-        const nameMap = new Set();
-    
-        if (standards) {
-            standards.forEach(item => {
-                codeMap.add(item.code);
-                nameMap.add(item.name.trim().toLowerCase());
-            });
-        }
-        
-        return { codes: codeMap, names: nameMap };
-    }, [standards]);
-
-    // Consolidated Form States
     const [formData, setFormData] = useState(initialForm);
     const [formFeedback, setFormFeedback] = useState(initialFeedback);
 
-    // --- 3. Effects & Data Fetching ---
-    const myFetch = async (process, standard_data = null, identifier = null) => {       
-        try {
-            if (process === 'get') setLoading(true);
-            else setIsSaving(true); 
-            
-            let res;
-
-            switch (process) {
-                case 'get': {
-                    res = await fetch(`${API_BASE_URL}/`);
-                    if (!res.ok) throw new Error("Failed to fetch");
-                    let resultData = await res.json();
-                    // console.log("Full Data from Server:", resultData);
-                    setStandards(resultData);
-                    return { success: true };
-                }
-                
-                case 'find': {
-                    res = await fetch(`${API_BASE_URL}/${identifier}/`);
-                    if (!res.ok) {
-                        if (res.status === 404) {
-                            console.warn("Criterion not found");
-                            return { success: false, status: 404, msg: "المعيار غير موجود" };
-                        }
-                        throw new Error("Fetch failed");
-                    }
-                    return { success: true};
-                }
-                case 'add':
-                case 'edit': {
-                    const isEdit = process === 'edit';
-                    const url = isEdit ? `${API_BASE_URL}/${identifier}/` : `${API_BASE_URL}/`;
-                    const method = isEdit ? 'PATCH' : 'POST';
-                    
-                    res = await fetch(url, {
-                        method: method,
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(standard_data),
-                    });
-                    
-                    const data = await res.json();
-                    
-                    if (!res.ok) {
-                        if (data.name) updateFeedback("name", "error", "هذا الاسم مستخدم مسبقا");
-                        if (data.code) updateFeedback("code", "error", "هذا الكود مستخدم مسبقا");
-                        
-                        return { success: false, status: res.status, data };
-                    }
-                    
-                    if (isEdit) {setStandards(prev => prev.map(item => item.code === identifier ? data : item));}
-                    else {setStandards(prev => [...(prev || []), data]);}
-                    
-                    return { success: true };
-                }
-                case 'delete': {
-                    setStandards(prev => prev.filter(item => item.code !== identifier));
-                    
-                    res = await fetch(`${API_BASE_URL}/${identifier}/`, { method: 'DELETE' });
-                    
-                    if (!res.ok) {await myFetch('get'); return { success: false };}
-                    
-                    return { success: true };
-                }
-                default:
-                    return { success: false };
-            }
-        } catch (err) {
-            console.error(err);
-            setError("حدث خطأ في الاتصال بالخادم");
-            return { success: false };
-        } finally {
-            setLoading(false);
-            setIsSaving(false);
+    // --- 3. API SERVICE FUNCTIONS ---
+    const refreshData = async () => {
+        setLoading(true);
+        setError(null);
+        const res = await standardService.getAll();
+        if (res.success) {
+            setStandards(res.data || []);
+        } else {
+            setError("حدث خطأ أثناء تحميل البيانات");
         }
+        setLoading(false);
     };
 
-    useEffect(() => {myFetch('get', null, null); }, []);
+    // --- 4. LOOKUPS & MEMOS ---
+    const nameLookup = useMemo(() => {
+        return new Set(standards.map(item => item.name.trim().toLowerCase()));
+    }, [standards]);
 
+    // --- 5. EFFECTS ---
     useEffect(() => {
-        const handleEsc = (e) => { if (e.key === "Escape") handleDismiss(); };
+        const load = async () => {
+            await refreshData();
+        };
+        
+        load();
+    }, []);
+    
+    
+    useEffect(() => {
+        const handleEsc = (e) => { 
+            if (e.key === "Escape") 
+                setIsModalOpen(false);
+                setEditingItem(null);
+                setIsSaveSuccess(false);
+                setFormData(initialForm);
+                setFormFeedback(initialFeedback); 
+            };
         if (isModalOpen) window.addEventListener("keydown", handleEsc);
         return () => window.removeEventListener("keydown", handleEsc);
     }, [isModalOpen]);
 
-    // --- 4. Validation Logic ---
-    const updateFeedback = (field, state, msg) => {
-        setFormFeedback(prev => ({ ...prev, [field]: { state, msg } }));
+    // --- 6. VALIDATION LOGIC ---
+    const runValidation = async (field, validator, ...args) => {
+        const result = await validator(...args);
+        setFormFeedback(prev => ({ 
+            ...prev, 
+            [field]: { state: result.state, msg: result.msg } 
+        }));
+        return result.isValid;
     };
+    
+    const checkCode = (isFinal) => runValidation("code", validators.validateCode, formData.code, isFinal, standardService.getByCode, editingItem?.code);
+    
+    const checkName = (isFinal) => runValidation("name", validators.validateName, formData.name, isFinal, nameLookup, editingItem?.name);
+    
+    const checkWeight = (isFinal) => runValidation("weight", validators.validateWeight, formData.weight, isFinal);
+    
+    const checkMaturity = (isFinal) => runValidation("maturity", validators.validateMaturity, formData.maturity, isFinal);
+    
+    const checkDesc = () => runValidation("desc", validators.validateDesc, formData.desc);
 
-    const checkCode = (isFinal) => {
-        const value = formData.code.trim();
-        let isValid = true;
-        let state = "default", msg ="";
-        
-        if(value)
-        {   
-            const isDuplicate = standardsLookup.codes.has(value) && value !== editingItem?.code;
-
-            if (isDuplicate) {
-                state = "error";
-                msg = "هذا الكود مستخدم مسبقاً";
-                isValid = false;
-            } else if (value.length !== 9) {
-                state = isFinal ? "error" : "default";
-                msg = isFinal ? "يجب أن يتكون الكود من 9 خانات (مثال: CRIT-0001)" : "";
-                isValid = false;
-            } else if (!/^CRIT-(?!0000)\d{4}$/.test(value)) {
-                state = "error";
-                msg = "يجب أن يكون الكود بالصيغة CRIT-0001";
-                isValid = false;
-            }
-            else {
-                state = "success";
-                msg = "تم التحقق من الكود";
-                isValid = true;
-            } 
-        }
-        else if(isFinal)
-        {
-            state = "success";
-            msg = "سيتم انشاء الكود تلقائياً";
-        }
-        updateFeedback("code", state, msg);
-        return isValid;
-    };
-
-    const checkName = (isFinal) => {
-        const value = formData.name.trim().toLowerCase();
-        let isValid = true;
-        let state = "success", msg = "تم التحقق من الاسم";
-        const alphanumeric = /^[\u0600-\u06FFa-zA-Z0-9\u0660-\u0669\s]+$/;
-
-        if (!value) {
-            state = isFinal ? "error" : "default";
-            msg = isFinal ? "عذراً، يجب إدخال اسم المعيار" : "";
-            isValid = false;
-        } else if (!alphanumeric.test(value)) {
-            state = "warning";
-            msg = "يجب أن يحتوي الاسم على حروف أو أرقام فقط";
-        }
-        else {
-            const isDuplicate = standardsLookup.names.has(value) && value !== editingItem?.name.trim().toLowerCase();
-
-            if (isDuplicate) {
-                state = "error";
-                msg = "هذا الاسم مستخدم مسبقا في معيار آخر";
-                isValid = false;
-            }
-        }
-        updateFeedback("name", state, msg);
-        return isValid;
-    };
-
-    const checkWeight = (isFinal) => {
-        const value = formData.weight; 
-        let isValid = true;
-        let state = "default";
-        let msg = "";
-
-        if (value) { 
-            state = "success";
-            msg = "تم التحقق من الأولوية";
-        } 
-        else if(isFinal)
-        {  
-            state = "success";
-            msg = "سيتم حفظ الأولوية كـ '0' تلقائياً";
-        }    
-        
-        updateFeedback("weight", state, msg);
-        return isValid;
-    };
-
-    const checkMaturity = (isFinal) => {
-        const value = formData.maturity;
-        let isValid = true;
-        let state = value? "success" : "default";
-        let msg = value? "تم التحقق من مستوى النضج" : "";
-
-        if(isFinal && !value)
-        {
-            state = "success";
-            msg = "سيتم حفظ المستوى كـ 'منخفض' تلقائياً";
-        }    
-
-        updateFeedback("maturity", state, msg);
-        return isValid;
-    };
-
-    const checkDesc = () => {
-        let isValid = true;
-        let state = "success", msg = "";
-
-        updateFeedback("desc", state, msg);
-        return isValid;
-    };
-
-    // --- 5. Handlers ---
+    // --- 7. Handlers ---
     const handleChange = (field, value) => {
         setFormData(prev => ({ ...prev, [field]: value }));
     };
-
-    const openAddModal = () => {
+    
+    const handleSave = async (e) => {
+        if (e) e.preventDefault();
+        
+        const results = await Promise.all([checkCode(true),checkName(true),checkWeight(true),checkMaturity(true),checkDesc()]);
+        if (!results.every(Boolean)) return;
+        
+        const isEdit = Boolean(editingItem);
+        setIsSaving(true);
+        
+        const getPayload = () => {
+            const base = {
+                name: formData.name.trim(),
+                weight: parseFloat(formData.weight) || 0,
+                maturity_level: formData.maturity || "LOW",
+                description: formData.desc.trim(),
+                is_active: formData.active
+            };
+            
+            if (!isEdit) {
+                if (formData.code.trim()) base.code = formData.code.trim();
+                return base;
+            }
+            base.code = formData.code.trim();
+            
+            return Object.fromEntries(
+                Object.entries(base).filter(([key, value]) => {
+                    const originalValue = 
+                        key === 'maturity_level' ? editingItem.maturity :
+                        key === 'is_active' ? editingItem.active :
+                        key === 'description' ? editingItem.desc :
+                        editingItem[key];
+                    return value !== originalValue;
+                })
+            );
+        };
+        
+        if (Object.keys(getPayload()).length === 0) {
+            setIsSaving(false);
+            setIsModalOpen(false); 
+            return;
+        }
+        
+        const response = isEdit
+            ? await standardService.update(editingItem.code, getPayload())
+            : await standardService.create(getPayload());
+        
+        if (response.success) {
+            await refreshData();
+            (isEdit)
+                ? setTimeout(() => {handleDismiss();}, 300)
+                : setIsSaveSuccess(true); 
+        }
+        setIsSaving(false);
+    };
+    
+    const handleToggleStatus = async (item) => {
+        await standardService.update(item.code, { is_active: !item.is_active });
+        refreshData();
+    };
+    
+    // const handleDelete = async (item) => {
+    //     await standardService.delete(item.code);
+    //     refreshData();
+    // };
+    
+    const handleAddModal = () => {
+        setIsSaveSuccess(false);
         setEditingItem(null);
-        resetForm();
+        setFormData(initialForm);
+        setFormFeedback(initialFeedback);
         setIsModalOpen(true);
     };
-
-    const openEditModal = (item) => {
+    
+    const handleEditModal = (item) => {
         setEditingItem(item);
         setFormData({
             code: item.code,
@@ -280,71 +196,13 @@ export default function Standards() {
         });
         setIsModalOpen(true);
     };
-
-    const handleSave = async (e) => {
-        if (e) e.preventDefault();
-        
-        const results = [checkCode(true), checkName(true), checkWeight(true), checkMaturity(true), checkDesc()];
-        
-        const isEdit = Boolean(editingItem);
-        const trimmedCode = formData.code.trim();
-        const trimmedName = formData.name.trim();
-        const trimmedDesc = formData.desc.trim();
-        const payload = {};
-
-        if (results.every(isValid => isValid)) {
-            if(isEdit)
-            {
-                if (trimmedCode !== editingItem.code) payload.code = trimmedCode;
-                if (trimmedName !== editingItem.name) payload.name = trimmedName;
-                if (parseFloat(formData.weight) !== parseFloat(editingItem.weight)) payload.weight = parseFloat(formData.weight) || 0.0;
-                if (formData.maturity !== editingItem.maturity_level) payload.maturity_level = formData.maturity || "LOW";
-                if (trimmedDesc !== editingItem.description) payload.description = trimmedDesc;
-                if (formData.active !== editingItem.is_active) payload.is_active = formData.active;
-                
-                
-                if (Object.keys(payload).length === 0) {
-                    setIsModalOpen(false); 
-                    return;
-                };
-            }
-            else 
-            {
-                    if(trimmedCode) payload.code = trimmedCode ;
-                    payload.name = trimmedName;
-                    payload.weight = parseFloat(formData.weight) || 0.0;
-                    payload.maturity_level = formData.maturity || "LOW";
-                    payload.description = trimmedDesc;
-                    payload.is_active = formData.active;
-            }
-
-            const response = isEdit? await myFetch('edit', payload, editingItem.code) : await myFetch('add', payload);
-            if (response.success) {
-                setTimeout(() => {
-                    setIsModalOpen(false);
-                    setTimeout(() => {
-                        resetForm();
-                        setEditingItem(null);
-                    }, 300);
-                }, 300);
-            }
-        }
-    }
-
-    const resetForm = () => {
-        setFormData(initialForm);
-        setFormFeedback(initialFeedback);
-    }
-
+    
     const handleDismiss = () => {
         setIsModalOpen(false);
         setEditingItem(null);
-        resetForm();
-    };
-
-    const handleToggle = async (item) => {
-        // Optional: Add a local 'toggling' state if you want to show a spinner on the card
-        await myFetch('edit', { is_active: !item.is_active }, item.code);
+        setIsSaveSuccess(false);
+        setFormData(initialForm);
+        setFormFeedback(initialFeedback);
     };
 
     return (
@@ -354,43 +212,61 @@ export default function Standards() {
                     <div>
                         <Text align="right" variant="title1" weight="bold" color="light-opaque-primary">المعايير</Text>
                     </div>
-                    <Button variant="primary" size="m" shape="circle" icon={Plus} icon_pos="left" className="transition-transform hover:shadow-lg hover:-translate-y-1" onClick={openAddModal}>
+                    <Button variant="primary" size="m" shape="circle" icon={Plus} icon_pos="left" className="transition-transform hover:shadow-lg hover:-translate-y-1" onClick={handleAddModal}>
                         إضافة معيار
                     </Button>
                 </section>
                 <section className="w-full">
-                    <StandardGrid data={standards} loading={loading} error={error} onEdit={openEditModal} onToggleActive={handleToggle}/>
+                    <StandardGrid data={standards} loading={loading} error={error} onEdit={handleEditModal} onToggleActive={handleToggleStatus}/>
                 </section>
             </div>
-
+            
             {isModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4" dir="rtl">
-                    <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] transition-opacity cursor-pointer" onClick={handleDismiss} />
+                    <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] transition-opacity" onClick={handleDismiss} />
                     <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md transform transition-all animate-in zoom-in-95 duration-200 flex flex-col max-h-[85vh]">
                         <div className="p-8 pb-4">
                             <Text align="right" variant="title1" weight="bold" color="light-opaque-primary">
-                                {editingItem ? "تعديل معيار" : "إضافة معيار"}
+                                {isSaveSuccess ? "تمت الإضافة بنجاح!" : (editingItem ? "تعديل معيار" : "إضافة معيار")}
                             </Text>
                         </div>
-
+                        
                         <form className="flex-1 overflow-y-auto px-8 custom-scrollbar" onSubmit={handleSave}>
                             <div className="space-y-3 pb-4">
                                 <TextInput shape="circle" className="px-4 py-2" placeholder="الكود (اختياري)" maxLength={9} value={formData.code} state={formFeedback.code.state} message={formFeedback.code.msg} onChange={(e) => handleChange("code", e.target.value)} onBlur={() => checkCode(false)} />
+                                
                                 <TextInput shape="circle" className="px-4 py-2" placeholder="الإسم" maxLength={20} value={formData.name} state={formFeedback.name.state} message={formFeedback.name.msg} onChange={(e) => handleChange("name", e.target.value)} onBlur={() => checkName(false)} />
                                 
                                 <NumberInput shape="circle" className="px-4 py-2" placeholder="الأولوية (تلقائي: 0)" step={0.05} max={1.00} min={0.00} value={formData.weight} state={formFeedback.weight.state} message={formFeedback.weight.msg} onChange={(e) => handleChange("weight", e.target.value)} onBlur={() => checkWeight(false)} />
                                 
-                                <SelectInput shape="circle" className="px-4 py-2" searchText="بحث..." selectText="مستوى النضج (تلقائي: منخفض)" value={formData.maturity} state={formFeedback.maturity.state} message={formFeedback.maturity.msg} onChange={(e) => handleChange("maturity", e.target.value)} options={standardMaturity} onBlur={() => checkMaturity(false)} />
+                                <SelectInput shape="circle" className="px-4 py-2" searchText="بحث..." selectText="مستوى النضج (تلقائي: منخفض)" value={formData.maturity} state={formFeedback.maturity.state} message={formFeedback.maturity.msg} onChange={(e) => handleChange("maturity", e.target.value)} options={maturityMap} onBlur={() => checkMaturity(false)} />
                                 
                                 <TextAreaInput shape="circle" className="px-4 py-2" placeholder="الوصف (اختياري)" maxLength={50} value={formData.desc} state={formFeedback.desc.state} message={formFeedback.desc.msg} onChange={(e) => handleChange("desc", e.target.value)} onBlur={() => checkDesc(false)} />
                                 
                                 <Checkbox shape="circle" className="px-4 py-2" value={true} selected={formData.active} onClick={() => handleChange("active", !formData.active)}>نشط</Checkbox>
                             </div>
                         </form>
-
+                        
                         <div className="p-8 pt-4 border-t border-gray-100 flex items-center gap-4">
-                            <Button type="button" onClick={handleSave} variant="primary" size="m" shape="radius" className="flex-1" disabled={isSaving}>{isSaving ? "جاري الحفظ..." : "حفظ"}</Button>
-                            <Button type="button" onClick={handleDismiss} variant="tertiary2" size="m" shape="radius" className="flex-1">إلغاء</Button>
+                            {isSaveSuccess ? (
+                                <>
+                                    <Button type="button" onClick={() => handleAddModal()} variant="primary" size="m" shape="radius" className="flex-1">
+                                        إضافة معيار آخر
+                                    </Button>
+                                    <Button type="button" onClick={handleDismiss} variant="tertiary2" size="m" shape="radius" className="flex-1">
+                                        إغلاق
+                                    </Button>
+                                </>
+                            ) : (
+                                <>
+                                    <Button type="button" onClick={handleSave} variant="primary" size="m" shape="radius" className="flex-1" disabled={isSaving}>
+                                        {isSaving ? "جاري الحفظ..." : "حفظ"}
+                                    </Button>
+                                    <Button type="button" onClick={handleDismiss} variant="tertiary2" size="m" shape="radius" className="flex-1">
+                                        إلغاء
+                                    </Button>
+                                </>
+                            )}                        
                         </div>
                     </div>
                 </div>

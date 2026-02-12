@@ -30,13 +30,8 @@ export default function StandardGrid({ data, loading, error, onEdit, onToggleAct
         );
     }
     
-    // 3. Initial Bootstrapping (Safety Net)
-    // If loading is false but data is still null, it means we haven't successfully 
-    // reached the 'setStandards(resultData)' line yet. Stay blank.
-    if (data === null) return null;
-    
     // 3. Success State but no data to show
-    const activeStandards = (data || [])
+    const standards = (data || [])
                                 .sort((a, b) => {
                                     // 1. Primary Sort: By Weight (Descending)
                                     if (b.weight !== a.weight) {
@@ -47,14 +42,14 @@ export default function StandardGrid({ data, loading, error, onEdit, onToggleAct
                                     return a.name.localeCompare(b.name, 'ar'); 
                                 });
 
-    if (activeStandards.length === 0) {
+    if (standards.length === 0) {
         return <div className="text-center py-20 text-gray-400 animate-in fade-in duration-500">لا توجد معايير للعرض حالياً.</div>;
     }
 
-    // 5. Success State with data (The Grid)
+    // 4. Success State with data (The Grid)
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {activeStandards.map((item, index) => ( 
+            {standards.map((item, index) => ( 
                 <div 
                     key={item.code} 
                     className="animate-card" 

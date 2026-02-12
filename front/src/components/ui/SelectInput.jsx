@@ -15,7 +15,7 @@ const STATES = {
     warning: "bg-white border border-yellow-500 text-yellow-500 hover:bg-yellow-50 hover:text-neutral-900 focus:bg-yellow-50 focus:text-neutral-900",
     success: "bg-white border border-green-500 text-green-500 hover:bg-green-50 hover:text-neutral-900 focus:bg-green-50 focus:text-neutral-900",
 };
-const INPUT_BASE_STYLE = "w-full transition-all duration-300 ease-out outline-none font-sans font-normal placeholder-neutral-300 disabled:placeholder-neutral-200 disabled:bg-neutral-100 disabled:text-neutral-300 disabled:border-neutral-200 disabled:cursor-not-allowed";
+const INPUT_BASE_STYLE = "w-full transition-all duration-300 ease-out outline-none font-sans font-normal placeholder-neutral-300 disabled:placeholder-neutral-200 disabled:bg-neutral-100 disabled:text-neutral-300 disabled:border-neutral-200";
 const ICON_COLORS = {
     default:  "text-neutral-900",
     error:    "text-red-500",
@@ -139,9 +139,10 @@ export default function SelectInput({
                 
                 <ChevronDown
                     className={`
-                        absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 cursor-pointer transition-transform duration-300
+                        absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 transition-transform duration-300
                         ${open ? 'rotate-180' : 'rotate-0'}
                         ${iconColor}
+                        ${disabled? `` : `cursor-pointer` }
                     `}
                     onMouseDown={(e) => {
                         e.preventDefault();
