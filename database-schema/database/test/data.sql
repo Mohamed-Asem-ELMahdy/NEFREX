@@ -1,225 +1,247 @@
 BEGIN;
 
 -- ======================================
--- 1. Insert Organization Units
+-- 1. Organization Units (Faculty of Engineering)
 -- ======================================
--- Root Unit
-INSERT INTO organization_unit (name, parent_unit_id)
-VALUES ('Faculty', NULL);
+-- Root: Faculty of Engineering
+INSERT INTO organization_unit (name_en, name_ar, parent_unit_id)
+VALUES ('Faculty of Engineering', 'كلية الهندسة', NULL);
 
--- Child Units
-INSERT INTO organization_unit (name, parent_unit_id)
-SELECT 'Information Technology', id
-FROM organization_unit
-WHERE name = 'Faculty';
+-- Sub-units
+DO $$
+DECLARE
+    root_id UUID;
+BEGIN
+    SELECT id INTO root_id FROM organization_unit WHERE name_en = 'Faculty of Engineering';
 
-INSERT INTO organization_unit (name, parent_unit_id)
-SELECT 'Vice Dean Office', id
-FROM organization_unit
-WHERE name = 'Faculty';
-
--- ======================================
--- 2. Insert Permissions
--- ======================================
-INSERT INTO permission (name, related_module)
-VALUES
-    ('VIEW_KPI', 'KPI'),
-    ('EDIT_KPI', 'KPI');
-
--- ======================================
--- 3. Insert Users
--- ======================================
-INSERT INTO "user" (
-    user_name,
-    email,
-    password,
-    org_unit,
-    other_permissions,
-    can_write
-)
-SELECT
-    'admin',
-    'admin@example.com',
-    'hashed_password',
-    ou.id,
-    ARRAY(SELECT id FROM permission WHERE name IN ('VIEW_KPI', 'EDIT_KPI')),
-    TRUE
-FROM organization_unit ou
-WHERE ou.name = 'Information Technology';
+    INSERT INTO organization_unit (name_en, name_ar, parent_unit_id) VALUES
+    ('Quality Assurance Unit', 'وحدة ضمان الجودة', root_id),
+    ('Information Technology Unit', 'وحدة تكنولوجيا المعلومات', root_id),
+    ('Graduate Studies & Research', 'وكالة الكلية للدراسات العليا والبحوث', root_id),
+    ('Education & Student Affairs', 'وكالة الكلية لشئون التعليم والطلاب', root_id),
+    ('Community Service Sector', 'قطاع خدمة المجتمع وتنمية البيئة', root_id),
+    ('Civil Engineering Dept', 'قسم الهندسة المدنية', root_id),
+    ('Electrical Engineering Dept', 'قسم الهندسة الكهربائية', root_id),
+    ('Architecture Engineering Dept', 'قسم الهندسة المعمارية', root_id),
+    ('Computer & Systems Dept', 'قسم هندسة الحاسبات والنظم', root_id);
+END $$;
 
 -- ======================================
--- 4. Insert Academic Term
+-- 2. Users & Permissions
 -- ======================================
-INSERT INTO academic_term (name, start_date, end_date, is_active)
-VALUES ('Fall 2025', '2025-09-01', '2026-01-31', TRUE);
+-- Permissions
+INSERT INTO permission (name_en, name_ar, related_module) VALUES
+('View KPI', 'عرض المؤشرات', 'KPI'),
+('Enter Data', 'إدخال البيانات', 'OBSERVATION'),
+('Approve Data', 'اعتماد البيانات', 'WORKFLOW');
+
+-- Dean User
+INSERT INTO "user" (user_name, email, password, org_unit, can_write, is_active)
+SELECT 'dean_eng', 'dean@eng.edu.eg', 'hashed_pass_123', id, TRUE, TRUE
+FROM organization_unit WHERE name_en = 'Faculty of Engineering';
+
+-- Quality Manager
+INSERT INTO "user" (user_name, email, password, org_unit, can_write, is_active)
+SELECT 'quality_manager', 'qa@eng.edu.eg', 'hashed_pass_123', id, TRUE, TRUE
+FROM organization_unit WHERE name_en = 'Quality Assurance Unit';
+
+-- IT Manager (Data Entry for E-Services)
+INSERT INTO "user" (user_name, email, password, org_unit, can_write, is_active)
+SELECT 'it_manager', 'it@eng.edu.eg', 'hashed_pass_123', id, TRUE, TRUE
+FROM organization_unit WHERE name_en = 'Information Technology Unit';
 
 -- ======================================
--- 5. Insert Configuration (Crit, Cap, Units)
+-- 3. Measurement Units & Terms
 -- ======================================
-INSERT INTO criterion (name, code, weight)
-VALUES ('Governance', 'CRIT-01', 1.0);
+INSERT INTO measurement_unit (name_en, name_ar, type_en, type_ar) VALUES
+('Percentage', 'نسبة مئوية %', 'Ratio', 'نسبة'),
+('Number', 'عدد', 'Count', 'عدد صحيح'),
+('Ratio', 'معدل', 'Ratio', 'معدل');
 
-INSERT INTO capability (criterion_id, name, code, description)
-SELECT id, 'Transparency', 'CAP-01', 'Ensuring clear processes'
-FROM criterion
-WHERE code = 'CRIT-01';
-
-INSERT INTO measurement_unit (name, type)
-VALUES ('Percentage', 'RATIO');
+INSERT INTO academic_term (name_en, name_ar, start_date, end_date, is_active) VALUES
+('Fall 2025', 'خريف ٢٠٢٥', '2025-09-01', '2026-01-31', FALSE),
+('Spring 2026', 'ربيع ٢٠٢٦', '2026-02-01', '2026-06-30', TRUE);
 
 -- ======================================
--- 6. Insert KPI
+-- 4. Criteria & Capabilities
 -- ======================================
+-- Criterion 1: Egypt Vision 2030
+INSERT INTO criterion (name_en, name_ar, code, weight) VALUES
+('Egypt Vision 2030', 'رؤية مصر 2030', 'CRIT-EGY30', 0.30);
+
+-- Capability: International Ranking
+INSERT INTO capability (criterion_id, name_en, name_ar, code)
+SELECT id, 'International Ranking', 'التصنيف الدولي', 'CAP-RANKING'
+FROM criterion WHERE code = 'CRIT-EGY30';
+
+-- Criterion 2: Smart Government
+INSERT INTO criterion (name_en, name_ar, code, weight) VALUES
+('Smart Government', 'الحكومة الذكية', 'CRIT-SMART', 0.20);
+
+-- Capability: Digital Transformation
+INSERT INTO capability (criterion_id, name_en, name_ar, code)
+SELECT id, 'Digital Transformation', 'التحول الرقمي', 'CAP-DIGITAL'
+FROM criterion WHERE code = 'CRIT-SMART';
+
+-- Criterion 3: Scientific Research
+INSERT INTO criterion (name_en, name_ar, code, weight) VALUES
+('Scientific Research', 'البحث العلمي', 'CRIT-RESEARCH', 0.25);
+
+-- Capability: Publishing
+INSERT INTO capability (criterion_id, name_en, name_ar, code)
+SELECT id, 'International Publishing', 'النشر الدولي', 'CAP-PUB'
+FROM criterion WHERE code = 'CRIT-RESEARCH';
+
+-- ======================================
+-- 5. KPIs (With Formulas)
+-- ======================================
+
+-- KPI 1: QS Ranking Presence
+-- Formula: (@listed_programs / @total_programs) * 100
 INSERT INTO kpi (
-    code, name, frequency, preferred_trend,
-    measurement_unit_id, formula
+    code, name_en, name_ar, frequency, preferred_trend, measurement_unit_id,
+    formula_en, formula_ar, is_active
 )
 SELECT
-    'KPI-01',
-    'Service Availability',
-    30,
-    1,
-    mu.id,
-    'uptime / total_time * 100'
-FROM measurement_unit mu
-WHERE mu.name = 'Percentage';
+    'KPI-VIS-01',
+    'Percentage of programs listed in QS Ranking',
+    'نسبة البرامج المدرجة في تصنيف QS',
+    12, 1, mu.id,
+    '(@listed_programs / @total_programs) * 100',
+    '(@listed_programs / @total_programs) * 100',
+    TRUE
+FROM measurement_unit mu WHERE mu.name_en = 'Percentage';
+
+-- KPI 2: E-Services Percentage
+-- Formula: (@electronic_services / @total_services) * 100
+INSERT INTO kpi (
+    code, name_en, name_ar, frequency, preferred_trend, measurement_unit_id,
+    formula_en, formula_ar, is_active
+)
+SELECT
+    'KPI-SMART-01',
+    'Percentage of services provided electronically',
+    'نسبة الخدمات المقدمة الكترونياً',
+    12, 1, mu.id,
+    '(@electronic_services / @total_services) * 100',
+    '(@electronic_services / @total_services) * 100',
+    TRUE
+FROM measurement_unit mu WHERE mu.name_en = 'Percentage';
+
+-- KPI 3: Research Output per Faculty Member
+-- Formula: @published_papers / @faculty_count
+INSERT INTO kpi (
+    code, name_en, name_ar, frequency, preferred_trend, measurement_unit_id,
+    formula_en, formula_ar, is_active
+)
+SELECT
+    'KPI-RES-01',
+    'Research papers per faculty member',
+    'معدل النشر العلمي لكل عضو هيئة تدريس',
+    12, 1, mu.id,
+    '@published_papers / @faculty_count',
+    '@published_papers / @faculty_count',
+    TRUE
+FROM measurement_unit mu WHERE mu.name_en = 'Ratio';
 
 -- ======================================
--- 7. INSERT JOIN TABLE 1: KPI <-> Capability
+-- 6. Link KPIs to Capabilities
 -- ======================================
 INSERT INTO kpi_capability (kpi_id, capability_id)
-SELECT k.id, c.id
-FROM kpi k
-JOIN capability c ON c.code = 'CAP-01'
-WHERE k.code = 'KPI-01';
+SELECT k.id, c.id FROM kpi k, capability c WHERE k.code = 'KPI-VIS-01' AND c.code = 'CAP-RANKING';
+
+INSERT INTO kpi_capability (kpi_id, capability_id)
+SELECT k.id, c.id FROM kpi k, capability c WHERE k.code = 'KPI-SMART-01' AND c.code = 'CAP-DIGITAL';
+
+INSERT INTO kpi_capability (kpi_id, capability_id)
+SELECT k.id, c.id FROM kpi k, capability c WHERE k.code = 'KPI-RES-01' AND c.code = 'CAP-PUB';
 
 -- ======================================
--- 8. INSERT JOIN TABLE 2: KPI <-> Org Unit
--- ======================================
-INSERT INTO kpi_responsible_org_unit (kpi_id, org_unit_id)
-SELECT k.id, ou.id
-FROM kpi k
-JOIN organization_unit ou ON ou.name = 'Information Technology'
-WHERE k.code = 'KPI-01';
-
--- ======================================
--- 9. Insert Targets
+-- 7. Targets
 -- ======================================
 INSERT INTO target (kpi_id, target_value, tolerance_low, tolerance_high)
-SELECT id, 99, 95, 100
-FROM kpi
-WHERE code = 'KPI-01';
+SELECT id, 40, 35, 45 FROM kpi WHERE code = 'KPI-VIS-01'; -- Target 40%
+
+INSERT INTO target (kpi_id, target_value, tolerance_low, tolerance_high)
+SELECT id, 85, 80, 90 FROM kpi WHERE code = 'KPI-SMART-01'; -- Target 85%
+
+INSERT INTO target (kpi_id, target_value, tolerance_low, tolerance_high)
+SELECT id, 2.5, 2.0, 3.0 FROM kpi WHERE code = 'KPI-RES-01'; -- Target 2.5 papers per prof
 
 -- ======================================
--- 10. Insert Data Source
+-- 8. Data Sources
 -- ======================================
-INSERT INTO data_source (name, type, responsible_user)
-SELECT 'Monitoring System', 'SYSTEM', id
-FROM "user"
-WHERE user_name = 'admin';
+INSERT INTO data_source (name_en, name_ar, type_en, responsible_user)
+SELECT 'Engineering IT Logs', 'سجلات تكنولوجيا المعلومات', 'System Logs', id
+FROM "user" WHERE user_name = 'it_manager';
+
+INSERT INTO data_source (name_en, name_ar, type_en, responsible_user)
+SELECT 'Research Database', 'قاعدة بيانات الأبحاث', 'Database', id
+FROM "user" WHERE user_name = 'quality_manager';
 
 -- ======================================
--- 11. Insert Observation
+-- 9. RAW OBSERVATIONS (The Variables)
 -- ======================================
+
+-- >>> DATA FOR KPI 2 (E-Services) <<<
+-- Formula: (@electronic_services / @total_services) * 100
+-- Goal: 80% (80 / 100)
+
+-- Variable: electronic_services
 INSERT INTO observation (
-    variable_name,
-    value,
-    description,
-    data_source,
-    entered_by,
-    academic_term_id,
-    is_active
+    variable_name, value, description_en, description_ar,
+    data_source, entered_by, academic_term_id, approved_at
 )
 SELECT
-    'UPTIME_SCORE',
-    97,
-    'Server Uptime Score for Fall Semester',
-    ds.id,
-    u.id,
-    term.id,
-    TRUE
-FROM data_source ds
-JOIN "user" u ON u.user_name = 'admin'
-CROSS JOIN academic_term term WHERE term.name = 'Fall 2025';
+    'electronic_services',
+    80,
+    'Online Student Services', 'الخدمات الطلابية المتاحة أونلاين',
+    ds.id, u.id, term.id, NOW()
+FROM data_source ds, "user" u, academic_term term
+WHERE ds.name_en = 'Engineering IT Logs' AND u.user_name = 'it_manager' AND term.name_en = 'Spring 2026';
 
--- ======================================
--- 12. Insert Evidence (Container)
--- ======================================
-INSERT INTO evidence (observation_id, title, description, uploaded_at)
-SELECT
-    o.id,
-    'Availability Reports',
-    'Collection of logs',
-    NOW()
-FROM observation o
-WHERE o.variable_name = 'UPTIME_SCORE';
-
--- ======================================
--- 13. Insert Evidence Object (File)
--- ======================================
-INSERT INTO evidence_object (
-    evidence_id,
-    object_type,
-    object_url,
-    description,
-    uploaded_by,
-    uploaded_at
+-- Variable: total_services
+INSERT INTO observation (
+    variable_name, value, description_en, description_ar,
+    data_source, entered_by, academic_term_id, approved_at
 )
 SELECT
-    e.id,
-    'PDF',
-    'https://example.com/report.pdf',
-    'Signed Main Report',
-    u.id,
-    NOW()
-FROM evidence e
-JOIN "user" u ON u.user_name = 'admin'
-WHERE e.title = 'Availability Reports';
+    'total_services',
+    100,
+    'Total Services Offered', 'إجمالي الخدمات المقدمة',
+    ds.id, u.id, term.id, NOW()
+FROM data_source ds, "user" u, academic_term term
+WHERE ds.name_en = 'Engineering IT Logs' AND u.user_name = 'it_manager' AND term.name_en = 'Spring 2026';
 
--- ======================================
--- 14. Insert Workflow
--- ======================================
-INSERT INTO workflow (
-    observation_id,
-    description,
-    state,
-    created_at,
-    approved_by
+
+-- >>> DATA FOR KPI 3 (Research) <<<
+-- Formula: @published_papers / @faculty_count
+-- Goal: 2.0 (400 papers / 200 profs)
+
+-- Variable: published_papers
+INSERT INTO observation (
+    variable_name, value, description_en, description_ar,
+    data_source, entered_by, academic_term_id, approved_at
 )
 SELECT
-    o.id,
-    'Initial workflow for KPI observation',
-    'PENDING',
-    NOW(),
-    u.id
-FROM observation o
-JOIN "user" u ON u.user_name = 'admin'
-WHERE o.variable_name = 'UPTIME_SCORE';
+    'published_papers',
+    400,
+    'Scopus Indexed Papers', 'أبحاث مفهرسة في سكوبس',
+    ds.id, u.id, term.id, NOW()
+FROM data_source ds, "user" u, academic_term term
+WHERE ds.name_en = 'Research Database' AND u.user_name = 'quality_manager' AND term.name_en = 'Spring 2026';
 
--- ======================================
--- 15. Insert Tasks
--- ======================================
-INSERT INTO task (
-    status, assigned_to, assigned_by, related_module,
-    description, assigned_at, deadline, priority
+-- Variable: faculty_count
+INSERT INTO observation (
+    variable_name, value, description_en, description_ar,
+    data_source, entered_by, academic_term_id, approved_at
 )
 SELECT
-    'OPEN', u.id, u.id, 'KPI',
-    'Review Data', CURRENT_DATE, CURRENT_DATE + 7, 'HIGH'
-FROM "user" u
-WHERE u.user_name = 'admin';
+    'faculty_count',
+    200,
+    'Total Professors', 'إجمالي عدد أعضاء هيئة التدريس',
+    ds.id, u.id, term.id, NOW()
+FROM data_source ds, "user" u, academic_term term
+WHERE ds.name_en = 'Research Database' AND u.user_name = 'quality_manager' AND term.name_en = 'Spring 2026';
 
--- ======================================
--- 16. System Output
--- ======================================
-INSERT INTO system_output (
-    object_type, description, verification_code, generated_by
-)
-SELECT 'KPI_REPORT', 'Monthly KPI report', 'VER-001', u.id
-FROM "user" u
-WHERE u.user_name = 'admin';
-
--- ======================================
--- 17. ROLLBACK (Do not save)
--- ======================================
-ROLLBACK;
+ROLLBACK ;

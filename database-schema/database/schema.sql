@@ -2,7 +2,8 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE TABLE IF NOT EXISTS organization_unit (
     id UUID DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
+    name_en TEXT NOT NULL,
+    name_ar TEXT,
     parent_unit_id UUID,
     is_active BOOLEAN DEFAULT TRUE,
 
@@ -14,11 +15,13 @@ CREATE TABLE IF NOT EXISTS organization_unit (
 
 CREATE TABLE IF NOT EXISTS permission (
     id UUID DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
+    name_en TEXT NOT NULL,
+    name_ar TEXT,
     related_module TEXT,
 
     CONSTRAINT pk_permission PRIMARY KEY (id)
 );
+
 CREATE TABLE IF NOT EXISTS "user" (
     id UUID DEFAULT gen_random_uuid(),
     user_name TEXT NOT NULL,
@@ -38,23 +41,30 @@ CREATE TABLE IF NOT EXISTS "user" (
 
 CREATE TABLE IF NOT EXISTS criterion (
     id UUID DEFAULT gen_random_uuid(),
-    name VARCHAR(255) NOT NULL,
+    name_en VARCHAR(255) NOT NULL,
+    name_ar VARCHAR(255),
     code VARCHAR(100) NOT NULL,
     weight NUMERIC,
-    description TEXT,
-    maturity_level TEXT,
+    description_en TEXT,
+    description_ar TEXT,
+    maturity_level_en TEXT,
+    maturity_level_ar TEXT,
     is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_criterion PRIMARY KEY (id),
     CONSTRAINT uq_criterion_code UNIQUE (code)
 );
+
 CREATE TABLE IF NOT EXISTS capability (
     id UUID DEFAULT gen_random_uuid(),
     criterion_id UUID,
-    name VARCHAR(255) NOT NULL,
+    name_en VARCHAR(255) NOT NULL,
+    name_ar VARCHAR(255),
     code VARCHAR(100) NOT NULL,
-    description TEXT,
-    maturity_level TEXT,
+    description_en TEXT,
+    description_ar TEXT,
+    maturity_level_en TEXT,
+    maturity_level_ar TEXT,
     is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_capability PRIMARY KEY (id),
@@ -65,24 +75,27 @@ CREATE TABLE IF NOT EXISTS capability (
 
 CREATE TABLE IF NOT EXISTS measurement_unit (
     id UUID DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
-    type TEXT,
+    name_en TEXT NOT NULL,
+    name_ar TEXT,
+    type_en TEXT,
+    type_ar TEXT,
     is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_measurement_unit PRIMARY KEY (id)
 );
 
-
-
 CREATE TABLE IF NOT EXISTS kpi (
     id UUID DEFAULT gen_random_uuid(),
     code VARCHAR(100) NOT NULL,
-    name VARCHAR(255) NOT NULL,
-    description TEXT,
+    name_en VARCHAR(255) NOT NULL,
+    name_ar VARCHAR(255),
+    description_en TEXT,
+    description_ar TEXT,
     frequency NUMERIC,
     preferred_trend NUMERIC,
     measurement_unit_id UUID,
-    formula TEXT NOT NULL,
+    formula_en TEXT NOT NULL,
+    formula_ar TEXT,
     created_at DATE DEFAULT CURRENT_DATE,
     valid_to DATE,
     is_active BOOLEAN DEFAULT TRUE,
@@ -104,9 +117,7 @@ CREATE TABLE IF NOT EXISTS kpi_capability(
         REFERENCES kpi(id),
     CONSTRAINT fk_kpi_capability_capability FOREIGN KEY (capability_id)
         REFERENCES capability(id)
-
 );
-
 
 CREATE TABLE IF NOT EXISTS kpi_responsible_org_unit (
     id UUID DEFAULT gen_random_uuid(),
@@ -133,7 +144,8 @@ CREATE TABLE IF NOT EXISTS target (
 
 CREATE TABLE IF NOT EXISTS academic_term (
     id UUID DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
+    name_en TEXT NOT NULL,
+    name_ar TEXT,
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
     is_active BOOLEAN DEFAULT FALSE,
@@ -143,19 +155,23 @@ CREATE TABLE IF NOT EXISTS academic_term (
 
 CREATE TABLE IF NOT EXISTS data_source (
     id UUID DEFAULT gen_random_uuid(),
-    name TEXT NOT NULL,
+    name_en TEXT NOT NULL,
+    name_ar TEXT,
     responsible_user UUID,
-    type VARCHAR(50),
+    type_en VARCHAR(50),
+    type_ar VARCHAR(50),
     is_active BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT pk_data_source PRIMARY KEY (id),
     CONSTRAINT fk_data_source_user FOREIGN KEY (responsible_user)
         REFERENCES "user"(id)
 );
+
 CREATE TABLE IF NOT EXISTS observation (
     id UUID DEFAULT gen_random_uuid(),
     value NUMERIC,
-    description TEXT,
+    description_en TEXT,
+    description_ar TEXT,
     variable_name TEXT,
     data_source UUID,
     raw_data TEXT,
@@ -175,11 +191,14 @@ CREATE TABLE IF NOT EXISTS observation (
     CONSTRAINT fk_observation_term FOREIGN KEY (academic_term_id)
         REFERENCES academic_term(id)
 );
+
 CREATE TABLE IF NOT EXISTS evidence (
     id UUID DEFAULT gen_random_uuid(),
     observation_id UUID,
-    title TEXT,
-    description TEXT,
+    title_en TEXT,
+    title_ar TEXT,
+    description_en TEXT,
+    description_ar TEXT,
     uploaded_at TIMESTAMP,
     is_active BOOLEAN DEFAULT TRUE,
 
@@ -193,7 +212,8 @@ CREATE TABLE IF NOT EXISTS evidence_object (
     evidence_id UUID,
     object_type TEXT,
     object_url TEXT,
-    description TEXT,
+    description_en TEXT,
+    description_ar TEXT,
     uploaded_by UUID,
     uploaded_at TIMESTAMP,
     is_active BOOLEAN DEFAULT TRUE,
@@ -208,8 +228,10 @@ CREATE TABLE IF NOT EXISTS evidence_object (
 CREATE TABLE IF NOT EXISTS workflow (
     id UUID DEFAULT gen_random_uuid(),
     observation_id UUID,
-    description TEXT,
-    state TEXT,
+    description_en TEXT,
+    description_ar TEXT,
+    state_en TEXT,
+    state_ar TEXT,
     updated_at TIMESTAMP,
     approved_by UUID,
     created_at TIMESTAMP,
@@ -225,11 +247,13 @@ CREATE TABLE IF NOT EXISTS workflow (
 
 CREATE TABLE IF NOT EXISTS task (
     id UUID DEFAULT gen_random_uuid(),
-    status TEXT,
+    status_en TEXT,
+    status_ar TEXT,
     assigned_to UUID,
     assigned_by UUID,
     related_module TEXT,
-    description TEXT,
+    description_en TEXT,
+    description_ar TEXT,
     assigned_at DATE,
     deadline DATE,
     priority TEXT,
@@ -241,6 +265,7 @@ CREATE TABLE IF NOT EXISTS task (
     CONSTRAINT fk_task_assigned_by FOREIGN KEY (assigned_by)
         REFERENCES "user"(id)
 );
+
 CREATE TABLE IF NOT EXISTS object_permission (
     id UUID DEFAULT gen_random_uuid(),
     object_id UUID NOT NULL,
@@ -252,10 +277,12 @@ CREATE TABLE IF NOT EXISTS object_permission (
     CONSTRAINT fk_object_permission_permission FOREIGN KEY (permission_id)
         REFERENCES permission(id)
 );
+
 CREATE TABLE IF NOT EXISTS system_output (
     id UUID DEFAULT gen_random_uuid(),
     object_type TEXT,
-    description TEXT,
+    description_en TEXT,
+    description_ar TEXT,
     verification_code TEXT,
     generated_by UUID,
     created_at DATE DEFAULT CURRENT_DATE,

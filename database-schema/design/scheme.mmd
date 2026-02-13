@@ -11,33 +11,42 @@ erDiagram
 
     criterion {
         UUID id PK
-        string name
+        string name_en
+        string name_ar
         string code
         number weight
-        text description
-        text maturity_level
+        text description_en
+        text description_ar
+        text maturity_level_en
+        text maturity_level_ar
         boolean is_active 
     }
 
     capability {
         uuid id PK
         uuid criterion_id FK
-        string name
+        string name_en
+        string name_ar
         string code
-        text description
-        text maturity_level
+        text description_en
+        text description_ar
+        text maturity_level_en
+        text maturity_level_ar
         boolean is_active 
     }
 
     kpi {
         uuid id PK
         string code
-        string name
-        text description
+        string name_en
+        string name_ar
+        text description_en
+        text description_ar
         number frequency
         boolean preferred_trend
         uuid measurement_unit_id FK
-        text formula
+        text formula_en
+        text formula_ar
         date created_at
         date valid_to
         boolean is_active 
@@ -45,8 +54,10 @@ erDiagram
 
     measurement_unit {
         uuid id PK
-        text name
-        text type
+        text name_en
+        text name_ar
+        text type_en
+        text type_ar
         boolean is_active
     }
 
@@ -61,7 +72,8 @@ erDiagram
 
     academic_term{
         uuid id PK
-        text name
+        text name_en
+        text name_ar
         date start_date
         date end_date
         boolean is_active
@@ -72,7 +84,8 @@ erDiagram
         number value
         uuid data_source FK
         text variable_name
-        text description
+        text description_en
+        text description_ar
         text raw_data
         uuid entered_by FK
         uuid approved_by FK
@@ -83,12 +96,13 @@ erDiagram
 
     evidence {
         uuid id PK
-        text title
+        text title_en
+        text title_ar
         uuid observation_id FK
-        text description
+        text description_en
+        text description_ar
         date updated_at
         boolean is_active
-
     }
 
     evidence_object{
@@ -96,28 +110,30 @@ erDiagram
         uuid evidence_id FK
         text object_type
         text object_url
-        text description
+        text description_en
+        text description_ar
         uuid uploaded_by FK
         data uploaded_at
         boolean is_active
-
     }
 
     workflow {
         uuid id PK
         uuid observation_id FK
-        text description
-        text state
+        text description_en
+        text description_ar
+        text state_en
+        text state_ar
         uuid approved_by FK
         date created_at
         date updated_at
         boolean is_active
     }
 
-
     organization_unit {
         uuid id PK
-        text name
+        text name_en
+        text name_ar
         uuid parent_unit_id FK
         boolean is_active
     }
@@ -135,25 +151,30 @@ erDiagram
 
     permission {
         uuid id PK
-        text name
+        text name_en
+        text name_ar
         text related_module
     }
 
     data_source {
         uuid id PK
-        text name
+        text name_en
+        text name_ar
         uuid responsible_user FK
-        string type
+        string type_en
+        string type_ar
         boolean is_active
     }
 
     task {
         uuid id PK
-        text status
+        text status_en
+        text status_ar
         uuid assigned_to FK
         uuid assigned_by FK
         text related_module
-        text description
+        text description_en
+        text description_ar
         date assigned_at
         date deadline
         text priority
@@ -171,13 +192,12 @@ erDiagram
     system_output {
         uuid id PK
         text object_type
-        text description
+        text description_en
+        text description_ar
         text verification_code
         uuid generated_by FK
         date created_at
     }
-
-  
 
     %% ======================================
     %% RELATIONSHIPS

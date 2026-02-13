@@ -24,11 +24,11 @@ BEGIN
     DELETE FROM public.observation
     WHERE variable_name IN ('NUM_OF_STUDENTS', 'NUM_OF_PROFESSORS');
 
-    INSERT INTO academic_term(name, start_date, end_date)
+    INSERT INTO academic_term(name_en, start_date, end_date)
     VALUES ('FALL 2025', CURRENT_DATE, CURRENT_DATE)
     RETURNING id INTO term_id;
 
-    INSERT INTO kpi(code, name, formula) VALUES ('KPI-01', 'ratio of students to professors', 'number of students / number of professors');
+    INSERT INTO kpi(code, name_en, formula_en) VALUES ('KPI-01', 'ratioof students to professors', 'number_of_students / number_of_professors');
 
     INSERT INTO observation(variable_name, value, academic_term_id)
     VALUES('NUM_OF_STUDENTS', 20, term_id);
