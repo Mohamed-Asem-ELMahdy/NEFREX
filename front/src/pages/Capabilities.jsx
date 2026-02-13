@@ -8,7 +8,7 @@ import Checkbox       from "../components/ui/Checkbox";
 import NumberInput    from "../components/ui/NumberInput";
 import CapabilityGrid from "../components/domain/CapabilityGrid";
 import { Plus }       from 'lucide-react';
-import * as validators from "../utils/capabilityValidations";
+import * as validators from "../validations/capabilityValidations";
 import { capabilityService } from "../services/capabilityService";
 import { standardService }   from "../services/standardService";
 
@@ -100,14 +100,15 @@ export default function Capabilities() {
     
     useEffect(() => {
         const handleEsc = (e) => {
-            if (e.key === "Escape") 
+            if (e.key === "Escape") {
                 setIsModalOpen(false);
                 setEditingItem(null);
                 setIsStandardLocked(false);
                 setIsSaveSuccess(false);
                 setFormData(initialForm);
-                setFormFeedback(initialFeedback); 
-            };
+                setFormFeedback(initialFeedback);
+            }
+        };
         if (isModalOpen) window.addEventListener("keydown", handleEsc);
         return () => window.removeEventListener("keydown", handleEsc);
     }, [isModalOpen]);

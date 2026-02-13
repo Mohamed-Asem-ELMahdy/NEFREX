@@ -8,7 +8,7 @@ import Checkbox      from "../components/ui/Checkbox";
 import NumberInput   from "../components/ui/NumberInput";
 import StandardGrid  from "../components/domain/StandardGrid";
 import { Plus }      from 'lucide-react';
-import * as validators from "../utils/standardValidations";
+import * as validators from "../validations/standardValidations";
 import { standardService } from "../services/standardService";
 
 // --- 1. CONFIG & CONSTANTS ---
@@ -75,13 +75,14 @@ export default function Standards() {
     
     useEffect(() => {
         const handleEsc = (e) => { 
-            if (e.key === "Escape") 
+            if (e.key === "Escape") {
                 setIsModalOpen(false);
                 setEditingItem(null);
                 setIsSaveSuccess(false);
                 setFormData(initialForm);
                 setFormFeedback(initialFeedback); 
-            };
+            }
+        };
         if (isModalOpen) window.addEventListener("keydown", handleEsc);
         return () => window.removeEventListener("keydown", handleEsc);
     }, [isModalOpen]);
