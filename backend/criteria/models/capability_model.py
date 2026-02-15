@@ -3,7 +3,7 @@ import uuid
 from django.db import models
 
 from criteria.models.criterion_model import Criterion
-from criteria.utils.code_generator import Generator
+from utils.code_generator import Generator
 
 
 class MaturityLevel(models.TextChoices):

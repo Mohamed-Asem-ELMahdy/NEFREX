@@ -30,9 +30,14 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'criteria',
+    'corsheaders',
+    'kpis',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
+    'django.middleware.common.CommonMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -41,6 +46,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+CORS_ORIGIN_ALLOW_ALL = True
 
 ROOT_URLCONF = 'core.urls'
 
@@ -122,7 +129,184 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'First MVP API',
-    'DESCRIPTION': 'API documentation for the Core project',
-    'VERSION': '1.0.0',
+    'TITLE': 'NEFREX API Documentaion',
+    'DESCRIPTION': 'API documentation for Graduation Project',
+    'VERSION': '0.0.1',
+}
+
+
+# ==============================================================================
+# ALLOWED HOSTS
+# ==============================================================================
+ALLOWED_HOSTS = ['*']
+
+
+# =============================================================================
+# LOGGING CONFIGURATION
+# =============================================================================
+
+# Import logging utilities
+from core.logging_config import setup_logging_directories  # noqa: E402
+
+# Setup log directories and get file paths
+LOG_PATHS = setup_logging_directories(BASE_DIR)
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    # -------------------------------------------------------------------------
+    # FORMATTERS - Define how log messages are formatted
+    # -------------------------------------------------------------------------
+    'formatters': {
+        'simple': {
+            'format': '[{levelname}] {message}',
+            'style': '{',
+        },
+        # Compact format - good for scanning logs quickly
+        'compact': {
+            'format': '[{asctime}] {levelname:8s} | {name:25s} | {funcName:20s} | {message}',
+            'style': '{',
+            'datefmt': '%H:%M:%S',
+        },
+        # Verbose format - detailed information
+        'verbose': {
+            'format': '[{levelname}] {asctime} | {name} | {module}.{funcName}:{lineno} | {message}',
+            'style': '{',
+            'datefmt': '%Y-%m-%d %H:%M:%S',
+        },
+        # JSON format for structured logging
+        'json': {
+            'format': (
+                '{{"timestamp": "{asctime}", '
+                '"level": "{levelname}", '
+                '"logger": "{name}", '
+                '"module": "{module}", '
+                '"function": "{funcName}", '
+                '"line": {lineno}, '
+                '"message": "{message}"}}'
+            ),
+            'style': '{',
+            'datefmt': '%Y-%m-%dT%H:%M:%S',
+        },
+        # Error format - maximum detail for errors
+        'error_detail': {
+            'format': (
+                '{{ "time": "{asctime}", "level": "{levelname}", "logger": "{name}", '
+                '"module": "{module}", "function": "{funcName}", "line": {lineno}, '
+                '"message": "{message}" }}'
+            ),
+            'style': '{',
+            'datefmt': '%Y-%m-%d %H:%M:%S',
+        },
+    },
+    # ... (rest of your filters remain the same)
+    'filters': {
+        'require_debug_false': {
+            '()': 'django.utils.log.RequireDebugFalse',
+        },
+        'require_debug_true': {
+            '()': 'django.utils.log.RequireDebugTrue',
+        },
+    },
+    # -------------------------------------------------------------------------
+    # HANDLERS - Define where logs are sent
+    # -------------------------------------------------------------------------
+    'handlers': {
+        # Console handler - displays in terminal (INFO and above)
+        'console': {
+            'level': 'INFO',
+            'class': 'logging.StreamHandler',
+            'formatter': 'simple',  # Compact format for terminal readability
+        },
+        # Debug file - captures EVERYTHING (all levels)
+        'file_debug': {
+            'level': 'DEBUG',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': LOG_PATHS['debug'],
+            'maxBytes': 1024 * 1024 * 10,  # 10MB per file
+            'backupCount': 5,  # Keep 5 backup files
+            'formatter': 'verbose',
+        },
+        # Info file - INFO level and above (INFO, WARNING, ERROR, CRITICAL)
+        'file_info': {
+            'level': 'INFO',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': LOG_PATHS['info'],
+            'maxBytes': 1024 * 1024 * 10,
+            'backupCount': 5,
+            'formatter': 'compact',  # Easy to read
+        },
+        # Warning file - WARNING level and above (WARNING, ERROR, CRITICAL)
+        'file_warning': {
+            'level': 'WARNING',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': LOG_PATHS['warning'],
+            'maxBytes': 1024 * 1024 * 10,
+            'backupCount': 5,
+            'formatter': 'verbose',  # More detail for warnings
+        },
+        # Error file - ERROR level and above (ERROR, CRITICAL)
+        'file_error': {
+            'level': 'ERROR',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': LOG_PATHS['error'],
+            'maxBytes': 1024 * 1024 * 10,
+            'backupCount': 5,
+            'formatter': 'error_detail',  # Maximum detail for errors
+        },
+        # Database queries - SQL statements
+        'file_database': {
+            'level': 'DEBUG',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': LOG_PATHS['database'],
+            'maxBytes': 1024 * 1024 * 10,
+            'backupCount': 3,
+            'formatter': 'compact',  # Queries can be long, compact is better
+        },
+        # Application logs - your custom app logs (kpis, criteria)
+        'file_application': {
+            'level': 'DEBUG',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': LOG_PATHS['application'],
+            'maxBytes': 1024 * 1024 * 10,
+            'backupCount': 5,
+            'formatter': 'verbose',  # Full context for debugging
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console', 'file_debug', 'file_info', 'file_warning', 'file_error'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+        'django.request': {
+            'handlers': ['console', 'file_error'],
+            'level': 'ERROR',
+            'propagate': False,
+        },
+        'django.server': {
+            'handlers': ['console', 'file_info', 'file_warning', 'file_error'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+        'django.db.backends': {
+            'handlers': ['file_database'],
+            'level': 'DEBUG' if DEBUG else 'INFO',
+            'propagate': False,
+        },
+        'kpis': {
+            'handlers': ['console', 'file_debug', 'file_info', 'file_warning', 'file_error', 'file_application'],
+            'level': 'DEBUG',
+            'propagate': False,
+        },
+        'criteria': {
+            'handlers': ['console', 'file_debug', 'file_info', 'file_warning', 'file_error', 'file_application'],
+            'level': 'DEBUG',
+            'propagate': False,
+        },
+        '': {
+            'handlers': ['console', 'file_debug', 'file_info', 'file_warning', 'file_error'],
+            'level': 'DEBUG',
+        },
+    },
 }
