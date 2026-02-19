@@ -32,3 +32,8 @@
 
 ## For further information: https://blog.webdevsimplified.com/2022-07/react-folder-structure/
 * We are using `advanced folder structure`
+
+## Env file
+* We are using `.env` file to store environment variables and you have to define
+- `VITE_USE_API` with value `true` or `false`
+- `VITE_API_URL` with backend url

@@ -20,8 +20,6 @@
 .env.test.local
 .env.production.local
 .env*.local
-front/src/data
-front/src/services
 
 npm-debug.log*
 yarn-debug.log*

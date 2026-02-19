@@ -1,24 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-bg: #f8fafc;        /* slate-50 (Main Background) */
-  --color-brand-sidebar: #ffffff;    /* White sidebar */
-  --color-brand-header: #ffffff;     /* White header */
-  --color-brand-text-main: #1e293b;  /* slate-800 (Primary Text) */
-  --color-brand-text-muted: #64748b; /* slate-500 (Secondary Text) */
-  --color-brand-accent: #3b82f6;     /* blue-500 (Primary Blue) */
-  --color-brand-accent-light: #eff6ff; /* blue-50 (Active Item Bg) */
-  --color-brand-border: #e2e8f0;     /* slate-200 (Borders) */
-  --color-brand-danger: #ef4444;     /* red-500 (Logout/Alerts) */
+  /* slate-50 (Main Background) */
+  --color-brand-bg: #f8fafc;
+  /* White sidebar */
+  --color-brand-sidebar: #ffffff;
+  /* White header */
+  --color-brand-header: #ffffff;
+  /* slate-800 (Primary Text) */
+  --color-brand-text-main: #1e293b;
+  /* slate-500 (Secondary Text) */
+  --color-brand-text-muted: #64748b;
+  /* blue-500 (Primary Blue) */
+  --color-brand-accent: #3b82f6;
+  /* blue-50 (Active Item Bg) */
+  --color-brand-accent-light: #eff6ff;
+  /* slate-200 (Borders) */
+  --color-brand-border: #e2e8f0;
+  /* red-500 (Logout/Alerts) */
+  --color-brand-danger: #ef4444;
 
   /* --- 1. Primary Colors (Mapped from your Primary Blue) --- */
   /* This enables classes like: bg-primary-500, text-primary-600 */
-  --color-primary-50:  #F3F4FF;
+  --color-primary-50: #F3F4FF;
   --color-primary-100: #D5D8FA;
   --color-primary-200: #ABB1F6;
   --color-primary-300: #8189F1;
   --color-primary-400: #5962ED;
-  --color-primary-500: #323CE9; /* Main Brand Color */
+  --color-primary-500: #323CE9;
+  /* Main Brand Color */
   --color-primary-600: #2830BA;
   --color-primary-700: #1E248B;
   --color-primary-800: #14185D;
@@ -26,7 +36,7 @@
 
   /* --- 2. Secondary Colors (Mapped from your Warm Orange) --- */
   /* This enables classes like: border-secondary-500 */
-  --color-secondary-50:  #FEF6F3;
+  --color-secondary-50: #FEF6F3;
   --color-secondary-100: #FBE5DB;
   --color-secondary-200: #F7CBB7;
   --color-secondary-300: #F2B194;
@@ -39,8 +49,8 @@
 
   /* --- 3. Neutral Colors (Mapped from your Grey Text) --- */
   /* This enables classes like: text-neutral-500, bg-neutral-100 */
-  --color-neutral-25:  #F9FAFB;
-  --color-neutral-50:  #F0F3F9;
+  --color-neutral-25: #F9FAFB;
+  --color-neutral-50: #F0F3F9;
   --color-neutral-100: #EAEFF6;
   --color-neutral-200: #D8DFE9;
   --color-neutral-300: #B1BACA;
@@ -56,7 +66,7 @@
   --color-sand: #FAFAFA;
   --color-white: #FFFFFF;
   --color-black: #000000;
-  
+
   /* Font Family - Cairo is commonly used for this clean Arabic look */
   --font-sans: "Cairo", system-ui, sans-serif;
 }
@@ -64,19 +74,23 @@
 /* Base styles */
 body {
   @apply bg-neutral-50 text-neutral-900 antialiased font-sans;
-  direction: rtl; /* Default to RTL as per image */
+  /* Default to RTL as per image */
+  direction: ltr;
 }
 
 /* Custom Scrollbar for the sidebar */
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   @apply bg-primary-500 rounded-full;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-neutral-200;
 }
@@ -103,3 +117,4 @@ body {
   
   animation-delay: calc(var(--section-idx) * 200ms);
 }
+
