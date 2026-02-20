@@ -7,44 +7,44 @@ import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 function cn(...inputs) {
-  return twMerge(clsx(inputs));
+    return twMerge(clsx(inputs));
 }
 
 // Inner component to consume the context
 const LayoutContent = ({ children }) => {
-  const { collapsed, isMobile } = useLayout();
+    const { collapsed, isMobile } = useLayout();
 
-  return (
-    <div className="min-h-screen flex bg-brand-bg text-brand-text-main font-sans selection:bg-brand-accent/20">
-      <Sidebar />
-      
-      <div 
-        className={cn(
-          "flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out",
-          !isMobile && (collapsed ? "ms-20" : "ms-64")
-        )}
-      >
-        <Header />
-        
-        <main className="flex-1 p-6 overflow-x-hidden">
-          {children || (
-            // Default placeholder if no child content
-            <div className="bg-white rounded-2xl border border-brand-border shadow-sm h-full min-h-[500px] flex flex-col items-center justify-center text-slate-400">
-              <Home size={64} className="mb-4 opacity-20" />
-              <p>محتوى الصفحة الرئيسية</p>
+    return (
+        <div className="min-h-screen flex bg-brand-bg text-brand-text-main font-sans selection:bg-brand-accent/20">
+            <Sidebar />
+
+            <div
+                className={cn(
+                    "flex-1 flex flex-col min-h-screen transition-all duration-300 ease-out",
+                    !isMobile && (collapsed ? "ms-20" : "ms-64")
+                )}
+            >
+                <Header />
+
+                <main className="flex-1 p-6 overflow-x-hidden">
+                    {children || (
+                        // Default placeholder if no child content
+                        <div className="bg-white rounded-2xl border border-brand-border shadow-sm h-full min-h-[500px] flex flex-col items-center justify-center text-slate-400">
+                            <Home size={64} className="mb-4 opacity-20" />
+                            <p>محتوى الصفحة الرئيسية</p>
+                        </div>
+                    )}
+                </main>
             </div>
-          )}
-        </main>
-      </div>
-    </div>
-  );
+        </div>
+    );
 };
 
 // Export the wrapped component
 export default function AppLayout({ children }) {
-  return (
-    <LayoutProvider>
-      <LayoutContent>{children}</LayoutContent>
-    </LayoutProvider>
-  );
+    return (
+        <LayoutProvider>
+            <LayoutContent>{children}</LayoutContent>
+        </LayoutProvider>
+    );
 }

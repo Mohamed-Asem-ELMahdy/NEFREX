@@ -1,16 +1,15 @@
 import { Measurement } from "@/types/Measurement";
 import { IMeasurementService } from "../interfaces/IMeasurementService";
 import { fetchClient } from "@/utils/fetchClient";
-import { END_POINTS } from "@/../endpoints"
-const API_ENDPOINT = END_POINTS.MEASUREMENTS
+import { END_POINTS } from "@/../endpoints";
+const API_ENDPOINT = END_POINTS.MEASUREMENTS;
 export class MeasurementApiClient implements IMeasurementService {
-
     async getAll(): Promise<Measurement[]> {
         console.log("Getting all from client");
-        return await fetchClient(API_ENDPOINT.GET_ALL)
+        return await fetchClient(API_ENDPOINT.GET_ALL);
     }
     async getById(id: string): Promise<Measurement> {
-        return await fetchClient(`${API_ENDPOINT.MAIN}/${id}`)
+        return await fetchClient(`${API_ENDPOINT.MAIN}/${id}`);
     }
 
     async create(data: Partial<Measurement>): Promise<Measurement> {
@@ -19,7 +18,7 @@ export class MeasurementApiClient implements IMeasurementService {
         console.log("Creating new measurement (client)");
         return await fetchClient(API_ENDPOINT.CREATE, {
             method: "POST",
-            body: JSON.stringify(data)
+            body: JSON.stringify(data),
         });
     }
 
@@ -27,16 +26,14 @@ export class MeasurementApiClient implements IMeasurementService {
         console.log("Updating measurement (client)");
         return await fetchClient(`${API_ENDPOINT.MAIN}/${id}`, {
             method: "PUT",
-            body: JSON.stringify(data)
+            body: JSON.stringify(data),
         });
     }
 
     async delete(id: string): Promise<void> {
         console.log("Deleting measurement (client)");
         return await fetchClient(`${API_ENDPOINT.MAIN}/${id}`, {
-            method: "DELETE"
+            method: "DELETE",
         });
     }
-
-
 }

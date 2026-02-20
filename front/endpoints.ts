@@ -8,5 +8,5 @@ export const END_POINTS = {
         DELETE: "api/v1/kpis/measurement-units/{id}",
         ACTIVATE: "api/v1/kpis/measurement-units/{id}/activate",
         DEACTIVATE: "api/v1/kpis/measurement-units/{id}/deactivate",
-    }
-}
+    },
+};

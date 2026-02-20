@@ -9,10 +9,10 @@ import { useState } from "react";
  * const modal = useModal<Measurement>();
  * // open for creating new item
  * <button onClick={modal.openForCreate}>Add new item</button>
- * 
+ *
  * // open for editing existing item
  * <button onClick={() => modal.openForEdit(item)}>Edit item</button>
- * 
+ *
  * // close the modal
  * <button onClick={modal.close}>Close modal</button>
  * ```
@@ -24,24 +24,24 @@ import { useState } from "react";
  * ```
  */
 
-export const useModal = <T = any>() => {
+export const useModal = <T>() => {
     const [isOpen, setIsOpen] = useState(false);
     const [editingItem, setEditingItem] = useState<T | null>(null);
 
     const openForCreate = () => {
         setIsOpen(true);
         setEditingItem(null);
-    }
+    };
 
-    const openForEdit = (item: T) => { 
+    const openForEdit = (item: T) => {
         setIsOpen(true);
         setEditingItem(item);
-    }
+    };
 
     const close = () => {
         setIsOpen(false);
         setEditingItem(null);
-    }
+    };
 
     return {
         isOpen,
@@ -49,5 +49,5 @@ export const useModal = <T = any>() => {
         openForCreate,
         openForEdit,
         close,
-    }
-}
+    };
+};

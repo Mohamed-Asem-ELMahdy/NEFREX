@@ -1,13 +1,33 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/icon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NEFREX</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="ar" dir="rtl">
+    <head>
+        <script>
+            (function () {
+                try {
+                    // --- Theme Logic ---
+                    var savedTheme = localStorage.getItem("theme");
+                    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+                        document.documentElement.classList.add("dark");
+                    }
+
+                    // --- Language Logic ---
+                    var savedLang = localStorage.getItem("lang") || "ar";
+                    var dir = savedLang === "ar" ? "rtl" : "ltr";
+                    document.documentElement.lang = savedLang;
+                    document.documentElement.dir = dir;
+                } catch (e) {
+                    console.error("Critical initialization failed", e);
+                }
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/src/assets/icon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>NEFREX</title>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.jsx"></script>
+    </body>
 </html>

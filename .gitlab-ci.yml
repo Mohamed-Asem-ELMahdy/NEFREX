@@ -32,8 +32,10 @@ lint-front:
       echo "Installing linting tools..."
       cd front
       npm install
+      echo "Checking code formatting..."
+      npm run format:check || (echo "Formatting issues found. Run 'npm run format' locally to fix." && exit 1)
       echo "Running ESLint..."
-      npm run lint
+      npm run lint || (echo "Linting failed. Run 'npm run lint:fix' locally to auto-fix issues." && exit 1)
       echo "Linting completed successfully."
 
 build-front:

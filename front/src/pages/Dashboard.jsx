@@ -5,10 +5,10 @@ import CriteriaGrid from "../components/domain/CriteriaGrid";
 import ActivityLog from "../components/domain/ActivityLog";
 
 export default function Dashboard() {
-  return (
-    <div className="space-y-6">
-      {/* 1. Stats Cards (Row 1) */}
-      {/* <section>
+    return (
+        <div className="space-y-6">
+            {/* 1. Stats Cards (Row 1) */}
+            {/* <section>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <StatCard
             title="إجمالي المستخدمين"
@@ -45,19 +45,17 @@ export default function Dashboard() {
         </div>
       </section> */}
 
-      {/* 2. Criterion Scorecards (Row 2) */}
-      <section>
-        <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-slate-800">أداء المعايير</h2>
+            {/* 2. Criterion Scorecards (Row 2) */}
+            <section>
+                <div className="space-y-6">
+                    <h2 className="text-2xl font-bold text-slate-800">أداء المعايير</h2>
 
-          {/* The grid handles the data fetching and mapping internally */}
-          <CriteriaGrid />
+                    {/* The grid handles the data fetching and mapping internally */}
+                    <CriteriaGrid />
+                </div>
+            </section>
+
+            <section>{/* <ActivityLog/> */}</section>
         </div>
-      </section>
-
-      <section>
-        {/* <ActivityLog/> */}
-      </section>
-    </div>
-  );
+    );
 }

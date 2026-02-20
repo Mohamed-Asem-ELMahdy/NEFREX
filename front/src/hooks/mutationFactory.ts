@@ -3,7 +3,7 @@ import {
     useQueryClient,
     type UseMutationOptions,
     type QueryKey,
-  } from "@tanstack/react-query";
+} from "@tanstack/react-query";
 /**
  * Create a reusable React Query mutation hook factory.
  *
@@ -38,24 +38,21 @@ import {
  * del.mutate("123");
  */
 export function createMutation<TData, TVariables, TError = unknown, TContext = unknown>(
-mutationFn: (variables: TVariables) => Promise<TData>,
-queryKey: QueryKey,
-options?: UseMutationOptions<TData, TError, TVariables, TContext>
-
+    mutationFn: (variables: TVariables) => Promise<TData>,
+    queryKey: QueryKey,
+    options?: UseMutationOptions<TData, TError, TVariables, TContext>
 ) {
-return () => {
-    const queryClient = useQueryClient();
+    return () => {
+        const queryClient = useQueryClient();
 
-    return useMutation<TData, TError, TVariables, TContext>({
-    mutationFn,
-    
-    ...options,
-    onSuccess: (data, variables, context, mutationContext) => {
-        queryClient.invalidateQueries({ queryKey });
-        options?.onSuccess?.(data, variables, context, mutationContext);
-    },
+        return useMutation<TData, TError, TVariables, TContext>({
+            mutationFn,
 
-
-    });
-};
+            ...options,
+            onSuccess: (data, variables, context, mutationContext) => {
+                queryClient.invalidateQueries({ queryKey });
+                options?.onSuccess?.(data, variables, context, mutationContext);
+            },
+        });
+    };
 }

@@ -1,9 +1,8 @@
-import React, { useMemo, useEffect, useState } from 'react';
+import React, { useMemo, useEffect, useState } from "react";
 import { Loader2, AlertCircle } from "lucide-react";
-import ActivityItem from './ActivityItem';
+import ActivityItem from "./ActivityItem";
 
 export default function ActivityLog() {
-
     const [activities, setActivities] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -12,7 +11,7 @@ export default function ActivityLog() {
         const loadData = async () => {
             try {
                 setLoading(true);
-                const res = await fetch('/api/activities.json');
+                const res = await fetch("/api/activities.json");
 
                 if (!res.ok) {
                     throw new Error(`HTTP error! status: ${res.status}`);
@@ -89,4 +88,4 @@ export default function ActivityLog() {
             </ul>
         </div>
     );
-};
+}

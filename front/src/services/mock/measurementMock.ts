@@ -1,5 +1,5 @@
 import { Measurement } from "@/types/Measurement";
-import localData from "@/data/measurements.json"
+import localData from "@/data/measurements.json";
 import { IMeasurementService } from "../interfaces/IMeasurementService";
 
 export class MeasurementMock implements IMeasurementService {
@@ -8,7 +8,7 @@ export class MeasurementMock implements IMeasurementService {
     getAll = () => Promise.resolve([...this.data]);
 
     getById(id: string): Promise<Measurement> {
-        throw Promise.resolve(this.data.filter(m => m.id === id))
+        throw Promise.resolve(this.data.filter((m) => m.id === id));
     }
 
     create(item: Partial<Measurement>): Promise<Measurement> {
@@ -18,20 +18,20 @@ export class MeasurementMock implements IMeasurementService {
             id: `${fakeId}`,
             name: item.name!,
             type: item.type!,
-            status: item.status || 'active',
-        }
-        this.data.push(newMeasurement)
+            status: item.status || "active",
+        };
+        this.data.push(newMeasurement);
         return Promise.resolve(newMeasurement);
     }
 
     update(id: string, data: Partial<Measurement>): Promise<Measurement> {
-        this.data = this.data.map(m => m.id === id ? { ...m, ...data } : m);
-        const newMeasurement = this.data.filter(m => m.id === id);
+        this.data = this.data.map((m) => (m.id === id ? { ...m, ...data } : m));
+        const newMeasurement = this.data.filter((m) => m.id === id);
 
         return Promise.resolve(newMeasurement[0]);
     }
     delete(id: string): Promise<void> {
-        this.data = this.data.filter(m => m.id !== id);
+        this.data = this.data.filter((m) => m.id !== id);
         return Promise.resolve();
     }
 }
