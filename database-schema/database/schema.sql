@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS organization_unit (
     name_en TEXT NOT NULL,
     name_ar TEXT,
     parent_unit_id UUID,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_organization_unit PRIMARY KEY (id),
     CONSTRAINT fk_org_unit_parent FOREIGN KEY (parent_unit_id)
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS "user" (
     password TEXT NOT NULL,
     other_permissions UUID[],
     can_write BOOLEAN DEFAULT FALSE,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_user PRIMARY KEY (id),
     CONSTRAINT uq_user_username UNIQUE (user_name),
@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS criterion (
     description_ar TEXT,
     maturity_level_en TEXT,
     maturity_level_ar TEXT,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_criterion PRIMARY KEY (id),
     CONSTRAINT uq_criterion_code UNIQUE (code)
@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS capability (
     description_ar TEXT,
     maturity_level_en TEXT,
     maturity_level_ar TEXT,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_capability PRIMARY KEY (id),
     CONSTRAINT uq_capability_code UNIQUE (code),
@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS measurement_unit (
     name_ar TEXT,
     type_en TEXT,
     type_ar TEXT,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_measurement_unit PRIMARY KEY (id)
 );
@@ -98,7 +98,7 @@ CREATE TABLE IF NOT EXISTS kpi (
     formula_ar TEXT,
     created_at DATE DEFAULT CURRENT_DATE,
     valid_to DATE,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_kpi PRIMARY KEY (id),
     CONSTRAINT uq_kpi_code UNIQUE (code),
@@ -135,7 +135,7 @@ CREATE TABLE IF NOT EXISTS target (
     target_value NUMERIC,
     tolerance_low NUMERIC,
     tolerance_high NUMERIC,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_target PRIMARY KEY (id),
     CONSTRAINT fk_target_kpi FOREIGN KEY (kpi_id)
@@ -160,7 +160,7 @@ CREATE TABLE IF NOT EXISTS data_source (
     responsible_user UUID,
     type_en VARCHAR(50),
     type_ar VARCHAR(50),
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_data_source PRIMARY KEY (id),
     CONSTRAINT fk_data_source_user FOREIGN KEY (responsible_user)
@@ -179,7 +179,7 @@ CREATE TABLE IF NOT EXISTS observation (
     approved_by UUID,
     academic_term_id UUID,
     approved_at TIMESTAMP,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_observation PRIMARY KEY (id),
     CONSTRAINT fk_observation_data_source FOREIGN KEY (data_source)
@@ -200,7 +200,7 @@ CREATE TABLE IF NOT EXISTS evidence (
     description_en TEXT,
     description_ar TEXT,
     uploaded_at TIMESTAMP,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_evidence PRIMARY KEY (id),
     CONSTRAINT fk_evidence_observation FOREIGN KEY (observation_id)
@@ -216,7 +216,7 @@ CREATE TABLE IF NOT EXISTS evidence_object (
     description_ar TEXT,
     uploaded_by UUID,
     uploaded_at TIMESTAMP,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_evidence_object PRIMARY KEY (id),
     CONSTRAINT fk_evidence_obj_evidence FOREIGN KEY (evidence_id)
@@ -235,7 +235,7 @@ CREATE TABLE IF NOT EXISTS workflow (
     updated_at TIMESTAMP,
     approved_by UUID,
     created_at TIMESTAMP,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_workflow PRIMARY KEY (id),
     CONSTRAINT uq_workflow_observation UNIQUE (observation_id),
@@ -257,7 +257,7 @@ CREATE TABLE IF NOT EXISTS task (
     assigned_at DATE,
     deadline DATE,
     priority TEXT,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_task PRIMARY KEY (id),
     CONSTRAINT fk_task_assigned_to FOREIGN KEY (assigned_to)
@@ -271,7 +271,7 @@ CREATE TABLE IF NOT EXISTS object_permission (
     object_id UUID NOT NULL,
     object_type VARCHAR(50) NOT NULL,
     permission_id UUID,
-    is_active BOOLEAN DEFAULT TRUE,
+    status TEXT DEFAULT 'active',
 
     CONSTRAINT pk_object_permission PRIMARY KEY (id),
     CONSTRAINT fk_object_permission_permission FOREIGN KEY (permission_id)

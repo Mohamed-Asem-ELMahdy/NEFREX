@@ -19,7 +19,7 @@ erDiagram
         text description_ar
         text maturity_level_en
         text maturity_level_ar
-        boolean is_active 
+        enum status 
     }
 
     capability {
@@ -32,7 +32,7 @@ erDiagram
         text description_ar
         text maturity_level_en
         text maturity_level_ar
-        boolean is_active 
+        enum status 
     }
 
     kpi {
@@ -49,7 +49,7 @@ erDiagram
         text formula_ar
         date created_at
         date valid_to
-        boolean is_active 
+        enum status 
     }
 
     measurement_unit {
@@ -58,7 +58,7 @@ erDiagram
         text name_ar
         text type_en
         text type_ar
-        boolean is_active
+        enum status
     }
 
     target {
@@ -67,7 +67,7 @@ erDiagram
         number target_value
         number tolerance_low
         number tolerance_high
-        boolean is_active
+        enum status
     }
 
     academic_term{
@@ -76,7 +76,7 @@ erDiagram
         text name_ar
         date start_date
         date end_date
-        boolean is_active
+        enum status
     }
 
     observation {
@@ -91,7 +91,7 @@ erDiagram
         uuid approved_by FK
         date approved_at
         uuid academic_term_id FK
-        boolean is_active
+        enum status
     }
 
     evidence {
@@ -102,7 +102,7 @@ erDiagram
         text description_en
         text description_ar
         date updated_at
-        boolean is_active
+        enum status
     }
 
     evidence_object{
@@ -114,7 +114,7 @@ erDiagram
         text description_ar
         uuid uploaded_by FK
         data uploaded_at
-        boolean is_active
+        enum status
     }
 
     workflow {
@@ -127,7 +127,7 @@ erDiagram
         uuid approved_by FK
         date created_at
         date updated_at
-        boolean is_active
+        enum status
     }
 
     organization_unit {
@@ -135,7 +135,7 @@ erDiagram
         text name_en
         text name_ar
         uuid parent_unit_id FK
-        boolean is_active
+        enum status
     }
 
     user {
@@ -146,7 +146,7 @@ erDiagram
         uuid other_permissions[]
         boolean can_write
         text password
-        boolean is_active 
+        enum status 
     }
 
     permission {
@@ -163,7 +163,7 @@ erDiagram
         uuid responsible_user FK
         string type_en
         string type_ar
-        boolean is_active
+        enum status
     }
 
     task {
@@ -178,7 +178,7 @@ erDiagram
         date assigned_at
         date deadline
         text priority
-        boolean is_active
+        enum status
     }
 
     object_permission {
@@ -186,7 +186,7 @@ erDiagram
         uuid object_id
         string object_type
         uuid permission_id FK
-        boolean is_active
+        enum status
     }
 
     system_output {

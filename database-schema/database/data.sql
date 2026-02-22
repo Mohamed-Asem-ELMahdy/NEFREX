@@ -36,18 +36,18 @@ INSERT INTO permission (name_en, name_ar, related_module) VALUES
 ('Approve Data', 'اعتماد البيانات', 'WORKFLOW');
 
 -- Dean User
-INSERT INTO "user" (user_name, email, password, org_unit, can_write, is_active)
-SELECT 'dean_eng', 'dean@eng.edu.eg', 'hashed_pass_123', id, TRUE, TRUE
+INSERT INTO "user" (user_name, email, password, org_unit, can_write, status)
+SELECT 'dean_eng', 'dean@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'active'
 FROM organization_unit WHERE name_en = 'Faculty of Engineering';
 
 -- Quality Manager
-INSERT INTO "user" (user_name, email, password, org_unit, can_write, is_active)
-SELECT 'quality_manager', 'qa@eng.edu.eg', 'hashed_pass_123', id, TRUE, TRUE
+INSERT INTO "user" (user_name, email, password, org_unit, can_write, status)
+SELECT 'quality_manager', 'qa@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'active'
 FROM organization_unit WHERE name_en = 'Quality Assurance Unit';
 
 -- IT Manager (Data Entry for E-Services)
-INSERT INTO "user" (user_name, email, password, org_unit, can_write, is_active)
-SELECT 'it_manager', 'it@eng.edu.eg', 'hashed_pass_123', id, TRUE, TRUE
+INSERT INTO "user" (user_name, email, password, org_unit, can_write, status)
+SELECT 'it_manager', 'it@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'active'
 FROM organization_unit WHERE name_en = 'Information Technology Unit';
 
 -- ======================================
@@ -58,9 +58,9 @@ INSERT INTO measurement_unit (name_en, name_ar, type_en, type_ar) VALUES
 ('Number', 'عدد', 'Count', 'عدد صحيح'),
 ('Ratio', 'معدل', 'Ratio', 'معدل');
 
-INSERT INTO academic_term (name_en, name_ar, start_date, end_date, is_active) VALUES
-('Fall 2025', 'خريف ٢٠٢٥', '2025-09-01', '2026-01-31', FALSE),
-('Spring 2026', 'ربيع ٢٠٢٦', '2026-02-01', '2026-06-30', TRUE);
+INSERT INTO academic_term (name_en, name_ar, start_date, end_date, status) VALUES
+('Fall 2025', 'خريف ٢٠٢٥', '2025-09-01', '2026-01-31', 'inactive'),
+('Spring 2026', 'ربيع ٢٠٢٦', '2026-02-01', '2026-06-30', 'active');
 
 -- ======================================
 -- 4. Criteria & Capabilities
@@ -100,7 +100,7 @@ FROM criterion WHERE code = 'CRIT-RESEARCH';
 -- Formula: (@listed_programs / @total_programs) * 100
 INSERT INTO kpi (
     code, name_en, name_ar, frequency, preferred_trend, measurement_unit_id,
-    formula_en, formula_ar, is_active
+    formula_en, formula_ar, status
 )
 SELECT
     'KPI-VIS-01',
@@ -109,14 +109,14 @@ SELECT
     12, 1, mu.id,
     '(@listed_programs / @total_programs) * 100',
     '(@listed_programs / @total_programs) * 100',
-    TRUE
+    'active'
 FROM measurement_unit mu WHERE mu.name_en = 'Percentage';
 
 -- KPI 2: E-Services Percentage
 -- Formula: (@electronic_services / @total_services) * 100
 INSERT INTO kpi (
     code, name_en, name_ar, frequency, preferred_trend, measurement_unit_id,
-    formula_en, formula_ar, is_active
+    formula_en, formula_ar, status
 )
 SELECT
     'KPI-SMART-01',
@@ -125,14 +125,14 @@ SELECT
     12, 1, mu.id,
     '(@electronic_services / @total_services) * 100',
     '(@electronic_services / @total_services) * 100',
-    TRUE
+    'active'
 FROM measurement_unit mu WHERE mu.name_en = 'Percentage';
 
 -- KPI 3: Research Output per Faculty Member
 -- Formula: @published_papers / @faculty_count
 INSERT INTO kpi (
     code, name_en, name_ar, frequency, preferred_trend, measurement_unit_id,
-    formula_en, formula_ar, is_active
+    formula_en, formula_ar, status
 )
 SELECT
     'KPI-RES-01',
@@ -141,7 +141,7 @@ SELECT
     12, 1, mu.id,
     '@published_papers / @faculty_count',
     '@published_papers / @faculty_count',
-    TRUE
+    'active'
 FROM measurement_unit mu WHERE mu.name_en = 'Ratio';
 
 -- ======================================
