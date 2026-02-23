@@ -1,0 +1,350 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
+
+// Translation resources
+const resources = {
+    en: {
+        translation: {
+            welcome: "Welcome",
+            dynamic_message: "Hello {{name}}, you have {{count}} new messages.",
+            language_switcher: "Switch Language",
+
+            // Sidebar Sections
+            structure: "Structure",
+            operation: "Operation",
+            administration: "Administration",
+
+            // Sidebar Items
+            home: "Home",
+            notifications: "Notifications",
+            criteria: "Criteria",
+            capabilities: "Capabilities",
+            kpis: "KPIs",
+            measurements: "Measurements",
+            evidence: "Evidence",
+            workflow: "Workflow & Tasks",
+            users: "Users",
+            org_units: "Organizational Units",
+            settings: "Settings",
+            logout: "Logout",
+            version: "Version",
+
+            // Header
+            dashboard: "Dashboard",
+            login: "Login",
+            alerts: "Alerts",
+            profile: "Profile",
+
+            // AppLayout
+            home_content: "Home Page Content",
+
+            // Common
+            search: "Search...",
+            save: "Save",
+            save_add_another: "Save & Add Another",
+            saving: "Saving...",
+            cancel: "Cancel",
+            close: "Close",
+            delete: "Delete",
+            active: "Active",
+            inactive: "Inactive",
+            loading_data: "Loading data...",
+            error_loading: "Error loading data",
+            retry: "Retry",
+            success_add: "Added successfully!",
+
+            // Maturity Levels
+            maturity_low: "Low",
+            maturity_medium: "Medium",
+            maturity_high: "High",
+
+            // Forms
+            code_opt: "Code (Optional)",
+            name: "Name",
+            weight_def: "Priority (Default: 0)",
+            maturity_def: "Maturity Level (Default: Low)",
+            desc_opt: "Description (Optional)",
+
+            // Dashboard
+            criteria_performance: "Criteria Performance",
+            criterion_name: "Criterion Name",
+            maturity_level: "Maturity Level",
+            view_details: "View Details",
+            HIGH: "High",
+            MEDIUM: "Medium",
+            LOW: "Low",
+            high: "High",
+            medium: "Medium",
+            low: "Low",
+
+            // Standards Page
+            standards_title: "Criteria",
+            add_standard: "Add Criterion",
+            edit_standard: "Edit Criterion",
+            add_another_standard: "Add Another Criterion",
+
+            // Capabilities Page
+            capabilities_title: "Capabilities",
+            add_capability: "Add Capability",
+            edit_capability: "Edit Capability",
+            add_another_capability: "Add Another Capability",
+            standard_label: "Criterion",
+
+            // Standard Card
+            edit: "Edit",
+            activate_standard: "Activate Standard",
+            deactivate_standard: "Deactivate Standard",
+            delete_forever: "Delete Forever",
+            capabilities_count: "Capabilities",
+            indicators_count: "Indicators",
+            priority: "Priority",
+            maturity: "Maturity",
+            undefined: "Undefined",
+
+            // Standard Grid
+            no_standards_to_display: "No criteria to display currently.",
+
+            // Criterion Modal
+            criterion_details: "Criterion Details",
+            loading_details: "Loading details...",
+            error_loading_details: "Failed to load criterion data. Please try again later.",
+            relative_weight: "Relative Weight",
+            no_description: "No description available for this criterion.",
+
+            // Capabilities Page
+            capability_one: "One Capability",
+            capability_two: "Two Capabilities",
+            capability_many: "{{count}} Capabilities",
+            capability_other: "{{count}} Capabilities",
+            no_capabilities_display: "No capabilities for active criteria to display currently.",
+            activate_capability: "Activate Capability",
+            deactivate_capability: "Deactivate Capability",
+
+            // Validations
+            will_generate_code_automatically: "Code will be generated automatically",
+            code_format_error: "Code must be in format CAP-0001",
+            code_already_exists: "This code is already in use",
+            code_verified: "Code verified",
+            name_required: "Sorry, capability name is required",
+            name_alphanumeric_error: "Name must contain only letters or numbers",
+            name_already_exists: "This name is already in use",
+            name_verified: "Name verified",
+            standard_required: "Sorry, criterion is required",
+            standard_verified: "Criterion verified",
+            weight_default_msg: "Priority will be saved as '0' automatically",
+            weight_verified: "Priority verified",
+            maturity_default_msg: "Maturity level will be saved as 'Low' automatically",
+            maturity_verified: "Maturity level verified",
+
+            crit_code_format_error: "Code must be in format CRIT-0001",
+            crit_name_required: "Sorry, criterion name is required",
+            crit_name_exists: "This name is already in use for another criterion",
+            crit_weight_default_msg: "Priority will be saved as '0' automatically",
+            crit_weight_verified: "Priority verified",
+            crit_maturity_default_msg: "Maturity level will be saved as 'Low' automatically",
+            crit_maturity_verified: "Maturity level verified",
+
+            // Measurements Page
+            measurements_title: "Measurements",
+            add_measurement: "Add Measurement",
+            edit_measurement: "Edit Measurement",
+            no_active_measurements: "No active measurements",
+            loading_your_data: "Loading your data...",
+            save_measurement: "Save Measurement",
+            measurement_name: "Name",
+            measurement_type: "Type",
+            status_active: "Active",
+            status_inactive: "Inactive",
+            activate_measurement: "Activate",
+            deactivate_measurement: "Deactivate",
+            delete_measurement: "Delete",
+            measurement_name_required: "Measurement name is required",
+            measurement_type_required: "Measurement type is required",
+            measurement_status_required: "Measurement status is required",
+
+            // Settings Page
+            dark_mode: "Dark Mode",
+            language: "Language",
+        },
+    },
+    ar: {
+        translation: {
+            welcome: "مرحباً",
+            dynamic_message: "مرحباً {{name}}، لديك {{count}} رسائل جديدة.",
+            language_switcher: "تغيير اللغة",
+
+            // Sidebar Sections
+            structure: "الهيكلية",
+            operation: "التشغيل",
+            administration: "الإدارة",
+
+            // Sidebar Items
+            home: "الصفحة الرئيسية",
+            notifications: "الإشعارات",
+            criteria: "المعايير",
+            capabilities: "القدرات",
+            kpis: "مؤشرات الأداء",
+            measurements: "القياسات",
+            evidence: "الأدلة",
+            workflow: "المهام وسير العمل",
+            users: "المستخدمين",
+            org_units: "الوحدات التنظيمية",
+            settings: "الإعدادات",
+            logout: "تسجيل الخروج",
+            version: "الإصدار",
+
+            // Header
+            dashboard: "لوحة التحكم",
+            login: "تسجيل الدخول",
+            alerts: "التنبيهات",
+            profile: "الملف الشخصي",
+
+            // AppLayout
+            home_content: "محتوى الصفحة الرئيسية",
+
+            // Common
+            search: "بحث...",
+            save: "حفظ",
+            save_add_another: "حفظ وإضافة آخر",
+            saving: "جاري الحفظ...",
+            cancel: "إلغاء",
+            close: "إغلاق",
+            delete: "حذف",
+            active: "نشط",
+            inactive: "غير نشط",
+            loading_data: "جاري تحميل البيانات...",
+            error_loading: "حدث خطأ أثناء تحميل البيانات",
+            retry: "إعادة المحاولة",
+            success_add: "تمت الإضافة بنجاح!",
+
+            // Maturity Levels
+            maturity_low: "منخفض",
+            maturity_medium: "متوسط",
+            maturity_high: "مرتفع",
+
+            // Forms
+            code_opt: "الكود (اختياري)",
+            name: "الاسم",
+            weight_def: "الأولوية (تلقائي: 0)",
+            maturity_def: "مستوى التنفيذ (تلقائي: منخفض)",
+            desc_opt: "الوصف (اختياري)",
+
+            // Dashboard
+            criteria_performance: "أداء المعايير",
+            criterion_name: "اسم المعيار",
+            maturity_level: "مستوى التنفيذ",
+            view_details: "عرض التفاصيل",
+            HIGH: "مرتفع",
+            MEDIUM: "متوسط",
+            LOW: "منخفض",
+            high: "مرتفع",
+            medium: "متوسط",
+            low: "منخفض",
+
+            // Standards Page
+            standards_title: "المعايير",
+            add_standard: "إضافة معيار",
+            edit_standard: "تعديل معيار",
+            add_another_standard: "إضافة معيار آخر",
+
+            // Capabilities Page
+            capabilities_title: "القدرات",
+            add_capability: "إضافة قدرة",
+            edit_capability: "تعديل قدرة",
+            add_another_capability: "إضافة قدرة أخرى",
+            standard_label: "المعيار",
+
+            // Standard Card
+            edit: "تعديل",
+            activate_standard: "تنشيط المعيار",
+            deactivate_standard: "تعطيل المعيار",
+            delete_forever: "حذف نهائي",
+            capabilities_count: "القدرات",
+            indicators_count: "المؤشرات",
+            priority: "الأولوية",
+            maturity: "التنفيذ",
+            undefined: "غير محدد",
+
+            // Standard Grid
+            no_standards_to_display: "لا توجد معايير للعرض حالياً.",
+
+            // Criterion Modal
+            criterion_details: "تفاصيل المعيار",
+            loading_details: "جاري تحميل التفاصيل...",
+            error_loading_details: "فشل في تحميل بيانات المعيار. يرجى المحاولة لاحقاً.",
+            no_description: "لا يوجد وصف متاح لهذا المعيار.",
+
+            // Capabilities Page
+            capability_one: "قدرة واحدة",
+            capability_two: "قدرتان",
+            capability_many: "{{count}} قدرات",
+            capability_other: "{{count}} قدرة",
+            no_capabilities_display: "لا توجد قدرات لمعايير نشطة للعرض حالياً.",
+            activate_capability: "تنشيط القدرة",
+            deactivate_capability: "تعطيل القدرة",
+
+            // Validations
+            will_generate_code_automatically: "سيتم انشاء الكود تلقائياً",
+            code_format_error: "يجب أن يكون الكود بالصيغة CAP-0001",
+            code_already_exists: "هذا الكود مستخدم مسبقاً",
+            code_verified: "تم التحقق من الكود",
+            name_required: "عذراً، يجب إدخال اسم القدرة",
+            name_alphanumeric_error: "يجب أن يحتوي الاسم على حروف أو أرقام فقط",
+            name_already_exists: "هذا الاسم مستخدم مسبقا",
+            name_verified: "تم التحقق من الاسم",
+            standard_required: "عذراً، يجب اختيار معيار",
+            standard_verified: "تم التحقق من المعيار",
+            weight_default_msg: "سيتم حفظ الأولوية كـ '0' تلقائياً",
+            weight_verified: "تم التحقق من الأولوية",
+            maturity_default_msg: "سيتم حفظ المستوى كـ 'منخفض' تلقائياً",
+            maturity_verified: "تم التحقق من مستوى النضج",
+
+            crit_code_format_error: "يجب أن يكون الكود بالصيغة CRIT-0001",
+            crit_name_required: "عذراً، يجب إدخال اسم المعيار",
+            crit_name_exists: "هذا الاسم مستخدم مسبقا في معيار آخر",
+            crit_weight_default_msg: "سيتم حفظ الأولوية كـ '0' تلقائياً",
+            crit_weight_verified: "تم التحقق من الأولوية",
+            crit_maturity_default_msg: "سيتم حفظ المستوى كـ 'منخفض' تلقائياً",
+            crit_maturity_verified: "تم التحقق من مستوى النضج",
+
+            // Measurements Page
+            measurements_title: "القياسات",
+            add_measurement: "إضافة قياس",
+            edit_measurement: "تعديل قياس",
+            no_active_measurements: "لا توجد قياسات نشطة",
+            loading_your_data: "جاري تحميل بياناتك...",
+            save_measurement: "حفظ القياس",
+            measurement_name: "اسم القياس",
+            measurement_type: "نوع القياس",
+            status_active: "نشط",
+            status_inactive: "غير نشط",
+            activate_measurement: "تنشيط",
+            deactivate_measurement: "تعطيل",
+            delete_measurement: "حذف",
+            measurement_name_required: "عذراً، يجب إدخال اسم القياس",
+            measurement_type_required: "عذراً، يجب إدخال نوع القياس",
+            measurement_status_required: "عذراً، يجب إدخال حالة القياس",
+
+            // Settings Page
+            dark_mode: "المظهر الداكن",
+            language: "اللغة",
+        },
+    },
+};
+
+i18n.use(LanguageDetector)
+    .use(initReactI18next)
+    .init({
+        resources,
+        fallbackLng: "en",
+        interpolation: {
+            escapeValue: false,
+        },
+        detection: {
+            order: ["localStorage", "navigator"],
+            caches: ["localStorage"],
+        },
+    });
+
+export default i18n;

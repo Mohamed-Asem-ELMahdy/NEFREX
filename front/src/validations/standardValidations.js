@@ -1,18 +1,18 @@
 import { standardService } from "../services/standardService";
 
 //to validate code
-export const validateCode = async (value, isFinal, editingItemCode) => {
+export const validateCode = async (_, value, isFinal, editingItemCode) => {
     const trimmed = value.trim();
     if (!trimmed) {
         return {
             isValid: true,
             state: isFinal ? "success" : "default",
-            msg: isFinal ? "سيتم انشاء الكود تلقائياً" : "",
+            msg: isFinal ? _("will_generate_code_automatically") : "",
         };
     }
 
     if (!/^CRIT-(?!0000)\d{4}$/.test(trimmed)) {
-        return { isValid: false, state: "error", msg: "يجب أن يكون الكود بالصيغة CRIT-0001" };
+        return { isValid: false, state: "error", msg: _("crit_code_format_error") };
     }
 
     if (editingItemCode && trimmed === editingItemCode) {
@@ -21,14 +21,14 @@ export const validateCode = async (value, isFinal, editingItemCode) => {
 
     const existing = await standardService.getByCode(trimmed);
     if (existing.success) {
-        return { isValid: false, state: "error", msg: "هذا الكود مستخدم مسبقاً" };
+        return { isValid: false, state: "error", msg: _("code_already_exists") };
     }
 
-    return { isValid: true, state: "success", msg: "تم التحقق من الكود" };
+    return { isValid: true, state: "success", msg: _("code_verified") };
 };
 
 //to validate name
-export const validateName = (value, isFinal, editingItemName, nameLookup) => {
+export const validateName = (_, value, isFinal, editingItemName, nameLookup) => {
     const trimmed = value.trim().toLowerCase();
     const alphanumeric = /^[\u0600-\u06FFa-zA-Z0-9\u0660-\u0669\s]+$/;
 
@@ -36,7 +36,7 @@ export const validateName = (value, isFinal, editingItemName, nameLookup) => {
         return {
             isValid: false,
             state: isFinal ? "error" : "default",
-            msg: isFinal ? "عذراً، يجب إدخال اسم المعيار" : "",
+            msg: isFinal ? _("crit_name_required") : "",
         };
     }
 
@@ -44,41 +44,41 @@ export const validateName = (value, isFinal, editingItemName, nameLookup) => {
         return {
             isValid: false,
             state: "warning",
-            msg: "يجب أن يحتوي الاسم على حروف أو أرقام فقط",
+            msg: _("name_alphanumeric_error"),
         };
     }
 
     if (nameLookup.has(trimmed) && trimmed !== editingItemName?.trim().toLowerCase()) {
-        return { isValid: false, state: "error", msg: "هذا الاسم مستخدم مسبقا في معيار آخر" };
+        return { isValid: false, state: "error", msg: _("crit_name_exists") };
     }
 
-    return { isValid: true, state: "success", msg: "تم التحقق من الاسم" };
+    return { isValid: true, state: "success", msg: _("name_verified") };
 };
 
 //to validate weight
-export const validateWeight = (value, isFinal) => {
+export const validateWeight = (_, value, isFinal) => {
     if (!value) {
         return {
             isValid: true,
             state: isFinal ? "success" : "default",
-            msg: isFinal ? "سيتم حفظ الأهمية كـ '0' تلقائياً" : "",
+            msg: isFinal ? _("weight_default_msg") : "",
         };
     }
 
-    return { isValid: true, state: "success", msg: "تم التحقق من الأهمية" };
+    return { isValid: true, state: "success", msg: _("weight_verified") };
 };
 
 //to validate maturity_level
-export const validateMaturity = (value, isFinal) => {
+export const validateMaturity = (_, value, isFinal) => {
     if (!value) {
         return {
             isValid: true,
             state: isFinal ? "success" : "default",
-            msg: isFinal ? "سيتم حفظ المستوى كـ 'منخفض' تلقائياً" : "",
+            msg: isFinal ? _("maturity_default_msg") : "",
         };
     }
 
-    return { isValid: true, state: "success", msg: "تم التحقق من مستوى التنفيذ" };
+    return { isValid: true, state: "success", msg: _("maturity_verified") };
 };
 
 //to validate description-

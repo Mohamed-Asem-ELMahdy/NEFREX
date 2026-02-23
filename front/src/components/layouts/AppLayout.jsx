@@ -1,5 +1,6 @@
 import React from "react";
 import { LayoutProvider, useLayout } from "../../context/LayoutContext";
+import { useTranslation } from "react-i18next";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import { Home } from "lucide-react";
@@ -13,6 +14,7 @@ function cn(...inputs) {
 // Inner component to consume the context
 const LayoutContent = ({ children }) => {
     const { collapsed, isMobile } = useLayout();
+    const { t: _ } = useTranslation();
 
     return (
         <div className="min-h-screen flex bg-brand-bg text-brand-text-main font-sans selection:bg-brand-accent/20">
@@ -31,7 +33,7 @@ const LayoutContent = ({ children }) => {
                         // Default placeholder if no child content
                         <div className="bg-white rounded-2xl border border-brand-border shadow-sm h-full min-h-[500px] flex flex-col items-center justify-center text-slate-400">
                             <Home size={64} className="mb-4 opacity-20" />
-                            <p>محتوى الصفحة الرئيسية</p>
+                            <p>{_("home_content")}</p>
                         </div>
                     )}
                 </main>

@@ -4,9 +4,9 @@ import { XCircle, Info, CircleAlert, CheckCircle, TriangleAlert } from "lucide-r
 // 1. CONSTANTS & CONFIG (Static - Move outside component)
 const ICONS = { default: Info, error: CircleAlert, success: CheckCircle, warning: TriangleAlert };
 const SIZES = {
-    l: "h-[100px] text-[13px] px-1 py-1.5 pr-8",
-    m: "h-[80px]  text-[13px] px-1 py-1.5 pr-8",
-    s: "h-[60px]  text-[12px] px-1 py-1.5 pr-8",
+    l: "h-[100px] text-[13px] px-2 py-2 pe-8",
+    m: "h-[80px]  text-[13px] px-2 py-2 pe-8",
+    s: "h-[60px]  text-[12px] px-2 py-2 pe-8",
 };
 const SHAPES = { rectangle: "rounded", circle: "rounded-[20px]" };
 const STATES = {
@@ -72,7 +72,7 @@ export default function TextAreaInput({
                 {!disabled && value && (
                     <XCircle
                         className={`
-                            absolute right-2 top-3 w-4 h-4 cursor-pointer text-slate-500 hover:text-slate-700 outline-none
+                            absolute end-2 top-3 w-4 h-4 cursor-pointer text-slate-500 hover:text-slate-700 outline-none
                             opacity-0 pointer-events-none group-hover:opacity-100 group-focus-within:opacity-100 group-hover:pointer-events-auto
                             transition-opacity duration-200
                         `}

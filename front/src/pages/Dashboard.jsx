@@ -1,10 +1,12 @@
 import React from "react";
 import { Users, TrendingUp, CheckCircle, AlertCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import StatCard from "../components/domain/StatCard";
 import CriteriaGrid from "../components/domain/CriteriaGrid";
 import ActivityLog from "../components/domain/ActivityLog";
 
 export default function Dashboard() {
+    const { t: _ } = useTranslation();
     return (
         <div className="space-y-6">
             {/* 1. Stats Cards (Row 1) */}
@@ -48,7 +50,9 @@ export default function Dashboard() {
             {/* 2. Criterion Scorecards (Row 2) */}
             <section>
                 <div className="space-y-6">
-                    <h2 className="text-2xl font-bold text-slate-800">أداء المعايير</h2>
+                    <h2 className="text-2xl font-bold text-slate-800">
+                        {_("criteria_performance")}
+                    </h2>
 
                     {/* The grid handles the data fetching and mapping internally */}
                     <CriteriaGrid />

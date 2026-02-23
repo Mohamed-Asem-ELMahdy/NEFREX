@@ -1,15 +1,8 @@
+import { useTranslation } from "react-i18next";
 import { useState, useMemo } from "react";
 import CapabilityCard from "./CapabilityCard";
 import Button from "../ui/Button";
 import { Loader2, AlertCircle, ChevronDown, Plus } from "lucide-react";
-
-// 1. CONSTANTS & CONFIG (Static - Move outside component)
-const getCountText = (count) => {
-    if (count === 1) return "قدرة واحدة";
-    if (count === 2) return "قدرتان";
-    if (count < 11) return `${count} قدرات`;
-    return `${count} قدرة`;
-};
 
 export default function CapabilityGrid({
     data,
@@ -21,6 +14,16 @@ export default function CapabilityGrid({
     onAddLocal,
     onDelete,
 }) {
+    // 1. CONSTANTS & CONFIG (Static - Move outside component)
+    const { t: _, i18n } = useTranslation();
+    const currentLanguage = i18n.language;
+    const getCountText = (count) => {
+        if (count === 1) return _("capability_one");
+        if (count === 2) return _("capability_two");
+        if (count < 11) return _("capability_many", { count });
+        return _("capability_other", { count });
+    };
+
     // 2. STATES & REFS
     const [collapsedSections, setCollapsedSections] = useState({});
 
@@ -48,12 +51,12 @@ export default function CapabilityGrid({
         }
 
         const result = Object.keys(groups)
-            .sort((a, b) => a.localeCompare(b, "ar"))
+            .sort((a, b) => a.localeCompare(b, currentLanguage))
             .map((name) => {
                 const group = groups[name];
                 const sortedItems = [...group.items].sort((a, b) => {
                     if (b.weight !== a.weight) return b.weight - a.weight;
-                    return a.name.localeCompare(b.name, "ar");
+                    return a.name.localeCompare(b.name, currentLanguage);
                 });
                 return {
                     name: group.name,
@@ -65,7 +68,7 @@ export default function CapabilityGrid({
         //console.log("Grouped Data Updated:", result);
 
         return result;
-    }, [data, activeStandards]);
+    }, [data, activeStandards, currentLanguage]);
 
     // 4. HANDLERS
     const handleToggleSection = (name) => {
@@ -77,7 +80,7 @@ export default function CapabilityGrid({
         return (
             <div className="flex flex-col justify-center items-center h-64 text-slate-400 gap-3">
                 <Loader2 className="animate-spin text-primary-500" size={32} />
-                <p className="text-sm font-medium">جاري تحميل البيانات...</p>
+                <p className="text-sm font-medium">{_("loading_data")}</p>
             </div>
         );
 
@@ -99,9 +102,7 @@ export default function CapabilityGrid({
     // Success State but no data to show
     if (!loading && groupedData.length === 0) {
         return (
-            <div className="text-center py-20 text-gray-400">
-                لا توجد قدرات لمعايير نشطة للعرض حالياً.
-            </div>
+            <div className="text-center py-20 text-gray-400">{_("no_capabilities_display")}</div>
         );
     }
 

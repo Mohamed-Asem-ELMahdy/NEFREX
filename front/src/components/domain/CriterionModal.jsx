@@ -1,5 +1,6 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { X, Edit, Loader2, AlertCircle } from "lucide-react";
 import Button from "../ui/Button";
 
@@ -11,6 +12,7 @@ const fetchCriterionDetails = async ({ queryKey }) => {
 };
 
 export default function CriterionModal({ code, onClose, onEdit }) {
+    const { t: _ } = useTranslation();
     const { data, isLoading, isError } = useQuery({
         queryKey: ["criterion", code],
         queryFn: fetchCriterionDetails,
@@ -25,7 +27,7 @@ export default function CriterionModal({ code, onClose, onEdit }) {
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
                     <h2 className="text-lg font-bold text-slate-800">
-                        تفاصيل المعيار{" "}
+                        {_("criterion_details")}{" "}
                         <span className="text-brand-accent mx-2 text-sm bg-blue-50 px-2 py-1 rounded border border-blue-100">
                             {code}
                         </span>
@@ -43,14 +45,14 @@ export default function CriterionModal({ code, onClose, onEdit }) {
                     {isLoading && (
                         <div className="flex flex-col items-center justify-center py-12 text-slate-400 gap-3">
                             <Loader2 className="animate-spin" size={32} />
-                            <p>جاري تحميل التفاصيل...</p>
+                            <p>{_("loading_details")}</p>
                         </div>
                     )}
 
                     {isError && (
                         <div className="bg-red-50 text-red-600 p-4 rounded-lg flex items-center gap-3">
                             <AlertCircle size={24} />
-                            <p>فشل في تحميل بيانات المعيار. يرجى المحاولة لاحقاً.</p>
+                            <p>{_("error_loading_details")}</p>
                         </div>
                     )}
 
@@ -59,13 +61,13 @@ export default function CriterionModal({ code, onClose, onEdit }) {
                             {/* Top Section: Name & Description */}
                             <div>
                                 <label className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 block">
-                                    اسم المعيار
+                                    {_("criterion_name")}
                                 </label>
                                 <h3 className="text-xl font-bold text-slate-800 mb-3">
                                     {data.name}
                                 </h3>
                                 <p className="text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-md border border-slate-100 text-sm break-words">
-                                    {data.description || "لا يوجد وصف متاح لهذا المعيار."}
+                                    {data.description || _("no_description")}
                                 </p>
                             </div>
 
@@ -73,7 +75,7 @@ export default function CriterionModal({ code, onClose, onEdit }) {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="border border-slate-100 rounded-md p-4">
                                     <span className="text-slate-500 text-sm block mb-1">
-                                        الوزن النسبي
+                                        {_("priority")}
                                     </span>
                                     <span className="font-bold text-slate-800 text-lg">
                                         {data.weight || 0}
@@ -81,7 +83,7 @@ export default function CriterionModal({ code, onClose, onEdit }) {
                                 </div>
                                 <div className="border border-slate-100 rounded-md p-4">
                                     <span className="text-slate-500 text-sm block mb-1">
-                                        مستوى النضج
+                                        {_("maturity_level")}
                                     </span>
                                     <span
                                         className={`font-bold px-2 py-0.5 rounded text-sm inline-block 
@@ -94,10 +96,10 @@ export default function CriterionModal({ code, onClose, onEdit }) {
                                         }`}
                                     >
                                         {data.maturity_level === "HIGH"
-                                            ? "عالي"
+                                            ? _("HIGH")
                                             : data.maturity_level === "MEDIUM"
-                                              ? "متوسط"
-                                              : "منخفض"}
+                                              ? _("MEDIUM")
+                                              : _("LOW")}
                                     </span>
                                 </div>
                             </div>
@@ -108,7 +110,7 @@ export default function CriterionModal({ code, onClose, onEdit }) {
                 {/* Footer (Actions) */}
                 <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-3">
                     <Button variant="secondary" size="md" shape="radius" onClick={onClose}>
-                        إغلاق
+                        {_("close")}
                     </Button>
 
                     <Button
@@ -118,7 +120,7 @@ export default function CriterionModal({ code, onClose, onEdit }) {
                         shape="radius"
                         icon={Edit}
                     >
-                        تعديل
+                        {_("edit")}
                     </Button>
                 </div>
             </div>

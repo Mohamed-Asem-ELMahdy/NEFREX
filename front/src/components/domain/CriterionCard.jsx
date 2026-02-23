@@ -1,16 +1,18 @@
 import Button from "../ui/Button";
-import { MoveLeft } from "lucide-react";
+import { MoveLeft, MoveRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
-const getMaturity = (x) => {
-    switch (x) {
-        case "HIGH":
-            return "عالي";
-        case "MEDIUM":
-            return "متوسط";
-        default:
-            return "منخفض";
-    }
-};
+// const getMaturity = (x) => {
+//   const { t: _ } = useTranslation();
+//     switch (x) {
+//         case "HIGH":
+// return _("high");
+//         case "MEDIUM":
+// return _("medium");
+//         default:
+// return _("low");
+//     }
+// };
 
 export default function CriterionCard({
     code = "CRIT-0000",
@@ -22,6 +24,7 @@ export default function CriterionCard({
     onView,
 }) {
     // const trendStyle = getTrendStyles(trend);
+    const { t: _, i18n } = useTranslation();
 
     return (
         <div className="bg-white rounded-md p-5 shadow-sm border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full">
@@ -51,7 +54,7 @@ export default function CriterionCard({
 
                 <div className="bg-slate-50/80 border border-slate-100 rounded-md py-3 px-4 mb-6 w-full transition-colors group-hover:bg-blue-50/30 group-hover:border-blue-100">
                     <div className="flex items-center justify-between text-sm">
-                        <span className="text-slate-500 font-medium">مستوى النضج</span>
+                        <span className="text-slate-500 font-medium">{_("maturity_level")}</span>
                         <span
                             className={`font-bold px-3 py-0.5 rounded-s shadow-sm border border-slate-100 ${
                                 maturity_level === "HIGH"
@@ -61,7 +64,7 @@ export default function CriterionCard({
                                       : "bg-red-50 text-red-600"
                             }`}
                         >
-                            {getMaturity(maturity_level)}
+                            {_(maturity_level)}
                         </span>
                     </div>
                 </div>
@@ -72,11 +75,11 @@ export default function CriterionCard({
                 variant="primary"
                 size="md"
                 shape="radius"
-                icon={MoveLeft}
+                icon={i18n.language === "en" ? MoveRight : MoveLeft}
                 icon_pos="right"
                 onClick={onView}
             >
-                عرض التفاصيل
+                {_("view_details")}
             </Button>
         </div>
     );

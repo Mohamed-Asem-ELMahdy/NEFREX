@@ -1,5 +1,6 @@
 // Libraries
 import { useState, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 
 // Validations & Hooks
@@ -18,11 +19,6 @@ import TextAreaInput from "../components/ui/TextAreaInput";
 import CapabilityGrid from "../components/domain/CapabilityGrid";
 
 // --- 1. CONFIG & CONSTANTS ---
-const maturityMap = [
-    { label: "منخفض", value: "LOW" },
-    { label: "متوسط", value: "MEDIUM" },
-    { label: "مرتفع", value: "HIGH" },
-];
 const initialForm = {
     code: "",
     name: "",
@@ -43,6 +39,7 @@ const initialFeedback = {
 
 export default function Capabilities() {
     // --- 2. State Management ---
+    const { t: _ } = useTranslation();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isStandardLocked, setIsStandardLocked] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
@@ -51,6 +48,11 @@ export default function Capabilities() {
     const [exitDirection, setExitDirection] = useState("bottom");
 
     // --- 3. Data & Mutations ---
+    const maturityMap = [
+        { label: _("maturity_low"), value: "LOW" },
+        { label: _("maturity_medium"), value: "MEDIUM" },
+        { label: _("maturity_high"), value: "HIGH" },
+    ];
     const { data: standards = [], isLoading: isStandardsLoading } = useStandards();
     const { data: capabilities = [], isLoading: isCapabilitiesLoading, error } = useCapabilities();
     const { createMutation, updateMutation, toggleStatusMutation } = useCapabilityMutations(); //, deleteMutation
@@ -269,7 +271,7 @@ export default function Capabilities() {
                 <section className="flex justify-between items-center">
                     <div>
                         <Text align="right" variant="title1" weight="bold">
-                            القدرات
+                            {_("capabilities_title")}
                         </Text>
                     </div>
                     <Button
@@ -281,7 +283,7 @@ export default function Capabilities() {
                         className="transition-transform hover:-translate-y-1"
                         onClick={() => handleAddModal()}
                     >
-                        إضافة قدرة
+                        {_("add_capability")}
                     </Button>
                 </section>
                 <section className="w-full">
@@ -308,7 +310,7 @@ export default function Capabilities() {
                 >
                     <div className="p-8 pb-4">
                         <Text align="right" variant="title1" weight="bold">
-                            {editingItem ? "تعديل قدرة" : "إضافة قدرة"}
+                            {editingItem ? _("edit_capability") : _("add_capability")}
                         </Text>
                     </div>
 
@@ -320,7 +322,7 @@ export default function Capabilities() {
                             <TextInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder="الكود (اختياري)"
+                                placeholder={_("code_opt")}
                                 maxLength={8}
                                 value={formData.code}
                                 state={formFeedback.code.state}
@@ -332,7 +334,7 @@ export default function Capabilities() {
                             <TextInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder="الإسم"
+                                placeholder={_("name")}
                                 maxLength={20}
                                 value={formData.name}
                                 state={formFeedback.name.state}
@@ -344,8 +346,8 @@ export default function Capabilities() {
                             <SelectInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                searchText="بحث..."
-                                selectText="المعيار"
+                                searchText={_("search")}
+                                selectText={_("standard_label")}
                                 value={formData.standard}
                                 state={formFeedback.standard.state}
                                 message={formFeedback.standard.msg}
@@ -358,7 +360,7 @@ export default function Capabilities() {
                             <NumberInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder="الأهمية (تلقائي: 0)"
+                                placeholder={_("weight_def")}
                                 step={0.05}
                                 max={1.0}
                                 min={0.0}
@@ -372,8 +374,8 @@ export default function Capabilities() {
                             <SelectInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                searchText="بحث..."
-                                selectText="مستوى التنفيذ (تلقائي: منخفض)"
+                                searchText={_("search")}
+                                selectText={_("maturity_def")}
                                 value={formData.maturity}
                                 state={formFeedback.maturity.state}
                                 message={formFeedback.maturity.msg}
@@ -385,7 +387,7 @@ export default function Capabilities() {
                             <TextAreaInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder="الوصف (اختياري)"
+                                placeholder={_("desc_opt")}
                                 maxLength={50}
                                 value={formData.desc}
                                 state={formFeedback.desc.state}
@@ -401,7 +403,7 @@ export default function Capabilities() {
                                 selected={formData.active}
                                 onClick={() => handleChange("active", !formData.active)}
                             >
-                                {formData.active ? "نشط" : "غير نشط"}
+                                {formData.active ? _("active") : _("inactive")}
                             </Checkbox>
                         </div>
                     </form>
@@ -417,7 +419,7 @@ export default function Capabilities() {
                                 className="flex-1"
                                 disabled={isSaving}
                             >
-                                {isSaving ? "جاري الحفظ..." : "حفظ"}
+                                {isSaving ? _("saving") : _("save")}
                             </Button>
 
                             {!editingItem && (
@@ -430,7 +432,7 @@ export default function Capabilities() {
                                     className="flex-1 whitespace-nowrap"
                                     disabled={isSaving}
                                 >
-                                    {isSaving ? "جاري الحفظ..." : "حفظ وإضافة آخر"}
+                                    {isSaving ? _("saving") : _("save_add_another")}
                                 </Button>
                             )}
 
@@ -442,7 +444,7 @@ export default function Capabilities() {
                                 shape="radius"
                                 className="flex-1"
                             >
-                                إلغاء
+                                {_("cancel")}
                             </Button>
                         </div>
                     </div>

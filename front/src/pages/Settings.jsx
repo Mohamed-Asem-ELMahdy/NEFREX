@@ -5,23 +5,18 @@ import { useState } from "react";
 import Text from "../components/ui/Text";
 import Switch from "../components/ui/Switch";
 import MenuButton from "@/components/ui/MenuButton";
+import LanguageSwitcher from "@/components/domain/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 
 // --- 1. CONFIG & CONSTANTS ---
-const languages = [
-    { label: "العربية", value: "ar" },
-    { label: "English", value: "en" },
-];
 
 export default function Settings() {
+    const { t: _ } = useTranslation();
     // --- 2. State Management ---
     const [isDark, setIsDark] = useState(() =>
         typeof document !== "undefined"
             ? document.documentElement.classList.contains("dark")
             : false
-    );
-
-    const [language, setLanguage] = useState(() =>
-        typeof document !== "undefined" ? document.documentElement.lang || "ar" : "ar"
     );
 
     // --- 3. Handlers ---
@@ -40,25 +35,13 @@ export default function Settings() {
         });
     }
 
-    const handleToggleLanguage = (newLang) => {
-        setLanguage(newLang);
-        const dir = newLang === "ar" ? "rtl" : "ltr";
-
-        // Update DOM
-        document.documentElement.dir = dir;
-        document.documentElement.lang = newLang;
-
-        // Persist for the NEXT reload (index.html will pick this up)
-        localStorage.setItem("lang", newLang);
-    };
-
     return (
         <div>
             <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-8 transition-all duration-300">
                 <section className="flex justify-between items-center">
                     <div>
                         <Text align="right" variant="title1" weight="bold">
-                            الإعدادات
+                            {_("settings")}
                         </Text>
                     </div>
                 </section>
@@ -70,23 +53,15 @@ export default function Settings() {
                         selected={isDark}
                         onClick={handleToggleMode}
                     >
-                        المظهر الداكن :
+                        {_("dark_mode")}:
                     </Switch>
                     <br />
                 </section>
                 <section className="flex items-center gap-3">
                     <Text variant="title3" weight="regular" className="whitespace-nowrap">
-                        اللغة :
+                        {_("language")}:
                     </Text>
-                    <MenuButton
-                        variant="primary"
-                        size="s"
-                        shape="circle"
-                        options={languages}
-                        label={language === "ar" ? "العربية" : "English"}
-                        value={language}
-                        onClick={(e) => handleToggleLanguage(e.target.value)}
-                    />
+                    <LanguageSwitcher />
                 </section>
             </div>
         </div>

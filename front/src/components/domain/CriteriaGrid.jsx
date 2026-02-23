@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import CriterionCard from "./CriterionCard";
 import CriterionModal from "./CriterionModal";
 import { Loader2, AlertCircle } from "lucide-react";
@@ -13,6 +14,7 @@ const fetchCriteria = async () => {
 export default function CriteriaGrid() {
     const [selectedCode, setSelectedCode] = useState(null);
 
+    const { t: _ } = useTranslation();
     const {
         data: criteria,
         isLoading,
@@ -33,7 +35,7 @@ export default function CriteriaGrid() {
         return (
             <div className="flex flex-col justify-center items-center h-64 text-slate-400 gap-3">
                 <Loader2 className="animate-spin text-brand-accent" size={32} />
-                <p className="text-sm font-medium">جاري تحميل البيانات...</p>
+                <p className="text-sm font-medium">{_("loading_data")}</p>
             </div>
         );
     }
@@ -42,12 +44,12 @@ export default function CriteriaGrid() {
         return (
             <div className="flex flex-col items-center justify-center h-64 text-red-500 bg-red-50/50 rounded-2xl border border-red-100">
                 <AlertCircle size={32} className="mb-2" />
-                <p>{error}</p>
+                <p>{_("error_loading")}</p>
                 <button
                     onClick={() => window.location.reload()}
                     className="mt-4 text-sm underline hover:text-red-700"
                 >
-                    إعادة المحاولة
+                    {_("retry")}
                 </button>
             </div>
         );

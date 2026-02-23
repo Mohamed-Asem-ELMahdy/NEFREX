@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import {
     ChartLine,
     Layers,
@@ -29,11 +30,6 @@ const getStyles = () => {
         maturityHigh: `${base} text-lime-500    `,
     };
 };
-const maturityMap = {
-    LOW: "منخفض",
-    MEDIUM: "متوسط",
-    HIGH: "مرتفع",
-};
 
 export default function StandardCard({
     name = "رؤية مصر 2030",
@@ -54,7 +50,10 @@ export default function StandardCard({
     const menuRef = useRef(null);
 
     // 3. DERIVED ASSETS
-    const professionalLevel = maturityMap[maturity_level?.toUpperCase()] || "غير محدد";
+    const { t: _ } = useTranslation();
+    const professionalLevel = _(`maturity_${maturity_level?.toLowerCase()}`, {
+        defaultValue: _("undefined"),
+    });
     const styles = getStyles();
 
     const StatusToggleIcon = isActive ? PowerOff : Power;
@@ -132,7 +131,7 @@ export default function StandardCard({
                                 className="w-full flex items-center gap-2 px-4 py-2.5 text-xs text-gray-700 hover:bg-gray-300/50 transition-colors"
                             >
                                 <Pencil size={14} className="text-blue-500" />
-                                <span>تعديل</span>
+                                <span>{_("edit")}</span>
                             </button>
 
                             {/* Dynamic Toggle Button */}
@@ -144,7 +143,9 @@ export default function StandardCard({
                                 className="w-full flex items-center gap-2 px-4 py-2.5 text-xs text-gray-700 hover:bg-gray-300/50 transition-colors"
                             >
                                 <StatusToggleIcon size={14} className={statusToggleColor} />
-                                <span>{isActive ? "تعطيل" : "تنشيط"}</span>
+                                <span>
+                                    {isActive ? _("deactivate_standard") : _("activate_standard")}
+                                </span>
                             </button>
 
                             <div className="h-[1px] bg-gray-200 my-1"></div>
@@ -157,7 +158,7 @@ export default function StandardCard({
                                 className="w-full flex items-center gap-2 px-4 py-2.5 text-xs text-red-500 hover:bg-red-200/50 transition-colors"
                             >
                                 <Trash2 size={14} className="text-red-500" />
-                                <span>حذف</span>
+                                <span>{_("delete")}</span>
                             </button>
                         </div>
                     )}
@@ -188,7 +189,7 @@ export default function StandardCard({
                     <span
                         className={`text-[11px] ${styles.capacityHover} flex items-center gap-1 whitespace-nowrap`}
                     >
-                        القدرات:{" "}
+                        {_("capabilities_count")}:{" "}
                         <strong className={`${styles.capacityHover}`}>
                             {number_of_capacities}
                         </strong>
@@ -200,7 +201,7 @@ export default function StandardCard({
                     <span
                         className={`text-[11px] ${styles.indicatorHover} flex items-center gap-1 whitespace-nowrap`}
                     >
-                        المؤشرات:{" "}
+                        {_("indicators_count")}:{" "}
                         <strong className={`${styles.indicatorHover}`}>
                             {number_of_indicators}
                         </strong>
@@ -212,7 +213,7 @@ export default function StandardCard({
                     <span
                         className={`text-[11px] ${weightStyle} flex items-center gap-1 whitespace-nowrap`}
                     >
-                        الأهمية: <strong className={`${weightStyle}`}>{weight}</strong>
+                        {_("priority")}: <strong className={`${weightStyle}`}>{weight}</strong>
                     </span>
                 </div>
 
@@ -224,7 +225,8 @@ export default function StandardCard({
                     <span
                         className={`text-[11px] ${maturityStyle} flex items-center gap-1 whitespace-nowrap`}
                     >
-                        التنفيذ: <strong className={`${maturityStyle}`}>{professionalLevel}</strong>
+                        {_("maturity")}:{" "}
+                        <strong className={`${maturityStyle}`}>{professionalLevel}</strong>
                     </span>
                 </div>
             </div>

@@ -11,9 +11,9 @@ import {
 // 1. CONSTANTS & CONFIG (Static - Move outside component)
 const ICONS = { default: Info, error: CircleAlert, success: CheckCircle, warning: TriangleAlert };
 const SIZES = {
-    l: "h-10     text-[13px] px-3 pr-8",
-    m: "h-[34px] text-[13px] px-3 pr-8",
-    s: "h-[25px] text-[12px] px-3 pr-8",
+    l: "h-10     text-[13px] px-3 pe-8",
+    m: "h-[34px] text-[13px] px-3 pe-8",
+    s: "h-[25px] text-[12px] px-3 pe-8",
 };
 const SHAPES = {
     rectangle: "rounded",
@@ -143,7 +143,7 @@ export default function NumberInput({
                     onChange={handleChange}
                 />
                 <div
-                    className={`absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-[2px] ${disabled ? "pointer-events-none" : ""}`}
+                    className={`absolute end-3 top-1/2 -translate-y-1/2 flex flex-col gap-[2px] ${disabled ? "pointer-events-none" : ""}`}
                 >
                     <ChevronUp
                         strokeWidth={3}

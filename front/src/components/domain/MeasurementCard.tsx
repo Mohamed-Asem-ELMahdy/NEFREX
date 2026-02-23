@@ -2,6 +2,7 @@ import { Measurement } from "@/types/Measurement";
 import { Pencil, Trash, Archive, PowerOff, Power, MoreVertical } from "lucide-react";
 import { useToggle } from "@/hooks/useToggle";
 import { MeasurementCommands } from "@/commands/measurementComands";
+import { useTranslation } from "react-i18next";
 const statusColors = {
     active: { dot: "bg-green-500", text: "text-green-700" },
     inactive: { dot: "bg-red-500", text: "text-red-700" },
@@ -17,25 +18,25 @@ const ACTION_BUTTONS = {
     edit: {
         icon: Pencil,
         variant: "secondary",
-        text: "Edit",
+        text: "edit",
         className: "text-blue-500",
     },
     deactivate: {
         icon: PowerOff,
         variant: "warning",
-        text: "Deactivate",
+        text: "deactivate_measurement",
         className: "text-red-500",
     },
     activate: {
         icon: Power,
         variant: "success",
-        text: "Activate",
+        text: "activate_measurement",
         className: "text-emerald-500",
     },
     delete: {
         icon: Trash,
         variant: "danger",
-        text: "Delete",
+        text: "delete_measurement",
         className: "text-red-500",
     },
     /*
@@ -61,6 +62,7 @@ const getStyles = () => {
 };
 
 export default function MeasurementCard({ measurement, onAction }: CardProps) {
+    const { t: _ } = useTranslation();
     const editMenu = useToggle();
     const getAvailableButtons = (status: string) => {
         if (status === "active") {
@@ -92,7 +94,11 @@ export default function MeasurementCard({ measurement, onAction }: CardProps) {
                     <span
                         className={`text-[10px] font-mono uppercase tracking-widest leading-none py-1 ${styles.codeHover}`}
                     >
-                        {measurement.status}
+                        {measurement.status === "active"
+                            ? _("status_active")
+                            : measurement.status === "inactive"
+                              ? _("status_inactive")
+                              : measurement.status}
                     </span>
                 </div>
                 {/* Left Side: Actions Menu */}
@@ -126,7 +132,7 @@ export default function MeasurementCard({ measurement, onAction }: CardProps) {
                                             size={14}
                                             className={buttonConfig.className}
                                         />
-                                        <span>{text}</span>
+                                        <span>{_(text)}</span>
                                     </button>
                                 );
                             })}

@@ -1,6 +1,6 @@
 import { Measurement } from "@/types/Measurement";
 
-export type Validator = (value: unknown) => string | null;
+export type Validator = (value: unknown, _?: (key: string) => string) => string | null;
 
 export interface FieldConfig {
     label: string;
@@ -10,31 +10,34 @@ export interface FieldConfig {
 export const measurementConfig: Record<keyof Omit<Measurement, "id">, FieldConfig> = {
     name: {
         label: "Name",
-        validate: (value) => {
-            return value ? null : "Name is required";
+        validate: (value, _) => {
+            return value ? null : _ ? _("measurement_name_required") : "Name is required";
         },
     },
     type: {
         label: "Type",
-        validate: (value) => {
-            return value ? null : "Type is required";
+        validate: (value, _) => {
+            return value ? null : _ ? _("measurement_type_required") : "Type is required";
         },
     },
     status: {
         label: "Status",
-        validate: (value) => {
-            return value ? null : "Status is required";
+        validate: (value, _) => {
+            return value ? null : _ ? _("measurement_status_required") : "Status is required";
         },
     },
 };
 
-export const validateMeasurementForm = (data: Partial<Measurement>) => {
+export const validateMeasurementForm = (
+    data: Partial<Measurement>,
+    _?: (key: string) => string
+) => {
     const errors: Record<string, string> = {};
     let isValid: boolean = true;
     (Object.keys(measurementConfig) as Array<keyof typeof measurementConfig>).forEach((key) => {
         const rule = measurementConfig[key];
         if (rule.validate) {
-            const error = rule.validate(data[key]);
+            const error = rule.validate(data[key], _);
             if (error) {
                 errors[key] = error;
                 isValid = false;

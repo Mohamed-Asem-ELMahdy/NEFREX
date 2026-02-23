@@ -6,6 +6,7 @@ import Text from "@/components/ui/Text";
 import OriginalSelectInput from "@/components/ui/SelectInput";
 import TextInput from "@/components/ui/TextInput";
 import { measurementConfig, validateMeasurementForm } from "@/validations/MeasurementValidator";
+import { useTranslation } from "react-i18next";
 interface ModalProbs {
     isOpen: boolean;
     onClose: () => void;
@@ -30,32 +31,34 @@ type SelectInputProps = Omit<React.ComponentProps<typeof OriginalSelectInput>, "
 
 const SelectInput = OriginalSelectInput as React.FC<SelectInputProps>;
 
-const statusOptions: SelectOption[] = [
-    { value: "active", label: "Active" },
-    { value: "inactive", label: "Inactive" },
-];
-
 const defaultState = { status: "active" as const };
 export default function MeasurementModal({ isOpen, onClose, onSave, initialData }: ModalProbs) {
+    const { t: _ } = useTranslation();
     const [formData, setFormData] = useState<Partial<Measurement>>(
         initialData ? initialData : (defaultState as Partial<Measurement>)
     );
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [isSaving, setIsSaving] = useState(false);
+
+    const statusOptions: SelectOption[] = [
+        { value: "active", label: _("status_active") },
+        { value: "inactive", label: _("status_inactive") },
+    ];
+
     // to handle data change in the form and validate its value
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
         const validator = measurementConfig[name as keyof typeof measurementConfig];
         if (validator) {
-            const error = validator.validate(value);
+            const error = validator.validate(value, _);
             setErrors((prev) => ({ ...prev, [name]: error || "" }));
         }
     };
     // to handle form submission
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const { isValid, errors: newErrors } = validateMeasurementForm(formData);
+        const { isValid, errors: newErrors } = validateMeasurementForm(formData, _);
         if (!isValid) {
             setErrors(newErrors);
             return;
@@ -95,10 +98,10 @@ export default function MeasurementModal({ isOpen, onClose, onSave, initialData 
                 className="absolute inset-0 bg-black/30 backdrop-blur-[2px] transition-opacity cursor-pointer"
                 onClick={onClose}
             />
-            <div className="min-h-[350px] relative bg-white rounded-3xl shadow-2xl w-full max-w-md transform transition-all animate-in zoom-in-95 duration-200 flex flex-col max-h-[85vh]">
+            <div className="min-h-[355px] relative bg-white rounded-3xl shadow-2xl w-full max-w-md transform transition-all animate-in zoom-in-95 duration-200 flex flex-col max-h-[85vh]">
                 <div className="flex items-center justify-between p-8 pb-4">
                     <Text align="right" variant="title1" weight="bold">
-                        {initialData ? "Edit Measurement" : "Add New Measurement"}
+                        {initialData ? _("edit_measurement") : _("add_measurement")}
                     </Text>
                     <button
                         onClick={onClose}
@@ -117,7 +120,7 @@ export default function MeasurementModal({ isOpen, onClose, onSave, initialData 
                                 e.target.name = "name";
                                 handleChange(e);
                             }}
-                            placeholder="Name"
+                            placeholder={_("measurement_name")}
                             onBlur={() => {}}
                             message={errors.name}
                         />
@@ -145,7 +148,7 @@ export default function MeasurementModal({ isOpen, onClose, onSave, initialData 
                                 e.target.name = "type";
                                 handleChange(e);
                             }}
-                            placeholder="Type"
+                            placeholder={_("measurement_type")}
                             onBlur={() => {}}
                             message={errors.type}
                         />
@@ -161,7 +164,7 @@ export default function MeasurementModal({ isOpen, onClose, onSave, initialData 
                         size="m"
                         shape="circle"
                     >
-                        Cancel
+                        {_("cancel")}
                     </Button>
                     <Button
                         type="submit"
@@ -172,7 +175,7 @@ export default function MeasurementModal({ isOpen, onClose, onSave, initialData 
                         size="m"
                         shape="circle"
                     >
-                        {isSaving ? "Saving..." : "Save Measurement"}
+                        {isSaving ? _("saving") : _("save_measurement")}
                     </Button>
                 </div>
             </div>

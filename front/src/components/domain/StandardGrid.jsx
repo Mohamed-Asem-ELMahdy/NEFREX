@@ -1,8 +1,10 @@
 import React from "react";
 import StandardCard from "./StandardCard";
+import { useTranslation } from "react-i18next";
 import { Loader2, AlertCircle } from "lucide-react";
 
 export default function StandardGrid({ data, loading, error, onEdit, onToggleStatus, onDelete }) {
+    const { t: _ } = useTranslation();
     // 1. DERIVED VALUES (Calculated every render)
     const standards = (data || []).sort((a, b) =>
         b.weight !== a.weight ? b.weight - a.weight : a.name.localeCompare(b.name, "ar")
@@ -13,7 +15,7 @@ export default function StandardGrid({ data, loading, error, onEdit, onToggleSta
         return (
             <div className="flex flex-col justify-center items-center h-64 text-slate-400 gap-3">
                 <Loader2 className="animate-spin text-primary-500" size={32} />
-                <p className="text-sm font-medium">جاري تحميل البيانات...</p>
+                <p className="text-sm font-medium">{_("loading_data")}</p>
             </div>
         );
 
@@ -22,12 +24,12 @@ export default function StandardGrid({ data, loading, error, onEdit, onToggleSta
         return (
             <div className="flex flex-col items-center justify-center h-64 text-red-500 bg-red-50/50 rounded-2xl border border-red-100">
                 <AlertCircle size={32} className="mb-2" />
-                <p>{error}</p>
+                <p>{_("error_loading")}</p>
                 <button
                     onClick={() => window.location.reload()}
                     className="mt-4 text-sm underline hover:text-red-700"
                 >
-                    إعادة المحاولة
+                    {_("retry")}
                 </button>
             </div>
         );
@@ -36,7 +38,7 @@ export default function StandardGrid({ data, loading, error, onEdit, onToggleSta
     if (!loading && standards.length === 0) {
         return (
             <div className="text-center py-20 text-gray-400 animate-in fade-in duration-500">
-                لا توجد معايير للعرض حالياً.
+                {_("no_standards_to_display")}
             </div>
         );
     }

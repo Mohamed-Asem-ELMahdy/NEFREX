@@ -3,9 +3,9 @@ import React from "react";
 // 1. CONSTANTS & CONFIG (Static - Move outside component)
 const BASE_CLASSES = "font-sans tracking-[0px] transition-colors duration-200 text-brand-text-main";
 const ALIGNS = {
-    left: "text-left",
+    left: "text-end",
     center: "text-center",
-    right: "text-right",
+    right: "text-start",
 };
 const VARIANTS = {
     "larg-title": "text-[26px] leading-[32px]",

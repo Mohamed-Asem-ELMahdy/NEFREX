@@ -7,15 +7,20 @@ import {
     Bell,
     ChevronDown,
     ChevronLeft,
+    ChevronRight,
     PanelLeftClose,
+    PanelRightClose,
     User,
 } from "lucide-react";
 import { useLayout } from "../../context/LayoutContext";
 import { useAuth } from "../../context/AuthContext"; // 1. Import Auth Hook
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "../domain/LanguageSwitcher";
 
 export default function Header() {
     const navigate = useNavigate();
     const { collapsed, setCollapsed, setShowMobileSidebar } = useLayout();
+    const { t: _, i18n } = useTranslation();
     const { user, logout } = useAuth(); // 2. Get user data
 
     return (
@@ -33,12 +38,22 @@ export default function Header() {
                     onClick={() => setCollapsed(!collapsed)}
                     className="hidden lg:flex p-2 text-slate-400 hover:text-brand-accent hover:bg-slate-100 rounded-lg transition-colors cursor-pointer outline-none"
                 >
-                    {collapsed ? <ChevronLeft size={20} /> : <PanelLeftClose size={20} />}
+                    {collapsed ? (
+                        i18n.language === "ar" ? (
+                            <ChevronLeft size={20} />
+                        ) : (
+                            <ChevronRight size={20} />
+                        )
+                    ) : i18n.language === "en" ? (
+                        <PanelLeftClose size={20} />
+                    ) : (
+                        <PanelRightClose size={20} />
+                    )}
                 </button>
 
-                <h1 className="text-lg font-bold text-brand-text-main hidden sm:block">
-                    لوحة التحكم
-                </h1>
+                {/* <h1 className="text-lg font-bold text-brand-text-main hidden sm:block">
+                    {_('dashboard')}
+                </h1> */}
             </div>
 
             {/* LEFT SIDE (End in RTL) */}
@@ -76,7 +91,7 @@ export default function Header() {
                     </button>
                 ) : (
                     // Fallback if no user is logged in
-                    <button className="text-sm font-medium text-brand-accent">تسجيل الدخول</button>
+                    <button className="text-sm font-medium text-brand-accent">{_("login")}</button>
                 )}
 
                 <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
@@ -84,7 +99,7 @@ export default function Header() {
                 {/* Action Icons */}
                 <div className="flex items-center gap-1">
                     <button
-                        title="التنبيهات"
+                        title={_("notifications")}
                         className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer"
                         onClick={() => navigate("/notifications")}
                     >
@@ -93,7 +108,7 @@ export default function Header() {
                     </button>
                     <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
                     <button
-                        title="الإعدادات"
+                        title={_("settings")}
                         className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
                         onClick={() => navigate("/settings")}
                     >
@@ -103,7 +118,7 @@ export default function Header() {
                     <button
                         onClick={logout} // 3. Wire up Logout
                         className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer"
-                        title="تسجيل الخروج"
+                        title={_("logout")}
                     >
                         <LogOut size={20} className="text-brand-danger" />
                     </button>

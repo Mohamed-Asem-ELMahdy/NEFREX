@@ -4,9 +4,9 @@ import { Info, CircleAlert, CheckCircle, TriangleAlert, Search } from "lucide-re
 // 1. CONSTANTS & CONFIG (Static - Move outside component)
 const ICONS = { default: Info, error: CircleAlert, success: CheckCircle, warning: TriangleAlert };
 const SIZES = {
-    l: "h-10     text-[13px] px-3 pr-8",
-    m: "h-[34px] text-[13px] px-3 pr-8",
-    s: "h-[25px] text-[12px] px-3 pr-8",
+    l: "h-10     text-[13px] px-3 pe-8",
+    m: "h-[34px] text-[13px] px-3 pe-8",
+    s: "h-[25px] text-[12px] px-3 pe-8",
 };
 const SHAPES = { rectangle: "rounded", circle: "rounded-full" };
 const STATES = {
@@ -150,7 +150,7 @@ export default function SearchInput({
 
                 <Search
                     className={`
-                        absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 cursor-pointer transition-transform duration-300
+                        absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 cursor-pointer transition-transform duration-300
                         ${open ? "rotate-90" : "rotate-0"}
                         ${iconColor}
                     `}

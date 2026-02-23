@@ -14,7 +14,6 @@ import Measurements from "@/pages/Measurements";
 import Standards from "./pages/Standards";
 import Capabilities from "./pages/Capabilities";
 import Settings from "./pages/Settings";
-
 export default function App() {
     return (
         <AuthProvider>

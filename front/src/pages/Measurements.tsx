@@ -16,8 +16,10 @@ import { useModal } from "@/hooks/useModal";
 import { sortMeasurements } from "@/utils/measurementsUtils";
 import { measurmentCommands, MeasurementCommands } from "@/commands/measurementComands";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function Measurements() {
+    const { t: _ } = useTranslation();
     const { measurements, isLoading, isError } = useMeasurements();
     const modal = useModal<Measurement>();
     const sortedMeasurements = sortMeasurements(measurements, "status");
@@ -75,7 +77,7 @@ export default function Measurements() {
     };
 
     if (isError) {
-        return <div className="p-10 text-red-500">Error loading data. </div>;
+        return <div className="p-10 text-red-500">{_("error_loading")}</div>;
     }
 
     return (
@@ -83,7 +85,7 @@ export default function Measurements() {
             <div className="flex flex-col">
                 <div className="flex items-center justify-between items-center mb-6">
                     <Text align="right" variant="title1" weight="bold">
-                        Measurements
+                        {_("measurements_title")}
                     </Text>
 
                     <Button
@@ -95,13 +97,13 @@ export default function Measurements() {
                         className="transition-transform hover:shadow-lg hover:-translate-y-1"
                         onClick={() => modal.openForCreate()}
                     >
-                        Add Measurement
+                        {_("add_measurement")}
                     </Button>
                 </div>
-                {isLoading && <p className="text-gray-500">Loading your data...</p>}
+                {isLoading && <p className="text-gray-500">{_("loading_your_data")}</p>}
 
                 {!isLoading && sortedMeasurements.length === 0 && (
-                    <p className="text-gray-500">No active measurements</p>
+                    <p className="text-gray-500">{_("no_active_measurements")}</p>
                 )}
 
                 {!isLoading && (
