@@ -1,31 +1,24 @@
 [tool.ruff]
-target-version = "py314"
+# Use 3.13 for stability until 3.14 is fully out of experimental status in Ruff
+target-version = "py313"
 line-length = 120
+# Ensure Ruff knows the base directory for imports
+src = ["backend"]
 exclude = [
     ".git",
     ".venv",
     "venv",
     "__pycache__",
-    "migrations",
+    "**/migrations/*.py", # Ignore all migration files specifically
 ]
 
 [tool.ruff.lint]
 select = [
-    "E",    # pycodestyle errors
-    "W",    # pycodestyle warnings
-    "F",    # Pyflakes
-    "I",    # isort
-    "B",    # flake8-bugbear
-    "C4",   # flake8-comprehensions
-    "UP",   # pyupgrade
-    "DJ",   # flake8-django
+    "E", "W", "F", "I", "B", "C4", "UP", "DJ", "T20" # Added T20 to catch 'print' statements
 ]
 ignore = [
-    "E501",   # line too long (handled by formatter)
+    "E501",
 ]
-
-[tool.ruff.lint.isort]
-known-first-party = ["core", "criteria"]
 
 [tool.ruff.format]
 quote-style = "single"

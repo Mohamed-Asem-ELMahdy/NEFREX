@@ -1,11 +1,10 @@
+from criteria.selectors.capability_selectors import capability_list, get_capability_by_code
+from criteria.serializers.capability_serializer import CapababilityOutputSerializer, CapabilityInputSerializer
+from criteria.service.capability_service import create_capability, delete_capability, update_capability
 from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
-from criteria.selectors.capability_selectors import capability_list, get_capability_by_code
-from criteria.serializers.capability_serializer import CapababilityOutputSerializer, CapabilityInputSerializer
-from criteria.service.capability_service import create_capability, delete_capability, update_capability
 
 
 class CapabilityListCreateAPI(APIView):
@@ -86,7 +85,7 @@ class CapabilityDetailAPI(APIView):
         if not capability:
             return Response({'detail': f'Capability {code} not found.'}, status=status.HTTP_404_NOT_FOUND)
 
-        serializer = CapabilityInputSerializer(data=request.data, partial=True)
+        serializer = CapabilityInputSerializer(instance=capability, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
 
         updated_cap = update_capability(instance=capability, data=serializer.validated_data)

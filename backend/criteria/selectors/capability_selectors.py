@@ -1,6 +1,5 @@
-from django.db.models import QuerySet
-
 from criteria.models.capability_model import Capability
+from django.db.models import QuerySet
 
 
 def capability_list() -> QuerySet[Capability]:
@@ -8,11 +7,11 @@ def capability_list() -> QuerySet[Capability]:
 
 
 def get_capability_by_id(capability_id: str) -> Capability | None:
-    return Capability.objects.filter(id=capability_id).first()
+    return Capability.objects.select_related('criterion').filter(id=capability_id).first()
 
 
 def get_capability_by_code(capability_code: str) -> Capability | None:
-    return Capability.objects.filter(code=capability_code).first()
+    return Capability.objects.select_related('criterion').filter(code=capability_code).first()
 
 
 def active_capability() -> QuerySet[Capability]:

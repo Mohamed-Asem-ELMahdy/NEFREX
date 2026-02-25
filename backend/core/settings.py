@@ -29,10 +29,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'criteria',
-    'corsheaders',
-    'kpis',
     'drf_spectacular',
+    'corsheaders',
+    'criteria',
+    'kpis',
+    'authentication',
 ]
 
 MIDDLEWARE = [
@@ -40,7 +41,6 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -132,6 +132,7 @@ SPECTACULAR_SETTINGS = {
     'TITLE': 'NEFREX API Documentaion',
     'DESCRIPTION': 'API documentation for Graduation Project',
     'VERSION': '0.0.1',
+    'SERVE_INCLUDE_SCHEMA': False,
 }
 
 

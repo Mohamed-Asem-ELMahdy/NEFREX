@@ -1,8 +1,7 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema, extend_schema_view
-from rest_framework import viewsets
-
 from kpis.selectors.measurement_unit_selectors import measurement_unit_list
 from kpis.serializers import MeasurementUnitSerializer
+from rest_framework import viewsets
 
 
 @extend_schema_view(

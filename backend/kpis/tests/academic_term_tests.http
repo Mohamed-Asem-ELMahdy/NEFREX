@@ -1,0 +1,610 @@
+### ============================================================
+###  NEFREX — Academic Terms Endpoint Tests
+###  Base URL : http://localhost:8000/api/kpis/
+###  Endpoints:
+###    GET/POST   academic-terms/
+###    GET/PATCH/DELETE   academic-terms/{id}/
+###
+###  HOW TO USE
+###  ----------
+###  1. Run the server: python manage.py runserver
+###  2. Execute CREATE tests first to get IDs.
+###  3. Replace placeholder UUIDs (e.g. {id_from_AT_CREATE_01})
+###     with the actual UUID from the response before running
+###     detail/update/delete tests.
+### ============================================================
+
+@baseUrl = http://localhost:8000/api/kpis
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 1 — CREATE (POST academic-terms/)
+# ──────────────────────────────────────────────────────────────
+
+### AT_CREATE_01 — Typical first semester — all required fields  →  201
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "الفصل الدراسي الأول 2024",
+  "name_english": "First Semester 2024",
+  "start_date": "2024-09-01",
+  "end_date": "2025-01-31"
+}
+
+###
+
+### AT_CREATE_02 — Second semester — different date range and names  →  201
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "الفصل الدراسي الثاني 2024",
+  "name_english": "Second Semester 2024",
+  "start_date": "2025-02-01",
+  "end_date": "2025-06-30"
+}
+
+###
+
+### AT_CREATE_03 — Summer term — very short duration (1 month)  →  201
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "الفصل الصيفي 2025",
+  "name_english": "Summer Term 2025",
+  "start_date": "2025-07-01",
+  "end_date": "2025-07-31"
+}
+
+###
+
+### AT_CREATE_04 — Minimum valid gap — start and end date one day apart  →  201
+# Save returned id as {intensive_course_id}
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "دورة مكثفة",
+  "name_english": "Intensive Course",
+  "start_date": "2025-08-01",
+  "end_date": "2025-08-02"
+}
+
+###
+
+### AT_CREATE_05 — name_english with mixed case — stored as lowercase  →  201
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "فصل اختبار الحالة",
+  "name_english": "FALL Semester UPPER",
+  "start_date": "2025-09-01",
+  "end_date": "2026-01-31"
+}
+
+###
+
+### AT_CREATE_06 — name_english with leading/trailing whitespace — stripped then lowercased  →  201
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "فصل مع مسافات",
+  "name_english": "  Spring Term 2026  ",
+  "start_date": "2026-02-01",
+  "end_date": "2026-06-30"
+}
+
+###
+
+### AT_CREATE_07 — name_arabic with leading/trailing whitespace — should be stripped  →  201
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "  فصل مع مسافات عربية  ",
+  "name_english": "Arabic Spaces Term",
+  "start_date": "2026-07-01",
+  "end_date": "2026-12-31"
+}
+
+###
+
+### AT_CREATE_08 — Academic year spanning two calendar years  →  201
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "العام الدراسي 2026-2027",
+  "name_english": "Academic Year 2026-2027",
+  "start_date": "2026-09-01",
+  "end_date": "2027-06-30"
+}
+
+###
+
+### AT_CREATE_09 — Extra/unknown fields — silently ignored by DRF  →  201
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "حقول إضافية",
+  "name_english": "Extra Fields Term",
+  "start_date": "2028-09-01",
+  "end_date": "2029-01-31",
+  "unknown_field": "ignored_value",
+  "hacked": true
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 2 — CREATE VALIDATION ERRORS
+# ──────────────────────────────────────────────────────────────
+
+### AT_CREATE_ERR_01 — Missing name_arabic  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_english": "Missing Arabic",
+  "start_date": "2029-09-01",
+  "end_date": "2030-01-31"
+}
+
+###
+
+### AT_CREATE_ERR_02 — Missing name_english  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون اسم انجليزي",
+  "start_date": "2029-09-01",
+  "end_date": "2030-01-31"
+}
+
+###
+
+### AT_CREATE_ERR_03 — Missing start_date  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون تاريخ بدء",
+  "name_english": "No Start Date",
+  "end_date": "2030-01-31"
+}
+
+###
+
+### AT_CREATE_ERR_04 — Missing end_date  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون تاريخ نهاية",
+  "name_english": "No End Date",
+  "start_date": "2029-09-01"
+}
+
+###
+
+### AT_CREATE_ERR_05 — Completely empty body  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{}
+
+###
+
+### AT_CREATE_ERR_06 — start_date equal to end_date — must be strictly before  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "تواريخ متساوية",
+  "name_english": "Same Date Term",
+  "start_date": "2029-09-01",
+  "end_date": "2029-09-01"
+}
+
+###
+
+### AT_CREATE_ERR_07 — start_date AFTER end_date  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "تواريخ مقلوبة",
+  "name_english": "Reversed Dates",
+  "start_date": "2029-12-31",
+  "end_date": "2029-01-01"
+}
+
+###
+
+### AT_CREATE_ERR_08 — Duplicate (start_date, end_date) pair — run after AT_CREATE_01  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "تواريخ مكررة",
+  "name_english": "Duplicate Dates Term",
+  "start_date": "2024-09-01",
+  "end_date": "2025-01-31"
+}
+
+###
+
+### AT_CREATE_ERR_09 — Duplicate name_english — run after AT_CREATE_01  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم عربي فريد",
+  "name_english": "First Semester 2024",
+  "start_date": "2030-09-01",
+  "end_date": "2031-01-31"
+}
+
+###
+
+### AT_CREATE_ERR_10 — Duplicate name_arabic — run after AT_CREATE_01  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "الفصل الدراسي الأول 2024",
+  "name_english": "Totally Unique English Name",
+  "start_date": "2030-09-01",
+  "end_date": "2031-01-31"
+}
+
+###
+
+### AT_CREATE_ERR_11 — Invalid date format — slash separator  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "تنسيق خاطئ",
+  "name_english": "Bad Date Format",
+  "start_date": "01/09/2030",
+  "end_date": "31/01/2031"
+}
+
+###
+
+### AT_CREATE_ERR_12 — Invalid date format — arbitrary strings  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "نص بدلاً من تاريخ",
+  "name_english": "String Instead Of Date",
+  "start_date": "not-a-date",
+  "end_date": "also-not-a-date"
+}
+
+###
+
+### AT_CREATE_ERR_13 — Null values for all required fields  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": null,
+  "name_english": null,
+  "start_date": null,
+  "end_date": null
+}
+
+###
+
+### AT_CREATE_ERR_14 — Empty string for name_english  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم عربي صحيح",
+  "name_english": "",
+  "start_date": "2030-09-01",
+  "end_date": "2031-01-31"
+}
+
+###
+
+### AT_CREATE_ERR_15 — Empty string for name_arabic  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "",
+  "name_english": "Valid English Name Here",
+  "start_date": "2030-09-01",
+  "end_date": "2031-01-31"
+}
+
+###
+
+### AT_CREATE_ERR_16 — Impossible calendar date — February 30th  →  400
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "تاريخ مستحيل",
+  "name_english": "Impossible Date Term",
+  "start_date": "2025-02-30",
+  "end_date": "2025-06-30"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 3 — RETRIEVE (GET academic-terms/)
+# ──────────────────────────────────────────────────────────────
+
+### AT_GET_01 — List all academic terms  →  200
+GET {{baseUrl}}/academic-terms/
+
+###
+
+### AT_GET_02 — Get by valid UUID (from AT_CREATE_01 response)  →  200
+# Replace the UUID below with the id returned from AT_CREATE_01
+GET {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+
+###
+
+### AT_GET_ERR_01 — Valid UUID format but does not exist  →  404
+GET {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000000/
+
+###
+
+### AT_GET_ERR_02 — Invalid UUID format  →  404
+GET {{baseUrl}}/academic-terms/not-a-uuid/
+
+###
+
+### AT_GET_ERR_03 — Integer as ID — not a valid UUID  →  404
+GET {{baseUrl}}/academic-terms/1/
+
+###
+
+### AT_GET_ERR_05 — Passing name_english as ID (name-based lookup no longer works)  →  404
+GET {{baseUrl}}/academic-terms/first semester 2024/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 4 — UPDATE (PATCH academic-terms/{id}/)
+# Replace placeholder UUIDs with real values from CREATE responses
+# ──────────────────────────────────────────────────────────────
+
+### AT_UPDATE_01 — PATCH — change name_arabic only  →  200
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_arabic": "الفصل الأول المحدث 2024"
+}
+
+###
+
+### AT_UPDATE_02 — PATCH — change name_english (stored lowercase)  →  200
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_english": "Updated First Semester 2024"
+}
+
+###
+
+### AT_UPDATE_03 — PATCH — extend end_date forward  →  200
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "end_date": "2025-02-28"
+}
+
+###
+
+### AT_UPDATE_04 — PATCH — update both dates (valid new range)  →  200
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "start_date": "2024-09-15",
+  "end_date": "2025-01-20"
+}
+
+###
+
+### AT_UPDATE_05 — PATCH — deactivate term  →  200
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "is_active": false
+}
+
+###
+
+### AT_UPDATE_06 — PATCH — re-activate a deactivated term  →  200
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "is_active": true
+}
+
+###
+
+### AT_UPDATE_07 — PATCH — empty body is a no-op  →  200
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{}
+
+###
+
+### AT_UPDATE_ERR_01 — New start_date == current end_date — fails strict check  →  400
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "start_date": "2025-01-31",
+  "end_date": "2025-01-31"
+}
+
+###
+
+### AT_UPDATE_ERR_02 — Push start_date past existing end_date  →  400
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "start_date": "2099-01-01"
+}
+
+###
+
+### AT_UPDATE_ERR_03 — Duplicate name_english on update — conflicts with AT_CREATE_02  →  400
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_english": "Second Semester 2024"
+}
+
+###
+
+### AT_UPDATE_ERR_04 — Duplicate name_arabic on update  →  400
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_arabic": "الفصل الدراسي الثاني 2024"
+}
+
+###
+
+### AT_UPDATE_ERR_05 — Update non-existent UUID  →  404
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000000/
+Content-Type: application/json
+
+{
+  "is_active": false
+}
+
+###
+
+### AT_UPDATE_ERR_06 — Invalid date format in update  →  400
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "start_date": "September 1, 2024"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 5 — DELETE (DELETE academic-terms/{id}/)
+# Replace {intensive_course_id} with UUID from AT_CREATE_04
+# ──────────────────────────────────────────────────────────────
+
+### AT_DELETE_01 — Hard delete an existing term  →  204
+# Replace UUID with the id from AT_CREATE_04 (Intensive Course)
+DELETE {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000004/
+
+###
+
+### AT_DELETE_VERIFY_01 — GET deleted term by same UUID — must 404
+GET {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000004/
+
+###
+
+### AT_DELETE_ERR_01 — Delete with valid UUID format but non-existent  →  404
+DELETE {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000000/
+
+###
+
+### AT_DELETE_ERR_02 — Repeat delete of already-deleted term — idempotency  →  404
+DELETE {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000004/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 6 — INTEGRATION SCENARIO (INT_AT_01)
+# Full lifecycle: create → get → update → deactivate → re-activate → delete → verify 404
+# Replace {lifecycle_id} with UUID returned from step 1
+# ──────────────────────────────────────────────────────────────
+
+### INT_AT_01 Step 1 — Create lifecycle term  →  201 (save id as lifecycle_id)
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "فصل دورة الحياة",
+  "name_english": "Lifecycle Term",
+  "start_date": "2032-09-01",
+  "end_date": "2033-01-31"
+}
+
+###
+
+### INT_AT_01 Step 2 — Get lifecycle term  →  200 (is_active=true)
+GET {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000099/
+
+###
+
+### INT_AT_01 Step 3 — PATCH — extend end_date  →  200
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000099/
+Content-Type: application/json
+
+{
+  "end_date": "2033-02-28"
+}
+
+###
+
+### INT_AT_01 Step 4 — PATCH — deactivate  →  200 (is_active=false)
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000099/
+Content-Type: application/json
+
+{
+  "is_active": false
+}
+
+###
+
+### INT_AT_01 Step 5 — PATCH — re-activate  →  200 (is_active=true)
+PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000099/
+Content-Type: application/json
+
+{
+  "is_active": true
+}
+
+###
+
+### INT_AT_01 Step 6 — DELETE lifecycle term  →  204
+DELETE {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000099/
+
+###
+
+### INT_AT_01 Step 7 — GET deleted — must 404
+GET {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000099/
+
+###

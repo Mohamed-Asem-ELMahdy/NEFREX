@@ -1,0 +1,545 @@
+### ============================================================
+###  NEFREX — Measurement Units Endpoint Tests
+###  Base URL : http://localhost:8000/api/kpis/
+###  Endpoints:
+###    GET/POST            measurement-units/
+###    GET/PUT/PATCH/DELETE  measurement-units/{id}/
+###
+###  HOW TO USE
+###  ----------
+###  1. Run the server: python manage.py runserver
+###  2. Execute CREATE tests first to obtain UUIDs.
+###  3. Replace placeholder UUIDs in detail/update/delete
+###     requests with actual values from CREATE responses.
+###  NOTES:
+###    - name_english and type_english are stored LOWERCASE
+###    - full_name (read-only) = '{name_english}-{type_english}'
+###    - Unique constraints: (name_arabic, type_arabic)
+###      AND (name_english, type_english) — both COMPOSITE
+###    - No soft delete — hard delete
+### ============================================================
+
+@baseUrl = http://localhost:8000/api/kpis
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 1 — CREATE (POST measurement-units/)
+# ──────────────────────────────────────────────────────────────
+
+### MU_CREATE_01 — Percentage unit — typical pass-rate KPI  →  201
+# Save returned id as {id_from_MU_CREATE_01}
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "النسبة المئوية",
+  "name_english": "Percentage",
+  "type_arabic": "نسبة",
+  "type_english": "PERCENTAGE"
+}
+
+###
+
+### MU_CREATE_02 — Currency unit — budget KPI  →  201
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "الجنيه المصري",
+  "name_english": "Egyptian Pound",
+  "type_arabic": "عملة",
+  "type_english": "CURRENCY"
+}
+
+###
+
+### MU_CREATE_03 — Count/Number unit — student headcount KPI  →  201
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "عدد",
+  "name_english": "Count",
+  "type_arabic": "رقم",
+  "type_english": "NUMBER"
+}
+
+###
+
+### MU_CREATE_04 — Same name_english, different type_english — composite uniqueness allows this  →  201
+# Precondition: MU_CREATE_01 created (Percentage, PERCENTAGE)
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "النسبة كرقم",
+  "name_english": "Percentage",
+  "type_arabic": "رقم خاص",
+  "type_english": "NUMBER"
+}
+
+###
+
+### MU_CREATE_05 — Custom free-text type — not from a predefined enum  →  201
+# Save returned id as {id_from_MU_CREATE_05}
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "نسبة مركبة",
+  "name_english": "Compound Ratio",
+  "type_arabic": "نسبة مركبة",
+  "type_english": "RATIO"
+}
+
+###
+
+### MU_CREATE_06 — Mixed-case inputs — all stored lowercase  →  201
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "نقطة",
+  "name_english": "POINT",
+  "type_arabic": "نوع رقمي",
+  "type_english": "SCORE"
+}
+
+###
+
+### MU_CREATE_07 — name_english at max length (50 chars exactly)  →  201
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم بالحد الأقصى",
+  "name_english": "Exactly Fifty Characters Long Name For Testing!!",
+  "type_arabic": "نوع خاص",
+  "type_english": "SPECIAL"
+}
+
+###
+
+### MU_CREATE_08 — type fields with special characters and numbers  →  201
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "وحدة مخصصة",
+  "name_english": "Custom Unit",
+  "type_arabic": "نوع-2024",
+  "type_english": "TYPE-2024"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 2 — CREATE VALIDATION ERRORS
+# ──────────────────────────────────────────────────────────────
+
+### MU_CREATE_ERR_01 — Missing name_arabic  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_english": "Missing Arabic",
+  "type_arabic": "نوع",
+  "type_english": "TYPE"
+}
+
+###
+
+### MU_CREATE_ERR_02 — Missing name_english  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون اسم انجليزي",
+  "type_arabic": "نوع",
+  "type_english": "TYPE"
+}
+
+###
+
+### MU_CREATE_ERR_03 — Missing type_arabic  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون نوع عربي",
+  "name_english": "No Arabic Type",
+  "type_english": "TYPE"
+}
+
+###
+
+### MU_CREATE_ERR_04 — Missing type_english  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون نوع انجليزي",
+  "name_english": "No English Type",
+  "type_arabic": "نوع"
+}
+
+###
+
+### MU_CREATE_ERR_05 — Completely empty body  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{}
+
+###
+
+### MU_CREATE_ERR_06 — Duplicate (name_arabic, type_arabic) — composite constraint  →  400
+# Precondition: MU_CREATE_01 exists
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "النسبة المئوية",
+  "name_english": "Completely Different English",
+  "type_arabic": "نسبة",
+  "type_english": "DIFFERENT"
+}
+
+###
+
+### MU_CREATE_ERR_07 — Duplicate (name_english, type_english) — composite constraint (stored lowercase)  →  400
+# Precondition: MU_CREATE_01 stored name_english='percentage', type_english='percentage'
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "عربي مختلف تماماً",
+  "name_english": "PERCENTAGE",
+  "type_arabic": "نوع آخر",
+  "type_english": "percentage"
+}
+
+###
+
+### MU_CREATE_ERR_08 — name_english exceeds max_length (50 chars)  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم طويل",
+  "name_english": "This English name is intentionally too long and goes over fifty characters easily",
+  "type_arabic": "نوع",
+  "type_english": "TYPE"
+}
+
+###
+
+### MU_CREATE_ERR_09 — name_arabic exceeds max_length (50 chars)  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "هذا الاسم العربي طويل جداً ويتجاوز الحد الأقصى المسموح به وهو خمسون حرفاً",
+  "name_english": "Short",
+  "type_arabic": "نوع",
+  "type_english": "TYPE"
+}
+
+###
+
+### MU_CREATE_ERR_10 — type_english exceeds max_length (20 chars)  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "نوع طويل",
+  "name_english": "Long Type English",
+  "type_arabic": "نوع",
+  "type_english": "VERYLONGTYPENAMEOVER20"
+}
+
+###
+
+### MU_CREATE_ERR_11 — type_arabic exceeds max_length (20 chars)  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "نوع عربي طويل",
+  "name_english": "Long Arabic Type",
+  "type_arabic": "نوع عربي طويل جداً يتجاوز الحد",
+  "type_english": "TYPE"
+}
+
+###
+
+### MU_CREATE_ERR_12 — Empty string for name_english  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم عربي",
+  "name_english": "",
+  "type_arabic": "نوع",
+  "type_english": "TYPE"
+}
+
+###
+
+### MU_CREATE_ERR_13 — Numeric value for name_english — DRF coerces to string  →  201
+# DRF CharField coerces integer to '12345' — verify stored value
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "رقم كاسم",
+  "name_english": 12345,
+  "type_arabic": "نوع",
+  "type_english": "TYPE"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 3 — RETRIEVE
+# ──────────────────────────────────────────────────────────────
+
+### MU_GET_01 — List all measurement units  →  200
+GET {{baseUrl}}/measurement-units/
+
+###
+
+### MU_GET_02 — Get specific unit by UUID (replace with id from MU_CREATE_01)  →  200
+GET {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
+
+###
+
+### MU_GET_ERR_01 — Valid UUID format but does not exist  →  404
+GET {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000000/
+
+###
+
+### MU_GET_ERR_02 — Invalid UUID format  →  404
+GET {{baseUrl}}/measurement-units/not-a-uuid/
+
+###
+
+### MU_GET_ERR_03 — Integer as ID — expects UUID  →  404
+GET {{baseUrl}}/measurement-units/1/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 4 — UPDATE
+# Replace placeholder UUIDs with real values
+# ──────────────────────────────────────────────────────────────
+
+### MU_UPDATE_01 — PUT (full update) — replaces all fields  →  200
+PUT {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_arabic": "النسبة المئوية المحدثة",
+  "name_english": "Updated Percentage",
+  "type_arabic": "نسبة محدثة",
+  "type_english": "UPDATED_PCT"
+}
+
+###
+
+### MU_UPDATE_02 — PATCH — change name_arabic only  →  200
+PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_arabic": "نسبة مئوية محدثة جزئياً"
+}
+
+###
+
+### MU_UPDATE_03 — PATCH — change type_english (stored lowercase)  →  200
+PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "type_english": "RATIO"
+}
+
+###
+
+### MU_UPDATE_04 — PATCH — empty body is a no-op  →  200
+PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{}
+
+###
+
+### MU_UPDATE_ERR_01 — PUT with only one field — other required fields missing  →  400
+PUT {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_arabic": "حقل واحد فقط"
+}
+
+###
+
+### MU_UPDATE_ERR_02 — PATCH — update to duplicate (name_english, type_english)  →  400
+# Conflicts with MU_CREATE_03 record (Count, NUMBER)
+PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_english": "Count",
+  "type_english": "NUMBER"
+}
+
+###
+
+### MU_UPDATE_ERR_03 — PATCH on non-existent UUID  →  404
+PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000000/
+Content-Type: application/json
+
+{
+  "name_english": "Phantom"
+}
+
+###
+
+### MU_UPDATE_ERR_04 — PATCH name_english exceeds max_length  →  400
+PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
+Content-Type: application/json
+
+{
+  "name_english": "This updated English name is intentionally too long and exceeds fifty characters"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 5 — DELETE
+# Replace placeholder UUIDs with real values
+# {id_from_MU_CREATE_05} = Compound Ratio unit
+# ──────────────────────────────────────────────────────────────
+
+### MU_DELETE_01 — Delete an existing unit — hard delete  →  204
+# Precondition: MU_CREATE_05 created 'Compound Ratio'
+DELETE {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000005/
+
+###
+
+### MU_DELETE_VERIFY_01 — GET deleted unit — must 404
+GET {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000005/
+
+###
+
+### MU_DELETE_ERR_01 — Delete non-existent UUID  →  404
+DELETE {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000000/
+
+###
+
+### MU_DELETE_ERR_02 — Repeat delete of already-deleted unit — idempotency  →  404
+# Precondition: MU_DELETE_01 already ran
+DELETE {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000005/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 6 — INTEGRATION SCENARIOS
+# ──────────────────────────────────────────────────────────────
+
+### INT_MU_01 Step 1 — Create Credit Hour unit  →  201 (save id as credit_hour_id)
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "ساعة معتمدة",
+  "name_english": "Credit Hour",
+  "type_arabic": "وحدة أكاديمية",
+  "type_english": "ACADEMIC"
+}
+
+###
+
+### INT_MU_01 Step 2 — GET Credit Hour — full_name should be 'credit hour-academic'  →  200
+GET {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000099/
+
+###
+
+### INT_MU_01 Step 3 — PATCH type_english to CREDIT — full_name updates  →  200
+PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000099/
+Content-Type: application/json
+
+{
+  "type_english": "CREDIT"
+}
+
+###
+
+### INT_MU_01 Step 4 — PUT full update  →  200
+PUT {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000099/
+Content-Type: application/json
+
+{
+  "name_arabic": "ساعة معتمدة محدثة",
+  "name_english": "Updated Credit Hour",
+  "type_arabic": "وحدة",
+  "type_english": "UNIT"
+}
+
+###
+
+### INT_MU_01 Step 5 — DELETE  →  204
+DELETE {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000099/
+
+###
+
+### INT_MU_01 Step 6 — GET after delete — must 404
+GET {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000099/
+
+###
+
+### INT_MU_02 Step 1 — Create Shared Name with TYPE_A  →  201
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "وحدة مشتركة أ",
+  "name_english": "Shared Name",
+  "type_arabic": "نوع أ",
+  "type_english": "TYPE_A"
+}
+
+###
+
+### INT_MU_02 Step 2 — Same name_english, different type — allowed  →  201
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "وحدة مشتركة ب",
+  "name_english": "Shared Name",
+  "type_arabic": "نوع ب",
+  "type_english": "TYPE_B"
+}
+
+###
+
+### INT_MU_02 Step 3 — Same (name_english, type_english) as step 1 — rejected  →  400
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "عربي مختلف",
+  "name_english": "Shared Name",
+  "type_arabic": "نوع مختلف",
+  "type_english": "TYPE_A"
+}
+
+###

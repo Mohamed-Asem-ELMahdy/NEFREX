@@ -1,13 +1,19 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema
-from rest_framework.response import Response
-from rest_framework.views import APIView
-
 from kpis.selectors.kpi_selectors import get_kpi_by_code, kpi_list
 from kpis.serializers.kpi_serializer import (
+    KPICapabilityUpdateSerializer,
     KPIInputSerializer,
     KPIOutputSerializer,
 )
-from kpis.services.kpi_service import create_kpi, delete_kpi, update_kpi
+from kpis.services.kpi_service import (
+    add_capabilities_to_kpi,
+    create_kpi,
+    delete_kpi,
+    remove_capabilities_from_kpi,
+    update_kpi,
+)
+from rest_framework.response import Response
+from rest_framework.views import APIView
 from utils.responses import ErrorResponse, SuccessResponse
 
 
@@ -91,6 +97,7 @@ class KPIDetailAPIView(APIView):
             return ErrorResponse.not_found('KPI', code)
 
         serializer = KPIInputSerializer(
+            instance=kpi,
             data=request.data,
             partial=True,
         )
@@ -116,3 +123,73 @@ class KPIDetailAPIView(APIView):
 
         delete_kpi(kpi=kpi)
         return SuccessResponse.deleted('KPI', code)
+
+
+class KPICapabilityAddAPIView(APIView):
+    """
+    Incrementally add capabilities to a KPI.
+    Does NOT remove any existing capabilities.
+    """
+
+    @extend_schema(
+        tags=['KPIs'],
+        summary='Add capabilities to a KPI',
+        description=(
+            'Add one or more capabilities to a KPI without affecting existing ones. '
+            'Already-attached capabilities are silently ignored (idempotent).'
+        ),
+        request=KPICapabilityUpdateSerializer,
+        responses={
+            200: OpenApiResponse(response=KPIOutputSerializer, description='Capabilities added successfully'),
+            400: OpenApiResponse(description='Validation error - invalid or inactive capability codes'),
+            404: OpenApiResponse(description='KPI not found'),
+        },
+    )
+    def post(self, request, code: str):
+        kpi = get_kpi_by_code(code=code)
+        if not kpi:
+            return ErrorResponse.not_found('KPI', code)
+
+        serializer = KPICapabilityUpdateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        kpi = add_capabilities_to_kpi(
+            kpi=kpi,
+            capabilities=serializer.validated_data['capability_codes'],
+        )
+        return Response(KPIOutputSerializer(kpi).data)
+
+
+class KPICapabilityRemoveAPIView(APIView):
+    """
+    Incrementally remove capabilities from a KPI.
+    Does NOT affect capabilities not in the provided list.
+    """
+
+    @extend_schema(
+        tags=['KPIs'],
+        summary='Remove capabilities from a KPI',
+        description=(
+            'Remove one or more capabilities from a KPI without affecting the rest. '
+            'Capabilities not currently attached are silently ignored (idempotent).'
+        ),
+        request=KPICapabilityUpdateSerializer,
+        responses={
+            200: OpenApiResponse(response=KPIOutputSerializer, description='Capabilities removed successfully'),
+            400: OpenApiResponse(description='Validation error - invalid or inactive capability codes'),
+            404: OpenApiResponse(description='KPI not found'),
+        },
+    )
+    def post(self, request, code: str):
+        kpi = get_kpi_by_code(code=code)
+        if not kpi:
+            return ErrorResponse.not_found('KPI', code)
+
+        serializer = KPICapabilityUpdateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        kpi = remove_capabilities_from_kpi(
+            kpi=kpi,
+            capabilities=serializer.validated_data['capability_codes'],
+        )
+        return Response(KPIOutputSerializer(kpi).data)

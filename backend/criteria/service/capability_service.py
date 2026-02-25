@@ -1,28 +1,31 @@
+from criteria.models.capability_model import Capability, MaturityLevel
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from rest_framework.exceptions import ValidationError as DRFValidationError
-
-from criteria.models.capability_model import Capability, MaturityLevel
 
 
 @transaction.atomic
 def create_capability(
     *,
-    name,
+    name_arabic,
+    name_english,
     criterion,
-    weight=0.0,
-    description='',
-    maturity_level=MaturityLevel.LOW,
+    description_arabic='',
+    description_english='',
+    maturity_level_arabic=MaturityLevel.LOW,
+    maturity_level_english=MaturityLevel.LOW,
     is_active=True,
     code=None,
 ) -> Capability:
     instance = Capability(
         code=code,
-        name=name,
+        name_arabic=name_arabic,
+        name_english=name_english,
         criterion=criterion,
-        weight=weight,
-        description=description,
-        maturity_level=maturity_level,
+        description_arabic=description_arabic,
+        description_english=description_english,
+        maturity_level_arabic=maturity_level_arabic,
+        maturity_level_english=maturity_level_english,
         is_active=is_active,
     )
 
@@ -54,3 +57,8 @@ def delete_capability(*, instance: Capability) -> None:
     # Soft delete approach
     instance.is_active = False
     instance.save()
+
+
+@transaction.atomic
+def hard_delete_capability(*, instance: Capability) -> None:
+    instance.delete()

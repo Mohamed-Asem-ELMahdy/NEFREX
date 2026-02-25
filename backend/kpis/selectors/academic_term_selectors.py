@@ -1,5 +1,4 @@
 from django.db.models import QuerySet
-
 from kpis.models import AcademicTerm
 
 
@@ -16,9 +15,13 @@ def active_academic_terms() -> QuerySet[AcademicTerm]:
 def get_academic_term_by_name(name: str) -> AcademicTerm | None:
     """Get academic term by name"""
     name = name.lower()
-    return AcademicTerm.objects.filter(name=name).first()
+    return AcademicTerm.objects.filter(name_english=name).first()
 
 
 def get_academic_term_by_date(start: str, end: str) -> AcademicTerm | None:
     """Get academic term by start and end date"""
     return AcademicTerm.objects.filter(start_date=start, end_date=end).first()
+
+
+def get_academic_term_by_id(id: str) -> AcademicTerm | None:
+    return AcademicTerm.objects.filter(id=id).first()

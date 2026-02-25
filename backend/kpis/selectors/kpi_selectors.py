@@ -1,20 +1,17 @@
 from django.db.models import QuerySet
-
 from kpis.models import KPI
 
 
 def kpi_list() -> QuerySet[KPI]:
 
-    return (
-        KPI.objects.select_related('measurement_unit', 'target').prefetch_related('capabilities', 'observations').all()
-    )
+    return KPI.objects.select_related('measurement_unit', 'target').prefetch_related('capabilities').all()
 
 
 def get_kpi_by_id(kpi_id: str) -> KPI | None:
 
     return (
         KPI.objects.select_related('measurement_unit', 'target')
-        .prefetch_related('capabilities', 'observations')
+        .prefetch_related('capabilities')
         .filter(id=kpi_id)
         .first()
     )
@@ -24,7 +21,7 @@ def get_kpi_by_code(code: str) -> KPI | None:
 
     return (
         KPI.objects.select_related('measurement_unit', 'target')
-        .prefetch_related('capabilities', 'observations')
+        .prefetch_related('capabilities')
         .filter(code=code)
         .first()
     )

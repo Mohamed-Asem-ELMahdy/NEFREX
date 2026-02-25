@@ -1,10 +1,9 @@
-from django.db.models import QuerySet
-
 from criteria.models import Criterion
+from django.db.models import Count, QuerySet
 
 
 def criterion_list() -> QuerySet[Criterion]:
-    return Criterion.objects.all().order_by('-is_active', 'name')
+    return Criterion.objects.annotate(capability_count=Count('capability')).order_by('-is_active', 'name_english')
 
 
 def get_criterion_by_id(*, criterion_id: str) -> Criterion | None:

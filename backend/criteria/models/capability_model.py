@@ -1,9 +1,9 @@
 import uuid
 
 from django.db import models
+from utils.code_generator import Generator
 
 from criteria.models.criterion_model import Criterion
-from utils.code_generator import Generator
 
 
 class MaturityLevel(models.TextChoices):
@@ -26,7 +26,8 @@ class Capability(models.Model):
         unique=True,
     )
 
-    name = models.CharField(max_length=50, unique=True)
+    name_arabic = models.CharField(max_length=50, unique=True)
+    name_english = models.CharField(max_length=50, unique=True)
 
     criterion = models.ForeignKey(
         Criterion,
@@ -34,30 +35,28 @@ class Capability(models.Model):
         related_name='capability',
     )
 
-    weight = models.FloatField(default=0.0)
+    description_arabic = models.TextField(blank=True)
+    description_english = models.TextField(blank=True)
 
-    description = models.TextField(blank=True)
-
-    maturity_level = models.CharField(max_length=10, choices=MaturityLevel.choices, default=MaturityLevel.LOW)
+    maturity_level_arabic = models.CharField(max_length=10)
+    maturity_level_english = models.CharField(max_length=10)
 
     is_active = models.BooleanField(default=True)
 
     class Meta:
         verbose_name = 'Capability'
         verbose_name_plural = 'Capabilities'
-
         db_table = 'capability'
-        constraints = [
-            models.CheckConstraint(
-                check=models.Q(weight__gte=0.0) & models.Q(weight__lte=1.0),
-                name='capability_weight_between_0_and_1',
-            )
-        ]
 
     def __str__(self):
-        return f'{self.name}-({self.code})'
+        return f'{self.name_english}-({self.code})'
 
     def save(self, *args, **kwargs):
         if not self.code:
             self.code = Generator.generate_code(prefix='CAP', entity=Capability)
+        if self.maturity_level_arabic:
+            self.maturity_level_arabic = self.maturity_level_arabic.upper()
+        if self.maturity_level_english:
+            self.maturity_level_english = self.maturity_level_english.upper()
+        self.name_english = self.name_english.lower()
         super().save(*args, **kwargs)

@@ -5,7 +5,6 @@ from typing import Any
 
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404
-
 from kpis.models.academic_term_model import AcademicTerm
 from kpis.models.kpi_model import KPI
 from kpis.models.observation_model import Observation
@@ -31,9 +30,9 @@ class KPICalculator:
         'median': statistics.median,
     }
 
-    def __init__(self, kpi_code: str, academic_term_name: str):
+    def __init__(self, kpi_code: str, academic_term_id: str):
         self.kpi = get_object_or_404(KPI, code=kpi_code, is_active=True)
-        self.academic_term = get_object_or_404(AcademicTerm, name=academic_term_name.lower())
+        self.academic_term = get_object_or_404(AcademicTerm, id=academic_term_id)
 
     def calculate(self) -> float:
         """
@@ -43,7 +42,8 @@ class KPICalculator:
             raise ValidationError(f"KPI '{self.kpi.code}' does not have a formula defined.")
 
         observations = self._get_observations()
-        variable_values = {obs.name: obs.value for obs in observations}
+        # Map observation variable name -> value
+        variable_values = {obs.variable: obs.value for obs in observations}
 
         # Validate variables existence
         self._validate_variables(variable_values)
@@ -55,28 +55,30 @@ class KPICalculator:
         except ZeroDivisionError as zde:
             raise ValidationError(
                 f"Division by zero in formula for KPI '{self.kpi.code}' "
-                f"(academic term: '{self.academic_term.name}'). "
+                f"(academic term id: '{self.academic_term.id}'). "
                 f'Check observation values.'
             ) from zde
         except Exception as e:
             raise ValidationError(
                 f"Error calculating formula for KPI '{self.kpi.code}' "
-                f"(academic term: '{self.academic_term.name}'): {str(e)}"
+                f"(academic term id: '{self.academic_term.id}'): {str(e)}"
             ) from e
 
     def _get_observations(self) -> list[Observation]:
         """
-        Fetch all observations related to the KPI for the specific academic term.
+        Fetch all observations linked to the KPI for the specific academic term.
         Uses select_related to avoid N+1 query on academic_term.
         """
+        # kpi.observation is the related_name on the Observation.kpis M2M field
         observations = list(
-            self.kpi.observations.select_related('academic_term').filter(academic_term=self.academic_term)
+            self.kpi.observation.select_related('academic_term').filter(academic_term=self.academic_term)
         )
 
         if not observations:
             raise ValidationError(
                 f"No observations found for KPI '{self.kpi.code}' "
-                f"in academic term '{self.academic_term.name}'. "
+                f"in academic term id '{self.academic_term.id}' "
+                f"('{self.academic_term.name_english}'). "
                 f'Please add observations before calculating KPI value.'
             )
 
@@ -92,7 +94,7 @@ class KPICalculator:
         if missing_vars:
             raise ValidationError(
                 f"Missing required observations for KPI '{self.kpi.code}' "
-                f"in academic term '{self.academic_term.name}': {', '.join(sorted(missing_vars))}. "
+                f"in academic term id '{self.academic_term.id}': {', '.join(sorted(missing_vars))}. "
                 f'Available observations: {", ".join(sorted(variables.keys())) if variables else "none"}.'
             )
 
@@ -128,11 +130,6 @@ class KPICalculator:
         elif isinstance(node, ast.Name):
             if node.id in variables:
                 return variables[node.id]
-            # It might be function name, will calculate later if called?
-            # Actually for simple variables it must be in variables dict.
-            # But if it is passed as func arg etc?
-            # We treat Names as variables unless they are used in Call context as func name
-            # But here we are just looking up value.
             raise ValidationError(f'Unknown variable: {node.id}')
         elif isinstance(node, ast.BinOp):
             op_type = type(node.op)
@@ -182,6 +179,6 @@ class KPICalculator:
             raise ValidationError(f'Unsupported syntax: {type(node)}')
 
 
-def calculate_kpi_value(kpi_code: str, academic_term_name: str) -> float:
-    calculator = KPICalculator(kpi_code, academic_term_name)
+def calculate_kpi_value(kpi_code: str, academic_term_id: str) -> float:
+    calculator = KPICalculator(kpi_code, academic_term_id)
     return calculator.calculate()

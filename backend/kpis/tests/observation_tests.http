@@ -1,0 +1,769 @@
+### ============================================================
+###  NEFREX — Observations Endpoint Tests
+###  Base URL : http://localhost:8000/api/v1/kpis/
+###  Endpoints:
+###    GET/POST         observations/
+###    GET/PATCH/DELETE   observations/{id}/
+###    POST               observations/{id}/kpis/add/
+###    POST               observations/{id}/kpis/remove/
+###
+###  HOW TO USE
+###  ----------
+###  1. Run the server: python manage.py runserver
+###  2. Prerequisites: Create an ACTIVE academic term (save id
+###     as ACTIVE_TERM_ID), an INACTIVE term (INACTIVE_TERM_ID),
+###     and two active KPIs (ACTIVE_KPI_CODE, ACTIVE_KPI_CODE_2).
+###  3. Replace placeholder UUIDs/codes with real values.
+###  NOTES:
+###    - academic_term must be active (is_active=true)
+###    - variable is stored lowercase and stripped
+###    - value must be >= 0 (float)
+###    - Unique constraint: (variable, academic_term)
+###    - Delete is HARD delete
+### ============================================================
+
+@baseUrl = http://localhost:8000/api/v1/kpis
+
+# ── Replace these with real values before running ──
+@ACTIVE_TERM_ID = 6f6feb0c-d9db-4089-9b81-41b9c371e49f
+@INACTIVE_TERM_ID = 00000000-0000-0000-0000-000000000002
+@ACTIVE_KPI_CODE = KPI-2945
+@ACTIVE_KPI_CODE_2 = KPI-7142
+@OBS_ID_01 = 00000000-0000-0000-0000-000000000010
+@OBS_ID_02 = 00000000-0000-0000-0000-000000000011
+
+
+# ──────────────────────────────────────────────────────────────
+# PREREQUISITES
+# ──────────────────────────────────────────────────────────────
+
+### PREREQ — Create an active academic term — save id as ACTIVE_TERM_ID
+POST {{baseUrl}}/academic-terms/
+Content-Type: application/json
+
+{
+  "name_arabic": "الفصل التجريبي",
+  "name_english": "Test Semester",
+  "start_date": "2024-09-01",
+  "end_date": "2025-06-30"
+}
+
+###
+
+### PREREQ — Create active KPI 1 — save code as ACTIVE_KPI_CODE
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل النجاح",
+  "name_english": "Pass Rate"
+}
+
+###
+
+### PREREQ — Create active KPI 2 — save code as ACTIVE_KPI_CODE_2
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل الحضور",
+  "name_english": "Attendance Rate"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 1 — CREATE (POST observations/)
+# ──────────────────────────────────────────────────────────────
+
+### OBS_CREATE_01 — Minimal valid observation  →  201
+# Save returned id as OBS_ID_01
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "num_students",
+  "value": 120.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_02 — All optional fields provided — descriptions included  →  201
+# Save returned id as OBS_ID_02
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "pass_count",
+  "value": 98.5,
+  "academic_term": "{{ACTIVE_TERM_ID}}",
+  "description_arabic": "عدد الطلاب الناجحين",
+  "description_english": "Number of students who passed"
+}
+
+###
+
+### OBS_CREATE_03 — value = 0.0 — boundary minimum  →  201
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "dropout_count",
+  "value": 0.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_04 — value is a very large float  →  201
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "total_enrolled",
+  "value": 9999999.99,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_05 — variable with UPPERCASE — stored lowercase  →  201
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "GRADUATION_RATE",
+  "value": 88.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_06 — variable with leading/trailing whitespace — stripped then lowercased  →  201
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "  avg_grade  ",
+  "value": 75.3,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_07 — Extra/unknown fields — silently ignored by DRF  →  201
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "faculty_count",
+  "value": 45.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}",
+  "nonexistent_field": "ignored",
+  "hacked": true
+}
+
+###
+
+### OBS_CREATE_08 — value is an integer — accepted as float  →  201
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "lab_sessions",
+  "value": 24,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 2 — CREATE VALIDATION ERRORS
+# ──────────────────────────────────────────────────────────────
+
+### OBS_CREATE_ERR_01 — Missing variable  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "value": 100.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_02 — Missing value  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "num_graduates",
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_03 — Missing academic_term  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "some_var",
+  "value": 50.0
+}
+
+###
+
+### OBS_CREATE_ERR_04 — Completely empty body  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{}
+
+###
+
+### OBS_CREATE_ERR_05 — Empty string for variable  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "",
+  "value": 10.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_06 — value is negative — below MinValueValidator(0)  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "negative_var",
+  "value": -1.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_07 — value is a string — not a number  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "text_value",
+  "value": "not-a-number",
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_08 — academic_term UUID does not exist  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "ghost_var",
+  "value": 1.0,
+  "academic_term": "00000000-0000-0000-0000-000000000000"
+}
+
+###
+
+### OBS_CREATE_ERR_09 — academic_term is not a valid UUID format  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "bad_term_var",
+  "value": 5.0,
+  "academic_term": "not-a-uuid"
+}
+
+###
+
+### OBS_CREATE_ERR_10 — academic_term is INACTIVE — rejected by validate_academic_term  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "inactive_term_var",
+  "value": 10.0,
+  "academic_term": "{{INACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_11 — Duplicate (variable, academic_term) — run after OBS_CREATE_01  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "num_students",
+  "value": 200.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_12 — Duplicate variable but different case — still duplicate (stored lowercase)  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "NUM_STUDENTS",
+  "value": 999.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_13 — variable exceeds max_length (50 chars)  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "this_variable_name_is_way_too_long_to_be_accepted_by_validator",
+  "value": 1.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_14 — value is null  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "null_value",
+  "value": null,
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_CREATE_ERR_15 — academic_term is integer — wrong type  →  400
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "int_term",
+  "value": 1.0,
+  "academic_term": 1
+}
+
+###
+
+### OBS_CREATE_ERR_16 — kpis field included in create body — ignored, observation still created  →  201
+POST {{baseUrl}}/observations/
+Content-Type: application/json
+
+{
+  "variable": "kpi_in_body",
+  "value": 5.0,
+  "academic_term": "{{ACTIVE_TERM_ID}}",
+  "kpis": ["KPI-"]
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 3 — RETRIEVE
+# ──────────────────────────────────────────────────────────────
+
+### OBS_GET_01 — List all observations  →  200
+GET {{baseUrl}}/observations/
+
+###
+
+### OBS_GET_02 — Get by valid UUID — run after OBS_CREATE_01  →  200
+GET {{baseUrl}}/observations/{{OBS_ID_01}}/
+
+###
+
+### OBS_GET_03 — Get after adding KPIs — kpis field populated  →  200
+# Precondition: OBS_KPI_ADD_01 must have run first
+GET {{baseUrl}}/observations/{{OBS_ID_01}}/
+
+###
+
+### OBS_GET_ERR_01 — Valid UUID format but does not exist  →  404
+GET {{baseUrl}}/observations/00000000-0000-0000-0000-000000000000/
+
+###
+
+### OBS_GET_ERR_02 — Invalid UUID format — not a UUID  →  404
+GET {{baseUrl}}/observations/not-a-uuid/
+
+###
+
+### OBS_GET_ERR_03 — Integer as ID — not a valid UUID  →  404
+GET {{baseUrl}}/observations/1/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 4 — UPDATE (PATCH observations/{id}/)
+# ──────────────────────────────────────────────────────────────
+
+### OBS_UPDATE_01 — PATCH — change variable only  →  200
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{
+  "variable": "updated_pass_count"
+}
+
+###
+
+### OBS_UPDATE_02 — PATCH — change value only  →  200
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{
+  "value": 200.0
+}
+
+###
+
+### OBS_UPDATE_03 — PATCH — update description_arabic  →  200
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{
+  "description_arabic": "وصف عربي محدث"
+}
+
+###
+
+### OBS_UPDATE_04 — PATCH — update description_english  →  200
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{
+  "description_english": "Updated English description"
+}
+
+###
+
+### OBS_UPDATE_05 — PATCH — change academic_term (move to a different active term)  →  200
+# Precondition: Create a second active academic term and use its id here
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{
+  "academic_term": "f06aeb1b-cf50-4394-bd7b-7f08949b664c"
+}
+
+###
+
+### OBS_UPDATE_06 — PATCH — update all fields at once  →  200
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{
+  "variable": "fully_updated_var",
+  "value": 500.0,
+  "description_arabic": "وصف عربي شامل",
+  "description_english": "Full update description",
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_UPDATE_07 — PATCH — empty body is a no-op  →  200
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{}
+
+###
+
+### OBS_UPDATE_08 — PATCH — variable uppercase — stored lowercase  →  200
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{
+  "variable": "ALL_CAPS_VAR"
+}
+
+###
+
+### OBS_UPDATE_09 — PATCH — self-update same variable+term (no uniqueness error expected)  →  200
+PATCH {{baseUrl}}/observations/{{OBS_ID_01}}/
+Content-Type: application/json
+
+{
+  "variable": "num_students",
+  "academic_term": "{{ACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_UPDATE_ERR_01 — PATCH — value negative  →  400
+PATCH {{baseUrl}}/observations/{{OBS_ID_01}}/
+Content-Type: application/json
+
+{
+  "value": -5.0
+}
+
+###
+
+### OBS_UPDATE_ERR_02 — PATCH — variable to empty string  →  400
+PATCH {{baseUrl}}/observations/{{OBS_ID_01}}/
+Content-Type: application/json
+
+{
+  "variable": ""
+}
+
+###
+
+### OBS_UPDATE_ERR_03 — PATCH — academic_term UUID does not exist  →  400
+PATCH {{baseUrl}}/observations/{{OBS_ID_01}}/
+Content-Type: application/json
+
+{
+  "academic_term": "00000000-0000-0000-0000-000000000000"
+}
+
+###
+
+### OBS_UPDATE_ERR_04 — PATCH — move to INACTIVE academic_term  →  400
+PATCH {{baseUrl}}/observations/{{OBS_ID_01}}/
+Content-Type: application/json
+
+{
+  "academic_term": "{{INACTIVE_TERM_ID}}"
+}
+
+###
+
+### OBS_UPDATE_ERR_05 — PATCH — variable conflicts with existing observation in same term  →  400
+# Precondition: OBS_CREATE_01 exists with 'num_students' in ACTIVE_TERM_ID
+PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
+Content-Type: application/json
+
+{
+  "variable": "num_students"
+}
+
+###
+
+### OBS_UPDATE_ERR_06 — PATCH — update non-existent observation UUID  →  404
+PATCH {{baseUrl}}/observations/00000000-0000-0000-0000-000000000000/
+Content-Type: application/json
+
+{
+  "value": 99.0
+}
+
+###
+
+### OBS_UPDATE_ERR_07 — PATCH — variable exceeds max_length (50 chars)  →  400
+PATCH {{baseUrl}}/observations/{{OBS_ID_01}}/
+Content-Type: application/json
+
+{
+  "variable": "wayyy_too_long_variable_name_that_exceeds_fifty_characters_limit"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 5 — DELETE
+# ──────────────────────────────────────────────────────────────
+
+### OBS_DELETE_01 — Hard delete an existing observation  →  204
+DELETE {{baseUrl}}/observations/{{OBS_ID_02}}/
+
+###
+
+### OBS_DELETE_VERIFY_01 — GET deleted observation — must 404
+GET {{baseUrl}}/observations/{{OBS_ID_02}}/
+
+###
+
+### OBS_DELETE_VERIFY_02 — DELETE same observation again — idempotency  →  404
+DELETE {{baseUrl}}/observations/{{OBS_ID_02}}/
+
+###
+
+### OBS_DELETE_ERR_01 — Delete with valid UUID format but non-existent  →  404
+DELETE {{baseUrl}}/observations/00000000-0000-0000-0000-000000000000/
+
+###
+
+### OBS_DELETE_ERR_02 — Delete with invalid UUID format  →  404
+DELETE {{baseUrl}}/observations/not-a-uuid/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 6 — KPI ADD/REMOVE (observations/{id}/kpis/add|remove/)
+# Precondition: OBS_CREATE_01 ran; OBS_ID_01 is valid.
+# ──────────────────────────────────────────────────────────────
+
+### OBS_KPI_ADD_01 — Add a single KPI to an observation  →  200
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/add/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE}}"]
+}
+
+###
+
+### OBS_KPI_ADD_02 — Add a second KPI — existing one not removed (additive)  →  200
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/add/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE_2}}"]
+}
+
+###
+
+### OBS_KPI_ADD_03 — Add multiple KPIs in one request  →  200
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/add/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE}}", "{{ACTIVE_KPI_CODE_2}}"]
+}
+
+###
+
+### OBS_KPI_ADD_04 — Add an already-attached KPI — idempotent, no error  →  200
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/add/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE}}"]
+}
+
+###
+
+### OBS_KPI_ADD_ERR_01 — Observation UUID does not exist  →  404
+POST {{baseUrl}}/observations/00000000-0000-0000-0000-000000000000/kpis/add/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE}}"]
+}
+
+###
+
+### OBS_KPI_ADD_ERR_02 — kpi_codes is empty list  →  400
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/add/
+Content-Type: application/json
+
+{
+  "kpi_codes": []
+}
+
+###
+
+### OBS_KPI_ADD_ERR_03 — kpi_codes missing entirely  →  400
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/add/
+Content-Type: application/json
+
+{}
+
+###
+
+### OBS_KPI_ADD_ERR_04 — Non-existent KPI code in kpi_codes  →  400
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/add/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["KPI-GHOST"]
+}
+
+###
+
+### OBS_KPI_ADD_ERR_05 — Invalid UUID format for observation ID  →  404
+POST {{baseUrl}}/observations/not-a-uuid/kpis/add/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE}}"]
+}
+
+###
+
+### OBS_KPI_REMOVE_01 — Remove a single attached KPI  →  200
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/remove/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE_2}}"]
+}
+
+###
+
+### OBS_KPI_REMOVE_02 — Remove a KPI that is NOT attached — idempotent, no error  →  200
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/remove/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE_2}}"]
+}
+
+###
+
+### OBS_KPI_REMOVE_03 — Remove multiple KPIs in one request  →  200
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/remove/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE}}", "{{ACTIVE_KPI_CODE_2}}"]
+}
+
+###
+
+### OBS_KPI_REMOVE_ERR_01 — Observation UUID does not exist  →  404
+POST {{baseUrl}}/observations/00000000-0000-0000-0000-000000000000/kpis/remove/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE}}"]
+}
+
+###
+
+### OBS_KPI_REMOVE_ERR_02 — kpi_codes missing entirely  →  400
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/remove/
+Content-Type: application/json
+
+{}
+
+###
+
+### OBS_KPI_REMOVE_ERR_03 — Non-existent KPI code in kpi_codes  →  400
+POST {{baseUrl}}/observations/{{OBS_ID_01}}/kpis/remove/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["KPI-GHOST"]
+}
+
+###
+
+### OBS_KPI_REMOVE_ERR_04 — Invalid UUID format for observation ID  →  404
+POST {{baseUrl}}/observations/not-a-uuid/kpis/remove/
+Content-Type: application/json
+
+{
+  "kpi_codes": ["{{ACTIVE_KPI_CODE}}"]
+}
+
+###

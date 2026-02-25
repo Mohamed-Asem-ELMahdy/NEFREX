@@ -1,5 +1,5 @@
+from criteria.models.capability_model import Capability
 from django.db import transaction
-
 from kpis.models.kpi_model import KPI
 from kpis.models.target_model import Target
 
@@ -12,15 +12,15 @@ def create_kpi(**validated_data):
     capability_codes = validated_data.pop('capability_codes', [])
     target = validated_data.pop('target', None)
 
-    kpi = KPI.objects.create(**validated_data)
+    kpi = KPI(**validated_data)
+
+    kpi.full_clean()
+    kpi.save()
 
     if capability_codes:
         kpi.capabilities.set(capability_codes)
 
     Target.objects.create(kpi=kpi, **(target or default_target))
-
-    kpi.full_clean()
-    kpi.save()
 
     return kpi
 
@@ -36,9 +36,12 @@ def update_kpi(kpi: KPI, **validated_data) -> KPI:
     if validated_data:
         kpi.save(update_fields=validated_data.keys())
 
-    # Update capabilities
+    # Update capabilities — no-op guard skips DB writes when nothing changed
     if capability_codes is not None:
-        kpi.capabilities.set(capability_codes)
+        existing = set(kpi.capabilities.values_list('code', flat=True))
+        incoming = {c.code for c in capability_codes}
+        if existing != incoming:
+            kpi.capabilities.set(capability_codes)
 
     if target_data is not None:
         if hasattr(kpi, 'target'):
@@ -52,3 +55,15 @@ def update_kpi(kpi: KPI, **validated_data) -> KPI:
 @transaction.atomic
 def delete_kpi(*, kpi: KPI) -> None:
     kpi.delete()
+
+
+@transaction.atomic
+def add_capabilities_to_kpi(*, kpi: KPI, capabilities: list[Capability]) -> KPI:
+    kpi.capabilities.add(*capabilities)
+    return kpi
+
+
+@transaction.atomic
+def remove_capabilities_from_kpi(*, kpi: KPI, capabilities: list[Capability]) -> KPI:
+    kpi.capabilities.remove(*capabilities)
+    return kpi

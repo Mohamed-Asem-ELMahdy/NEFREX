@@ -1,11 +1,10 @@
+from criteria.selectors.criterion_selectors import criterion_list, get_criterion_by_code
+from criteria.serializers import CriterionInputSerializer, CriterionOutputSerializer
+from criteria.service.criterion_service import create_criterion, delete_criterion, update_criterion
 from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
-from criteria.selectors.criterion_selectors import criterion_list, get_criterion_by_code
-from criteria.serializers import CriterionInputSerializer, CriterionOutputSerializer
-from criteria.service.criterion_service import create_criterion, delete_criterion, update_criterion
 
 
 class CriterionListCreateAPI(APIView):
@@ -84,7 +83,7 @@ class CriterionDetailAPI(APIView):
         if not instance:
             return Response({'detail': 'Criterion not found'}, status=status.HTTP_404_NOT_FOUND)
 
-        serializer = CriterionInputSerializer(data=request.data, partial=True)
+        serializer = CriterionInputSerializer(instance, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
 
         updated_instance = update_criterion(instance=instance, data=serializer.validated_data)

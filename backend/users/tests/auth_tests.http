@@ -1,0 +1,651 @@
+### ============================================================
+###  NEFREX — Auth Endpoint Tests
+###  Base URL : http://localhost:8000/api/v1/users/
+###  Endpoints : POST /register/
+###              POST /login/
+###              POST /token/refresh/
+###              POST /logout/
+###
+###  HOW TO USE
+###  ----------
+###  1. Run the server: python manage.py runserver
+###  2. Execute requests top-to-bottom at least once to capture
+###     access/refresh tokens stored in @variables below.
+###  3. Paste the tokens returned by the login response into the
+###     variable blocks before running token/refresh & logout.
+### ============================================================
+
+@baseUrl = http://localhost:8000/api/v1/users
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 1 — REGISTER
+# ──────────────────────────────────────────────────────────────
+
+### 1.1  Happy Path — Valid registration
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "validuser@example.com",
+  "username": "validuser",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.2  Happy Path — Email casing is normalised (uppercase → lowercase)
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "UPPERCASE@EXAMPLE.COM",
+  "username": "uppercaseuser",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.3  Happy Path — Username casing is normalised (uppercase → lowercase)
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "casetest@example.com",
+  "username": "CasedUsername",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.4  Corner Case — Duplicate email  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "validuser@example.com",
+  "username": "anotheruser",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.5  Corner Case — Duplicate username  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "another@example.com",
+  "username": "validuser",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.6  Corner Case — Passwords do not match  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "mismatch@example.com",
+  "username": "mismatchuser",
+  "password": "StrongPass123",
+  "password2": "DifferentPass456"
+}
+
+###
+
+### 1.7  Corner Case — Password too short (< 8 chars)  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "shortpw@example.com",
+  "username": "shortpwuser",
+  "password": "abc",
+  "password2": "abc"
+}
+
+###
+
+### 1.8  Corner Case — Missing email field  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "username": "noemail",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.9  Corner Case — Missing username field  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "nousername@example.com",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.10  Corner Case — Missing password field  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "nopassword@example.com",
+  "username": "nopassworduser"
+}
+
+###
+
+### 1.11  Corner Case — Empty body  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{}
+
+###
+
+### 1.12  Corner Case — Malformed JSON  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{ "email": "broken@example.com", "username": }
+
+###
+
+### 1.13  Corner Case — Invalid email format  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "not-an-email",
+  "username": "invalidemail",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.14  Corner Case — Empty string values  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "",
+  "username": "",
+  "password": "",
+  "password2": ""
+}
+
+###
+
+### 1.15  Corner Case — Null values  →  400
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": null,
+  "username": null,
+  "password": null,
+  "password2": null
+}
+
+###
+
+### 1.16  Corner Case — Extra/unexpected fields (should be ignored, 201)
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "extrafields@example.com",
+  "username": "extrafieldsuser",
+  "password": "StrongPass123",
+  "password2": "StrongPass123",
+  "is_superuser": true,
+  "is_staff": true,
+  "role": "admin"
+}
+
+###
+
+### 1.17  Corner Case — SQL injection attempt in username  →  400 or 201 (no crash)
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "sqlinject@example.com",
+  "username": "'; DROP TABLE users; --",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.18  Corner Case — Very long username (stress test)  →  400 or 201
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "longname@example.com",
+  "username": "averylongusernamethatexceedsnormallimitsandmightcausedatabaseerrorsifleftunchecked1234567890",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.19  Corner Case — Unicode characters in username
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "unicode@example.com",
+  "username": "مستخدم",
+  "password": "StrongPass123",
+  "password2": "StrongPass123"
+}
+
+###
+
+### 1.20  Corner Case — Wrong HTTP method (GET)  →  405
+GET {{baseUrl}}/register/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 2 — LOGIN  (JWT token_obtain_pair)
+# ──────────────────────────────────────────────────────────────
+
+### 2.1  Happy Path — Valid login
+# ⚡ Copy "access" and "refresh" from the response into
+#    @accessToken and @refreshToken below.
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": "validuser@example.com",
+  "password": "StrongPass123"
+}
+
+###
+
+### 2.2  Happy Path — Login with email that was normalised to lowercase during register
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": "uppercase@example.com",
+  "password": "StrongPass123"
+}
+
+###
+
+### 2.3  Corner Case — Wrong password  →  401
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": "validuser@example.com",
+  "password": "WrongPassword!"
+}
+
+###
+
+### 2.4  Corner Case — Non-existent email  →  401
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": "ghost@example.com",
+  "password": "StrongPass123"
+}
+
+###
+
+### 2.5  Corner Case — Missing email  →  400
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "password": "StrongPass123"
+}
+
+###
+
+### 2.6  Corner Case — Missing password  →  400
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": "validuser@example.com"
+}
+
+###
+
+### 2.7  Corner Case — Empty body  →  400
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{}
+
+###
+
+### 2.8  Corner Case — Empty string credentials  →  400
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": "",
+  "password": ""
+}
+
+###
+
+### 2.9  Corner Case — Null values  →  400
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": null,
+  "password": null
+}
+
+###
+
+### 2.10  Corner Case — SQL injection in email  →  401 or 400 (no crash)
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": "' OR '1'='1",
+  "password": "anything"
+}
+
+###
+
+### 2.11  Corner Case — Wrong Content-Type (form-encoded)  →  400
+POST {{baseUrl}}/login/
+Content-Type: application/x-www-form-urlencoded
+
+email=validuser%40example.com&password=StrongPass123
+
+###
+
+### 2.12  Corner Case — Wrong HTTP method (GET)  →  405
+GET {{baseUrl}}/login/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 3 — TOKEN REFRESH
+# ──────────────────────────────────────────────────────────────
+# 🔑 Paste a valid refresh token from Section 2.1 login response:
+@refreshToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MjAwNDczNywiaWF0IjoxNzcxOTE4MzM3LCJqdGkiOiI0YmEyOGYxYzA3ZDQ0MjgyYWY2NTFkOGQ2ZTg5NzkwYyIsInVzZXJfaWQiOiIxNjg0YjE5MC02ZTljLTRkOTMtYTA5Mi02YWRmMGM5YTlhZDYiLCJ1c2VybmFtZSI6InVwcGVyY2FzZXVzZXIiLCJlbWFpbCI6InVwcGVyY2FzZUBleGFtcGxlLmNvbSIsInN0YXR1cyI6InBlbmRpbmcifQ.m8-8Bv4bLrPxNGsTo3MFoCtx5zoB77aPA-QKbIAOhTY
+
+@accessToken  = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcxOTE4NjM3LCJpYXQiOjE3NzE5MTgzMzcsImp0aSI6IjcxYTVjM2EwODU1YzQ1OGE5Mjc0YzEwNWQ2NGFkZGY2IiwidXNlcl9pZCI6IjE2ODRiMTkwLTZlOWMtNGQ5My1hMDkyLTZhZGYwYzlhOWFkNiIsInVzZXJuYW1lIjoidXBwZXJjYXNldXNlciIsImVtYWlsIjoidXBwZXJjYXNlQGV4YW1wbGUuY29tIiwic3RhdHVzIjoicGVuZGluZyJ9.Wh1uYnG67wKOJhU5ude-whLsTnXD_V3M_CdZLA6KvXI
+
+###
+
+### 3.1  Happy Path — Valid refresh token  →  200 (new access token)
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{refreshToken}}"
+}
+
+###
+
+### 3.2  Corner Case — Empty refresh field  →  400
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": ""
+}
+
+###
+
+### 3.3  Corner Case — Null refresh field  →  400
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": null
+}
+
+###
+
+### 3.4  Corner Case — Missing refresh field  →  400
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{}
+
+###
+
+### 3.5  Corner Case — Random garbage string (invalid token)  →  401
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "thisisnotavalidjwttoken"
+}
+
+###
+
+### 3.6  Corner Case — Structurally valid JWT but wrong secret  →  401
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6OTk5OTk5OTk5OSwianRpIjoiZmFrZWp0aSIsInVzZXJfaWQiOjF9.FAKE_SIGNATURE_HERE"
+}
+
+###
+
+### 3.7  Corner Case — Send access token where refresh is expected  →  401
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{accessToken}}"
+}
+
+###
+
+### 3.8  Corner Case — Wrong HTTP method (GET)  →  405
+GET {{baseUrl}}/token/refresh/
+
+###
+
+### 3.9  Corner Case — Reuse refresh token after it was blacklisted
+#         (Run after Section 4 logout first, then come back here)
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{refreshToken}}"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 4 — LOGOUT  (TokenBlacklistView)
+# ──────────────────────────────────────────────────────────────
+
+### 4.1  Happy Path — Valid logout (blacklist refresh token)  →  200
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": "{{refreshToken}}"
+}
+
+###
+
+### 4.2  Corner Case — Logout with the same token a second time  →  401
+#         (token already blacklisted — confirms one-time-use semantics)
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": "{{refreshToken}}"
+}
+
+###
+
+### 4.3  Corner Case — Empty refresh field  →  400
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": ""
+}
+
+###
+
+### 4.4  Corner Case — Missing refresh field  →  400
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{}
+
+###
+
+### 4.5  Corner Case — Null refresh  →  400
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": null
+}
+
+###
+
+### 4.6  Corner Case — Random garbage token  →  400 or 401
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": "randomgarbagetoken12345"
+}
+
+###
+
+### 4.7  Corner Case — Structurally valid token but wrong secret  →  401
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6OTk5OTk5OTk5OSwianRpIjoiZmFrZWp0aSIsInVzZXJfaWQiOjF9.FAKE_SIGNATURE_HERE"
+}
+
+###
+
+### 4.8  Corner Case — Send access token to logout instead of refresh  →  401
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": "{{accessToken}}"
+}
+
+###
+
+### 4.9  Corner Case — Wrong HTTP method (GET)  →  405
+GET {{baseUrl}}/logout/
+
+###
+
+### 4.10  Corner Case — Wrong HTTP method (DELETE)  →  405
+DELETE {{baseUrl}}/logout/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 5 — END-TO-END FLOW CHECKS
+# ──────────────────────────────────────────────────────────────
+
+### 5.1  Register a fresh user for flow testing
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+  "email": "flowtest@example.com",
+  "username": "flowtest",
+  "password": "FlowTest@123",
+  "password2": "FlowTest@123"
+}
+
+###
+
+### 5.2  Login with the fresh user — capture tokens
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "email": "flowtest@example.com",
+  "password": "FlowTest@123"
+}
+
+###
+# ↳ Copy "access" → @newAccessToken, "refresh" → @newRefreshToken
+
+@newRefreshToken  = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MjAwNTQ0MSwiaWF0IjoxNzcxOTE5MDQxLCJqdGkiOiJjYWNmYTlhNWE3Yzc0MzcyYTFhMjk5MDAyN2Y5MDMzNSIsInVzZXJfaWQiOiJmYmJmNGFmYy0xY2EyLTQzZmUtYjkwZi1lMjBiNmRlMWU4MGQiLCJ1c2VybmFtZSI6ImZsb3d0ZXN0IiwiZW1haWwiOiJmbG93dGVzdEBleGFtcGxlLmNvbSIsInN0YXR1cyI6InBlbmRpbmcifQ.-5ZXig6_QDHyyGzSIsG6l0ZsP_FmwbHselZVd2ENcec
+@newAccessToken= eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcxOTE5MzQxLCJpYXQiOjE3NzE5MTkwNDEsImp0aSI6IjFhYTI5Yzc4MzI1ZjQ2NjE5OWI1YWJkYjAxNTY4YjlkIiwidXNlcl9pZCI6ImZiYmY0YWZjLTFjYTItNDNmZS1iOTBmLWUyMGI2ZGUxZTgwZCIsInVzZXJuYW1lIjoiZmxvd3Rlc3QiLCJlbWFpbCI6ImZsb3d0ZXN0QGV4YW1wbGUuY29tIiwic3RhdHVzIjoicGVuZGluZyJ9.ZN0JT8oE3YLq9Jz_MqkAa5s0OB7SpiwDqZ1CMEh7vUw
+
+### 5.3  Refresh the token to get a new access token
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{newRefreshToken}}"
+}
+
+###
+
+### 5.4  Logout (blacklist the refresh token)
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": "{{newRefreshToken}}"
+}
+
+###
+
+### 5.5  Attempt to refresh after logout  →  401  (token is blacklisted)
+POST {{baseUrl}}/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{newRefreshToken}}"
+}
+
+###
+
+### 5.6  Attempt to logout again after logout  →  401  (already blacklisted)
+POST {{baseUrl}}/logout/
+Content-Type: application/json
+
+{
+  "refresh": "{{newRefreshToken}}"
+}
+
+###

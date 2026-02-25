@@ -1,0 +1,856 @@
+### ============================================================
+###  NEFREX — KPIs Endpoint Tests
+###  Base URL : http://localhost:8000/api/kpis/
+###  Endpoints:
+###    GET/POST              kpis/
+###    GET/PATCH/DELETE       kpis/{code}/
+###    POST                   kpis/{code}/capabilities/add/
+###    POST                   kpis/{code}/capabilities/remove/
+###
+###  HOW TO USE
+###  ----------
+###  1. Run the server: python manage.py runserver
+###  2. Prerequisites: Create a MeasurementUnit first via
+###     POST /api/kpis/measurement-units/ and save its id.
+###     An active Capability must also exist; save its code.
+###  3. Replace placeholder values ({MEASUREMENT_UNIT_ID},
+###     {ACTIVE_CAP_CODE}, {code_from_KPI_CREATE_01}, etc.)
+###     with real values from responses.
+###  NOTES:
+###    - Detail lookup is by 'code' (format: KPI-XXXX)
+###    - name_english, formula are stored lowercase
+###    - frequency choices: ANNUALLY | MONTHLY | WEEKLY | SEMESTERLY
+###    - preferred_trend: true=higher is better, false=lower is better
+###    - Delete is HARD delete
+### ============================================================
+
+@baseUrl = http://localhost:8000/api/kpis
+
+# ── Replace these with real values before running ──
+@MEASUREMENT_UNIT_ID = 00000000-0000-0000-0000-000000000001
+@ACTIVE_CAP_CODE = CAP-116
+
+
+# ──────────────────────────────────────────────────────────────
+# PREREQUISITES — Create MeasurementUnit and note the id
+# ──────────────────────────────────────────────────────────────
+
+### PREREQ — Create Percentage measurement unit
+POST {{baseUrl}}/measurement-units/
+Content-Type: application/json
+
+{
+  "name_arabic": "النسبة المئوية",
+  "name_english": "Percentage",
+  "type_arabic": "نسبة",
+  "type_english": "PERCENTAGE"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 1 — CREATE (POST kpis/)
+# ──────────────────────────────────────────────────────────────
+
+### KPI_CREATE_01 — Minimal required fields only — code and target auto-generated  →  201
+# Save returned code as {code_from_KPI_CREATE_01}
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل النجاح",
+  "name_english": "Pass Rate"
+}
+
+###
+
+### KPI_CREATE_02 — All fields provided — manual code, with measurement unit and target  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل الحضور",
+  "name_english": "Attendance Rate",
+  "code": "KPI-ATTEND",
+  "description_arabic": "قياس معدل حضور الطلاب",
+  "description_english": "Measures student attendance percentage",
+  "frequency": "MONTHLY",
+  "preferred_trend": true,
+  "formula": "ATTENDED / TOTAL * 100",
+  "measurement_unit_id": "{{MEASUREMENT_UNIT_ID}}",
+  "target": {
+    "target_value": 90.0,
+    "tolerance_low": 5.0,
+    "tolerance_high": 5.0
+  }
+}
+
+###
+
+### KPI_CREATE_03 — With capability_codes list  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل الإنجاز الأكاديمي",
+  "name_english": "Academic Achievement Rate",
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### KPI_CREATE_04 — preferred_trend false — lower is better  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل الرسوب",
+  "name_english": "Failure Rate",
+  "preferred_trend": false,
+  "frequency": "SEMESTERLY"
+}
+
+###
+
+### KPI_CREATE_05 — name_english with mixed case — stored lowercase  →  201
+# Save returned code as {code_from_KPI_CREATE_05} for delete test
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل التسرب",
+  "name_english": "DROPOUT Rate UPPER"
+}
+
+###
+
+### KPI_CREATE_06 — name_arabic with surrounding whitespace — stripped  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "  معدل القبول  ",
+  "name_english": "Acceptance Rate"
+}
+
+###
+
+### KPI_CREATE_07 — frequency WEEKLY  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل إنجاز المهام الأسبوعي",
+  "name_english": "Weekly Task Completion Rate",
+  "frequency": "WEEKLY"
+}
+
+###
+
+### KPI_CREATE_08 — measurement_unit_id set to null explicitly — nullable FK  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل الإجازات",
+  "name_english": "Leave Rate",
+  "measurement_unit_id": null
+}
+
+###
+
+### KPI_CREATE_09 — Empty capability_codes list — no capabilities  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل التميز",
+  "name_english": "Excellence Rate",
+  "capability_codes": []
+}
+
+###
+
+### KPI_CREATE_10 — Custom target with only target_value provided  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل الاستبقاء",
+  "name_english": "Retention Rate",
+  "target": {
+    "target_value": 85.0
+  }
+}
+
+###
+
+### KPI_CREATE_11 — Extra/unknown fields silently ignored  →  201
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "مؤشر مجهول",
+  "name_english": "Unknown Field KPI",
+  "nonexistent_field": "should be ignored",
+  "hacked": true
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 2 — CREATE VALIDATION ERRORS
+# ──────────────────────────────────────────────────────────────
+
+### KPI_CREATE_ERR_01 — Missing name_arabic  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_english": "Missing Arabic KPI"
+}
+
+###
+
+### KPI_CREATE_ERR_02 — Missing name_english  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون اسم انجليزي"
+}
+
+###
+
+### KPI_CREATE_ERR_03 — Empty body  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{}
+
+###
+
+### KPI_CREATE_ERR_04 — Empty string for name_arabic  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "",
+  "name_english": "Valid English"
+}
+
+###
+
+### KPI_CREATE_ERR_05 — Empty string for name_english  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم عربي صحيح",
+  "name_english": ""
+}
+
+###
+
+### KPI_CREATE_ERR_06 — Duplicate name_english — run after KPI_CREATE_01  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم عربي مختلف",
+  "name_english": "Pass Rate"
+}
+
+###
+
+### KPI_CREATE_ERR_07 — Duplicate name_arabic — run after KPI_CREATE_01  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل النجاح",
+  "name_english": "Totally Different English"
+}
+
+###
+
+### KPI_CREATE_ERR_08 — Duplicate manual code — run after KPI_CREATE_02  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم جديد تماما",
+  "name_english": "Brand New Name",
+  "code": "KPI-ATTEND"
+}
+
+###
+
+### KPI_CREATE_ERR_09 — Invalid frequency value  →  400
+# Accepted values: ANNUALLY, MONTHLY, WEEKLY, SEMESTERLY
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "تكرار غير صحيح",
+  "name_english": "Bad Frequency KPI",
+  "frequency": "DAILY"
+}
+
+###
+
+### KPI_CREATE_ERR_10 — Non-existent measurement_unit_id UUID  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "وحدة قياس غير موجودة",
+  "name_english": "Nonexistent Unit KPI",
+  "measurement_unit_id": "00000000-0000-0000-0000-000000000000"
+}
+
+###
+
+### KPI_CREATE_ERR_11 — Invalid measurement_unit_id — not a UUID  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "معرف قياس غير صالح",
+  "name_english": "Invalid Unit ID KPI",
+  "measurement_unit_id": "not-a-uuid"
+}
+
+###
+
+### KPI_CREATE_ERR_12 — Invalid capability code (does not exist)  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة غير موجودة",
+  "name_english": "Nonexistent Capability KPI",
+  "capability_codes": ["CAP-GHOST"]
+}
+
+###
+
+### KPI_CREATE_ERR_13 — name_english over max_length (100 chars)  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم طويل جدا",
+  "name_english": "This KPI English name is intentionally way too long and it exceeds one hundred characters which is the maximum allowed value"
+}
+
+###
+
+### KPI_CREATE_ERR_14 — code over max_length (30 chars)  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "كود طويل",
+  "name_english": "Long Code KPI",
+  "code": "KPI-THIS-CODE-IS-WAY-TOO-LONG-TO-FIT"
+}
+
+###
+
+### KPI_CREATE_ERR_15 — preferred_trend with invalid value (non-boolean)  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "قيمة منطقية خاطئة",
+  "name_english": "Bad Boolean Trend",
+  "preferred_trend": "yes"
+}
+
+###
+
+### KPI_CREATE_ERR_16 — target with invalid field types  →  400
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "هدف غير صحيح",
+  "name_english": "Bad Target KPI",
+  "target": {
+    "target_value": "not-a-number",
+    "tolerance_low": "abc"
+  }
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 3 — RETRIEVE
+# ──────────────────────────────────────────────────────────────
+
+### KPI_GET_01 — List all KPIs  →  200
+GET {{baseUrl}}/kpis/
+
+###
+
+### KPI_GET_02 — Get by code (KPI-ATTEND) — run after KPI_CREATE_02  →  200
+GET {{baseUrl}}/kpis/KPI-ATTEND/
+
+###
+
+### KPI_GET_ERR_01 — Get by non-existent code  →  404
+GET {{baseUrl}}/kpis/KPI-GHOST/
+
+###
+
+### KPI_GET_ERR_02 — Get by name instead of code  →  404
+GET {{baseUrl}}/kpis/Pass Rate/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 4 — UPDATE (PATCH kpis/{code}/)
+# ──────────────────────────────────────────────────────────────
+
+### KPI_UPDATE_01 — PATCH — change name_arabic only  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل الحضور المحدث"
+}
+
+###
+
+### KPI_UPDATE_02 — PATCH — change name_english (stored lowercase)  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "name_english": "Updated Attendance Rate"
+}
+
+###
+
+### KPI_UPDATE_03 — PATCH — change frequency  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "frequency": "ANNUALLY"
+}
+
+###
+
+### KPI_UPDATE_04 — PATCH — update target values only  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "target": {
+    "target_value": 95.0,
+    "tolerance_low": 2.0,
+    "tolerance_high": 2.0
+  }
+}
+
+###
+
+### KPI_UPDATE_05 — PATCH — deactivate KPI  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "is_active": false
+}
+
+###
+
+### KPI_UPDATE_06 — PATCH — re-activate KPI  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "is_active": true
+}
+
+###
+
+### KPI_UPDATE_07 — PATCH — change formula (stored lowercase)  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "formula": "PRESENT / ENROLLED * 100"
+}
+
+###
+
+### KPI_UPDATE_08 — PATCH — replace capability_codes (set operation)  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### KPI_UPDATE_09 — PATCH — remove all capabilities by passing empty list  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "capability_codes": []
+}
+
+###
+
+### KPI_UPDATE_10 — PATCH — change measurement_unit  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "measurement_unit_id": "{{MEASUREMENT_UNIT_ID}}"
+}
+
+###
+
+### KPI_UPDATE_11 — PATCH — remove measurement_unit (set to null)  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "measurement_unit_id": null
+}
+
+###
+
+### KPI_UPDATE_12 — PATCH — empty body no-op  →  200
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{}
+
+###
+
+### KPI_UPDATE_ERR_01 — Update to a duplicate name_english  →  400
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "name_english": "Pass Rate"
+}
+
+###
+
+### KPI_UPDATE_ERR_02 — Update to a duplicate name_arabic  →  400
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "name_arabic": "معدل النجاح"
+}
+
+###
+
+### KPI_UPDATE_ERR_03 — Update with invalid frequency  →  400
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "frequency": "HOURLY"
+}
+
+###
+
+### KPI_UPDATE_ERR_04 — Update non-existent KPI code  →  404
+PATCH {{baseUrl}}/kpis/KPI-GHOST/
+Content-Type: application/json
+
+{
+  "name_arabic": "مؤشر وهمي"
+}
+
+###
+
+### KPI_UPDATE_ERR_05 — Update measurement_unit_id to invalid UUID  →  400
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "measurement_unit_id": "not-a-uuid"
+}
+
+###
+
+### KPI_UPDATE_ERR_06 — Update capability_codes with non-existent code  →  400
+PATCH {{baseUrl}}/kpis/KPI-ATTEND/
+Content-Type: application/json
+
+{
+  "capability_codes": ["CAP-DOES-NOT-EXIST"]
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 5 — CAPABILITIES ADD/REMOVE
+# Replace {code_from_KPI_CREATE_01} with the auto-generated code
+# ──────────────────────────────────────────────────────────────
+
+### KPI_CAP_ADD_01 — Add a capability to a KPI  →  200
+POST {{baseUrl}}/kpis/KPI-ATTEND/capabilities/add/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### KPI_CAP_ADD_02 — Add already-attached capability — silently ignored (idempotent)  →  200
+POST {{baseUrl}}/kpis/KPI-ATTEND/capabilities/add/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### KPI_CAP_REMOVE_01 — Remove an attached capability  →  200
+POST {{baseUrl}}/kpis/KPI-ATTEND/capabilities/remove/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### KPI_CAP_REMOVE_02 — Remove a capability not attached — silently ignored (idempotent)  →  200
+POST {{baseUrl}}/kpis/KPI-ATTEND/capabilities/remove/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### KPI_CAP_ERR_01 — Add capability to non-existent KPI  →  404
+POST {{baseUrl}}/kpis/KPI-GHOST/capabilities/add/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### KPI_CAP_ERR_02 — Add with invalid capability code  →  400
+POST {{baseUrl}}/kpis/KPI-ATTEND/capabilities/add/
+Content-Type: application/json
+
+{
+  "capability_codes": ["CAP-GHOST-9999"]
+}
+
+###
+
+### KPI_CAP_ERR_03 — Remove with invalid capability code  →  400
+POST {{baseUrl}}/kpis/KPI-ATTEND/capabilities/remove/
+Content-Type: application/json
+
+{
+  "capability_codes": ["CAP-GHOST-9999"]
+}
+
+###
+
+### KPI_CAP_ERR_04 — Empty capability_codes list on add  →  200 (no-op)
+POST {{baseUrl}}/kpis/KPI-ATTEND/capabilities/add/
+Content-Type: application/json
+
+{
+  "capability_codes": []
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 6 — DELETE
+# Replace placeholder code with code from KPI_CREATE_05
+# ──────────────────────────────────────────────────────────────
+
+### KPI_DELETE_01 — Hard delete a KPI  →  204
+# Replace with code from KPI_CREATE_05 ('dropout rate upper')
+DELETE {{baseUrl}}/kpis/KPI-DROPOUT/
+
+###
+
+### KPI_DELETE_VERIFY_01 — GET deleted KPI — must 404
+GET {{baseUrl}}/kpis/KPI-DROPOUT/
+
+###
+
+### KPI_DELETE_ERR_01 — Delete non-existent code  →  404
+DELETE {{baseUrl}}/kpis/KPI-GHOST-999/
+
+###
+
+### KPI_DELETE_ERR_02 — Repeat delete — idempotency  →  404
+DELETE {{baseUrl}}/kpis/KPI-DROPOUT/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 7 — INTEGRATION SCENARIOS
+# ──────────────────────────────────────────────────────────────
+
+### INT_KPI_01 Step 1 — Create lifecycle KPI  →  201 (save code as lifecycle_code)
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "مؤشر دورة الحياة",
+  "name_english": "Lifecycle KPI",
+  "frequency": "MONTHLY",
+  "target": {
+    "target_value": 75.0,
+    "tolerance_low": 5.0,
+    "tolerance_high": 5.0
+  }
+}
+
+###
+
+### INT_KPI_01 Step 2 — GET lifecycle KPI  →  200
+GET {{baseUrl}}/kpis/KPI-LIFECYCLE/
+
+###
+
+### INT_KPI_01 Step 3 — PATCH name and frequency  →  200
+PATCH {{baseUrl}}/kpis/KPI-LIFECYCLE/
+Content-Type: application/json
+
+{
+  "name_arabic": "مؤشر دورة الحياة المحدث",
+  "frequency": "ANNUALLY"
+}
+
+###
+
+### INT_KPI_01 Step 4 — PATCH target  →  200
+PATCH {{baseUrl}}/kpis/KPI-LIFECYCLE/
+Content-Type: application/json
+
+{
+  "target": {
+    "target_value": 80.0
+  }
+}
+
+###
+
+### INT_KPI_01 Step 5 — Deactivate KPI  →  200
+PATCH {{baseUrl}}/kpis/KPI-LIFECYCLE/
+Content-Type: application/json
+
+{
+  "is_active": false
+}
+
+###
+
+### INT_KPI_01 Step 6 — DELETE  →  204
+DELETE {{baseUrl}}/kpis/KPI-LIFECYCLE/
+
+###
+
+### INT_KPI_01 Step 7 — GET deleted — must 404
+GET {{baseUrl}}/kpis/KPI-LIFECYCLE/
+
+###
+
+### INT_KPI_02 Step 1 — Create capability cycle KPI  →  201 (save code as cap_cycle_code)
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "مؤشر اختبار القدرات",
+  "name_english": "Capability Cycle KPI"
+}
+
+###
+
+### INT_KPI_02 Step 2 — Add capability  →  200
+POST {{baseUrl}}/kpis/KPI-CAPCYCLE/capabilities/add/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### INT_KPI_02 Step 3 — Add same capability again — idempotent  →  200
+POST {{baseUrl}}/kpis/KPI-CAPCYCLE/capabilities/add/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### INT_KPI_02 Step 4 — Remove capability  →  200
+POST {{baseUrl}}/kpis/KPI-CAPCYCLE/capabilities/remove/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### INT_KPI_02 Step 5 — Remove same capability again — idempotent  →  200
+POST {{baseUrl}}/kpis/KPI-CAPCYCLE/capabilities/remove/
+Content-Type: application/json
+
+{
+  "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
+}
+
+###
+
+### INT_KPI_03 Step 1 — Auto code KPI A  →  201 (save code as auto_code_a)
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "مؤشر أ",
+  "name_english": "Auto Code KPI A"
+}
+
+###
+
+### INT_KPI_03 Step 2 — Auto code KPI B  →  201 (save code as auto_code_b; must differ from auto_code_a)
+POST {{baseUrl}}/kpis/
+Content-Type: application/json
+
+{
+  "name_arabic": "مؤشر ب",
+  "name_english": "Auto Code KPI B"
+}
+
+###

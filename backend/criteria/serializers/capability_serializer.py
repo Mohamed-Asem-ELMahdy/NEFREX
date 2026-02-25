@@ -1,15 +1,14 @@
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
 
-from criteria.models.capability_model import Capability, MaturityLevel
+from criteria.models.capability_model import Capability
 from criteria.models.criterion_model import Criterion
-from criteria.selectors.criterion_selectors import active_criterion
 
 
 class CriterionShortOutputSerializer(serializers.ModelSerializer):
     class Meta:
         model = Criterion
-        fields = ['code', 'name']
+        fields = ['code', 'name_arabic', 'name_english']
 
 
 class CapababilityOutputSerializer(serializers.ModelSerializer):
@@ -20,11 +19,13 @@ class CapababilityOutputSerializer(serializers.ModelSerializer):
         model = Capability
         fields = [
             'code',
-            'name',
+            'name_arabic',
+            'name_english',
             'criterion',
-            'weight',
-            'description',
-            'maturity_level',
+            'description_arabic',
+            'description_english',
+            'maturity_level_arabic',
+            'maturity_level_english',
             'is_active',
         ]
 
@@ -40,31 +41,44 @@ class CapabilityInputSerializer(serializers.Serializer):
             )
         ],
     )
-    name = serializers.CharField(
+    name_arabic = serializers.CharField(
         max_length=50,
         validators=[
             UniqueValidator(
                 queryset=Capability.objects.all(),
-                message='A capability with this name already exists.',
+                message='A capability with this Arabic name already exists.',
+            )
+        ],
+    )
+    name_english = serializers.CharField(
+        max_length=50,
+        validators=[
+            UniqueValidator(
+                queryset=Capability.objects.all(),
+                message='A capability with this English name already exists.',
             )
         ],
     )
 
     # This enforces that you can only link to an ACTIVE criterion
     criterion_code = serializers.SlugRelatedField(
-        queryset=active_criterion(),
+        queryset=Criterion.objects.all(),
         slug_field='code',
         source='criterion',
         required=True,
         error_messages={'does_not_exist': 'The selected criterion is either inactive or does not exist.'},
     )
 
-    weight = serializers.FloatField(default=0.0)
-    description = serializers.CharField(allow_blank=True, required=False, default='')
-    maturity_level = serializers.ChoiceField(choices=MaturityLevel.choices, default=MaturityLevel.LOW)
+    description_arabic = serializers.CharField(allow_blank=True, required=False, default='')
+    description_english = serializers.CharField(allow_blank=True, required=False, default='')
+    maturity_level_arabic = serializers.CharField(allow_blank=True, required=False, default='low')
+    maturity_level_english = serializers.CharField(allow_blank=True, required=False, default='low')
     is_active = serializers.BooleanField(default=True)
 
-    def validate_weight(self, value):
-        if value < 0.0 or value > 1.0:
-            raise serializers.ValidationError('Weight must be between 0.0 and 1.0.')
-        return value
+    def validate(self, data):
+        if 'name_english' in data and isinstance(data['name_english'], str):
+            data['name_english'] = data['name_english'].strip().lower()
+        if 'name_arabic' in data and isinstance(data['name_arabic'], str):
+            data['name_arabic'] = data['name_arabic'].strip()
+
+        return data

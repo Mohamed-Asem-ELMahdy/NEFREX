@@ -1,16 +1,14 @@
 from drf_spectacular.utils import OpenApiResponse, extend_schema
-from rest_framework import status
-from rest_framework.response import Response
-from rest_framework.views import APIView
-
-from kpis.models.academic_term_model import AcademicTerm
-from kpis.selectors.academic_term_selectors import academic_term_list, get_academic_term_by_name
+from kpis.selectors.academic_term_selectors import academic_term_list, get_academic_term_by_id
 from kpis.serializers.academic_term_serializer import (
     AcademicTermCreateSerializer,
     AcademicTermOutputSerializer,
     AcademicTermUpdateSerializer,
 )
-from kpis.services.academic_term_service import delete_academic_term, update_academic_term
+from kpis.services.academic_term_service import create_academic_term, delete_academic_term, update_academic_term
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 
 class AcademicTermListCreateAPI(APIView):
@@ -47,7 +45,7 @@ class AcademicTermListCreateAPI(APIView):
         """Create a new academic term"""
         serializer = AcademicTermCreateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        academic_term = AcademicTerm.objects.create(**serializer.validated_data)
+        academic_term = create_academic_term(**serializer.validated_data)
         return Response(AcademicTermOutputSerializer(academic_term).data, status=status.HTTP_201_CREATED)
 
 
@@ -55,7 +53,7 @@ class AcademicTermDetailAPI(APIView):
     @extend_schema(
         tags=['Academic Terms'],
         summary='Retrieve an academic term',
-        description='Get details of a specific academic term by its name.',
+        description='Get details of a specific academic term by its id.',
         responses={
             200: OpenApiResponse(
                 response=AcademicTermOutputSerializer, description='Academic term details retrieved successfully'
@@ -63,9 +61,9 @@ class AcademicTermDetailAPI(APIView):
             404: OpenApiResponse(description='Academic term not found'),
         },
     )
-    def get(self, request, name):
-        instance = get_academic_term_by_name(name)
-        if not instance:
+    def get(self, request, id):
+        instance = get_academic_term_by_id(id)
+        if instance is None:
             return Response({'message': 'Academic Term Not Found'}, status=status.HTTP_404_NOT_FOUND)
         serializer = AcademicTermOutputSerializer(instance)
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -83,9 +81,9 @@ class AcademicTermDetailAPI(APIView):
             400: OpenApiResponse(description='Validation error'),
         },
     )
-    def patch(self, request, name):
+    def patch(self, request, id):
         """Update an existing academic term"""
-        instance = get_academic_term_by_name(name)
+        instance = get_academic_term_by_id(id)
         if not instance:
             return Response({'details': 'Academic Term Not Found'}, status=status.HTTP_404_NOT_FOUND)
 
@@ -104,9 +102,9 @@ class AcademicTermDetailAPI(APIView):
             404: OpenApiResponse(description='Academic term not found'),
         },
     )
-    def delete(self, request, name):
+    def delete(self, request, id):
         """Delete an academic term"""
-        instance = get_academic_term_by_name(name)
+        instance = get_academic_term_by_id(id)
         if not instance:
             return Response({'details': 'Academic Term Not Found'}, status=status.HTTP_404_NOT_FOUND)
         delete_academic_term(instance)

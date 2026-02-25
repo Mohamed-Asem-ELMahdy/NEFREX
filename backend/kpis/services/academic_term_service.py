@@ -1,10 +1,10 @@
 from django.core.exceptions import ValidationError
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
+from kpis.models.academic_term_model import AcademicTerm
 from rest_framework.exceptions import ValidationError as DRFValidationError
 
-from kpis.models.academic_term_model import AcademicTerm
 
-
+@transaction.atomic
 def create_academic_term(**validated_data) -> AcademicTerm:
     """Create a new academic term"""
     academic_term = AcademicTerm(**validated_data)
@@ -18,6 +18,7 @@ def create_academic_term(**validated_data) -> AcademicTerm:
         raise DRFValidationError({'detail': 'Database integrity error'}) from ie
 
 
+@transaction.atomic
 def update_academic_term(academic_term: AcademicTerm, **validated_data) -> AcademicTerm:
     """Update an existing academic term"""
 
@@ -34,5 +35,6 @@ def update_academic_term(academic_term: AcademicTerm, **validated_data) -> Acade
         raise DRFValidationError({'detail': 'Database integrity error'}) from ie
 
 
+@transaction.atomic
 def delete_academic_term(academic_term: AcademicTerm):
     academic_term.delete()

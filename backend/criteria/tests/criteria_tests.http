@@ -1,0 +1,1087 @@
+### ============================================================
+###  NEFREX — Criteria & Capabilities Endpoint Tests
+###  Base URL : http://localhost:8000/api/criteria/
+###  Endpoints:
+###    GET/POST           criterion/
+###    GET/PATCH/DELETE     criterion/{criterion_code}/
+###    GET/POST           capability/
+###    GET/PATCH/DELETE     capability/{code}/
+###
+###  HOW TO USE
+###  ----------
+###  1. Run the server: python manage.py runserver
+###  2. Run CREATE tests first — save returned codes.
+###  3. Replace placeholder codes (e.g. {valid_code},
+###     {active_criterion_code}, etc.) with real values.
+###  NOTES:
+###    - weight must be between 0.0 and 1.0
+###    - Maturity levels: LOW | MEDIUM | HIGH (stored uppercase)
+###    - Code is auto-generated if not provided (CRIT- or CAP-)
+###    - name_english is stored lowercase
+###    - Delete is SOFT-delete (sets is_active=false)
+###    - Deleting a criterion cascades soft-delete to capabilities
+### ============================================================
+
+@baseUrl = http://localhost:8000/api/criteria
+
+# ── Replace these with real values before running ──
+@valid_criterion_code = CRIT-3827
+@active_criterion_code = CRIT-3827
+@inactive_criterion_code = CRIT-INACTIVE-001
+@valid_cap_code = CAP-CUSTOM-001
+@inactive_cap_code = CAP-INACTIVE-001
+
+
+# ══════════════════════════════════════════════════════════════
+# PART 1 — CRITERION
+# ══════════════════════════════════════════════════════════════
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 1 — CRITERION CREATE (POST criterion/)
+# ──────────────────────────────────────────────────────────────
+
+### CRIT_CREATE_01 — Minimal required fields only (defaults applied)  →  201
+# Save returned code for subsequent tests
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار الجودة",
+  "name_english": "Quality Criterion"
+}
+
+###
+
+### CRIT_CREATE_02 — All fields provided explicitly  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "code": "CRIT-CUSTOM-001",
+  "name_arabic": "معيار الأداء",
+  "name_english": "Performance Criterion",
+  "weight": 0.75,
+  "description_arabic": "وصف معيار الأداء بالعربية",
+  "description_english": "Performance criterion description",
+  "maturity_level_arabic": "HIGH",
+  "maturity_level_english": "MEDIUM",
+  "is_active": true
+}
+
+###
+
+### CRIT_CREATE_03 — Weight at exact boundary 0.0  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار الحد الأدنى",
+  "name_english": "Minimum Boundary",
+  "weight": 0.0
+}
+
+###
+
+### CRIT_CREATE_04 — Weight at exact boundary 1.0  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار الحد الأقصى",
+  "name_english": "Maximum Boundary",
+  "weight": 1.0
+}
+
+###
+
+### CRIT_CREATE_05 — Weight at small float precision 0.001  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار الدقة",
+  "name_english": "Precision Weight",
+  "weight": 0.001
+}
+
+###
+
+### CRIT_CREATE_06 — Created as inactive from the start  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار غير نشط",
+  "name_english": "Inactive From Start",
+  "is_active": false
+}
+
+###
+
+### CRIT_CREATE_07 — Maturity levels provided in lowercase — stored uppercase  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار مستوى صغير",
+  "name_english": "Lowercase Maturity",
+  "maturity_level_arabic": "low",
+  "maturity_level_english": "high"
+}
+
+###
+
+### CRIT_CREATE_08 — Different maturity levels for Arabic and English  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار مختلف",
+  "name_english": "Mixed Maturity Levels",
+  "maturity_level_arabic": "HIGH",
+  "maturity_level_english": "LOW"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 2 — CRITERION CREATE VALIDATION ERRORS
+# ──────────────────────────────────────────────────────────────
+
+### CRIT_CREATE_ERR_01 — Missing name_arabic  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_english": "Missing Arabic Name"
+}
+
+###
+
+### CRIT_CREATE_ERR_02 — Missing name_english  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون اسم انجليزي"
+}
+
+###
+
+### CRIT_CREATE_ERR_03 — Missing both required names  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "weight": 0.5
+}
+
+###
+
+### CRIT_CREATE_ERR_04 — Empty request body  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{}
+
+###
+
+### CRIT_CREATE_ERR_05 — Weight above maximum (1.01)  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "وزن فوق الحد",
+  "name_english": "Weight Over Max",
+  "weight": 1.01
+}
+
+###
+
+### CRIT_CREATE_ERR_06 — Weight negative value (-0.1)  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "وزن سالب",
+  "name_english": "Negative Weight",
+  "weight": -0.1
+}
+
+###
+
+### CRIT_CREATE_ERR_07 — Weight extremely large value  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "وزن كبير جدا",
+  "name_english": "Extreme Weight",
+  "weight": 999999.99
+}
+
+###
+
+### CRIT_CREATE_ERR_08 — Weight as string (type mismatch)  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "وزن نصي",
+  "name_english": "String Weight",
+  "weight": "not_a_number"
+}
+
+###
+
+### CRIT_CREATE_ERR_09 — Duplicate name_english — run after CRIT_CREATE_01  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم عربي جديد",
+  "name_english": "Quality Criterion"
+}
+
+###
+
+### CRIT_CREATE_ERR_10 — Duplicate name_arabic — run after CRIT_CREATE_01  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار الجودة",
+  "name_english": "Unique English Name"
+}
+
+###
+
+### CRIT_CREATE_ERR_11 — Duplicate code — run after CRIT_CREATE_02  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "code": "CRIT-CUSTOM-001",
+  "name_arabic": "اسم فريد",
+  "name_english": "Unique Name Here"
+}
+
+###
+
+### CRIT_CREATE_ERR_12 — Invalid maturity level value  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "مستوى خاطئ",
+  "name_english": "Invalid Maturity",
+  "maturity_level_arabic": "ULTRA_HIGH"
+}
+
+###
+
+### CRIT_CREATE_ERR_13 — name_english exceeds max_length (50 chars)  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم طويل",
+  "name_english": "This name is way too long and exceeds the fifty character maximum limit set"
+}
+
+###
+
+### CRIT_CREATE_ERR_14 — name_arabic exceeds max_length (50 chars)  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "هذا الاسم طويل جدا ويتجاوز الحد الأقصى المسموح به وهو خمسون حرفا فقط لا غير",
+  "name_english": "Long Arabic Name"
+}
+
+###
+
+### CRIT_CREATE_ERR_15 — Empty string for name_english  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم فارغ",
+  "name_english": ""
+}
+
+###
+
+### CRIT_CREATE_ERR_17 — is_active as string instead of boolean  →  400
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "نشط نصي",
+  "name_english": "String Active",
+  "is_active": "yes"
+}
+
+###
+
+### CRIT_CREATE_ERR_18 — Extra/unknown fields submitted — silently ignored  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "حقول اضافية",
+  "name_english": "Extra Fields",
+  "unknown_field": "some_value",
+  "another_fake": 123
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 3 — CRITERION RETRIEVE
+# ──────────────────────────────────────────────────────────────
+
+### CRIT_GET_01 — Get all criteria (list endpoint)  →  200
+GET {{baseUrl}}/criterion/
+
+###
+
+### CRIT_GET_02 — Get single criterion by valid code  →  200
+GET {{baseUrl}}/criterion/{{valid_criterion_code}}/
+
+###
+
+### CRIT_GET_ERR_01 — Get criterion with non-existent code  →  404
+GET {{baseUrl}}/criterion/NON-EXISTENT-CODE/
+
+###
+
+### CRIT_GET_ERR_02 — Get criterion with special characters in code  →  404
+GET {{baseUrl}}/criterion/%3Cscript%3Ealert(1)%3C%2Fscript%3E/
+
+###
+
+### CRIT_GET_ERR_04 — Get criterion with SQL injection attempt in code  →  404
+GET {{baseUrl}}/criterion/'; DROP TABLE criterion;--/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 4 — CRITERION UPDATE (PATCH criterion/{code}/)
+# ──────────────────────────────────────────────────────────────
+
+### CRIT_UPDATE_01 — Partial update — change only weight  →  200
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "weight": 0.85
+}
+
+###
+
+### CRIT_UPDATE_02 — Partial update — change only name_arabic  →  200
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم عربي محدث"
+}
+
+###
+
+### CRIT_UPDATE_03 — Partial update — change description fields  →  200
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "description_arabic": "وصف محدث بالعربية",
+  "description_english": "Updated English description"
+}
+
+###
+
+### CRIT_UPDATE_04 — Partial update — change maturity levels  →  200
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "maturity_level_arabic": "HIGH",
+  "maturity_level_english": "MEDIUM"
+}
+
+###
+
+### CRIT_UPDATE_05 — Soft-deactivate via update  →  200
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "is_active": false
+}
+
+###
+
+### CRIT_UPDATE_06 — Re-activate an inactive criterion  →  200
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "is_active": true
+}
+
+###
+
+### CRIT_UPDATE_07 — Update multiple fields at once  →  200
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم محدث شامل",
+  "name_english": "Comprehensive Update",
+  "weight": 0.65,
+  "maturity_level_arabic": "MEDIUM"
+}
+
+###
+
+### CRIT_UPDATE_ERR_01 — Update with invalid weight (above 1.0)  →  400
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "weight": 1.5
+}
+
+###
+
+### CRIT_UPDATE_ERR_02 — Update name_english to an existing name (duplicate)  →  400
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "name_english": "Quality Criterion"
+}
+
+###
+
+### CRIT_UPDATE_ERR_03 — Update non-existent criterion  →  404
+PATCH {{baseUrl}}/criterion/FAKE-CODE/
+Content-Type: application/json
+
+{
+  "weight": 0.5
+}
+
+###
+
+### CRIT_UPDATE_ERR_04 — Update with invalid maturity level  →  400
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{
+  "maturity_level_arabic": "SUPER"
+}
+
+###
+
+### CRIT_UPDATE_ERR_05 — Update with empty body (no-op, should succeed)  →  200
+PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
+Content-Type: application/json
+
+{}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 5 — CRITERION DELETE (DELETE criterion/{code}/)
+# ──────────────────────────────────────────────────────────────
+
+### CRIT_DELETE_01 — Soft-delete an active criterion  →  204
+DELETE {{baseUrl}}/criterion/{{valid_criterion_code}}/
+
+###
+
+### CRIT_DELETE_02 — Delete an already-inactive criterion (idempotent)  →  204
+DELETE {{baseUrl}}/criterion/{{inactive_criterion_code}}/
+
+###
+
+### CRIT_DELETE_ERR_01 — Delete non-existent criterion  →  404
+DELETE {{baseUrl}}/criterion/DOES-NOT-EXIST/
+
+###
+
+
+# ══════════════════════════════════════════════════════════════
+# PART 2 — CAPABILITY
+# Precondition: At least one active criterion exists.
+# Use {{active_criterion_code}} to refer to it.
+# ══════════════════════════════════════════════════════════════
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 6 — CAPABILITY CREATE (POST capability/)
+# ──────────────────────────────────────────────────────────────
+
+### CAP_CREATE_01 — Minimal required fields — links to an active criterion  →  201
+# Precondition: An active criterion exists (e.g. from CRIT_CREATE_01)
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة التحليل",
+  "name_english": "Analysis Capability",
+  "criterion_code": "{{active_criterion_code}}"
+}
+
+###
+
+### CAP_CREATE_02 — All fields provided explicitly  →  201
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "code": "CAP-CUSTOM-001",
+  "name_arabic": "قدرة البحث",
+  "name_english": "Research Capability",
+  "criterion_code": "{{active_criterion_code}}",
+  "weight": 0.6,
+  "description_arabic": "وصف قدرة البحث",
+  "description_english": "Research capability description",
+  "maturity_level_arabic": "MEDIUM",
+  "maturity_level_english": "HIGH",
+  "is_active": true
+}
+
+###
+
+### CAP_CREATE_03 — Multiple capabilities under same criterion  →  201
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة التقييم",
+  "name_english": "Evaluation Capability",
+  "criterion_code": "{{active_criterion_code}}"
+}
+
+###
+
+### CAP_CREATE_04 — Weight at boundary 1.0  →  201
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة بوزن كامل",
+  "name_english": "Full Weight Cap",
+  "criterion_code": "{{active_criterion_code}}",
+  "weight": 1.0
+}
+
+###
+
+### CAP_CREATE_05 — Created as inactive from the start  →  201
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة غير نشطة",
+  "name_english": "Inactive Capability",
+  "criterion_code": "{{active_criterion_code}}",
+  "is_active": false
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 7 — CAPABILITY CREATE VALIDATION ERRORS
+# ──────────────────────────────────────────────────────────────
+
+### CAP_CREATE_ERR_01 — Missing criterion_code (required FK)  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون معيار",
+  "name_english": "No Criterion"
+}
+
+###
+
+### CAP_CREATE_ERR_02 — Non-existent criterion_code  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار مفقود",
+  "name_english": "Fake Criterion",
+  "criterion_code": "NON-EXISTENT-CRIT"
+}
+
+###
+
+### CAP_CREATE_ERR_03 — Linking to an INACTIVE criterion  →  400
+# Precondition: Use criterion that was soft-deleted by CRIT_DELETE_01
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "ربط بمعيار غير نشط",
+  "name_english": "Link To Inactive",
+  "criterion_code": "{{inactive_criterion_code}}"
+}
+
+###
+
+### CAP_CREATE_ERR_04 — Missing name_arabic  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_english": "No Arabic",
+  "criterion_code": "{{active_criterion_code}}"
+}
+
+###
+
+### CAP_CREATE_ERR_05 — Missing name_english  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "بدون اسم انجليزي",
+  "criterion_code": "{{active_criterion_code}}"
+}
+
+###
+
+### CAP_CREATE_ERR_06 — Missing all required fields  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{}
+
+###
+
+### CAP_CREATE_ERR_07 — Duplicate name_english — run after CAP_CREATE_01  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم عربي فريد",
+  "name_english": "Analysis Capability",
+  "criterion_code": "{{active_criterion_code}}"
+}
+
+###
+
+### CAP_CREATE_ERR_08 — Duplicate name_arabic — run after CAP_CREATE_01  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة التحليل",
+  "name_english": "Unique English Cap",
+  "criterion_code": "{{active_criterion_code}}"
+}
+
+###
+
+### CAP_CREATE_ERR_09 — Duplicate code — run after CAP_CREATE_02  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "code": "CAP-CUSTOM-001",
+  "name_arabic": "كود مكرر",
+  "name_english": "Dup Code Cap",
+  "criterion_code": "{{active_criterion_code}}"
+}
+
+###
+
+### CAP_CREATE_ERR_10 — Weight above maximum (2.0)  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "وزن زائد",
+  "name_english": "Over Weight Cap",
+  "criterion_code": "{{active_criterion_code}}",
+  "weight": 2.0
+}
+
+###
+
+### CAP_CREATE_ERR_11 — Weight negative (-0.5)  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "وزن سالب",
+  "name_english": "Negative Weight Cap",
+  "criterion_code": "{{active_criterion_code}}",
+  "weight": -0.5
+}
+
+###
+
+### CAP_CREATE_ERR_12 — Invalid maturity level  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "مستوى خاطئ",
+  "name_english": "Bad Maturity Cap",
+  "criterion_code": "{{active_criterion_code}}",
+  "maturity_level_arabic": "EXTREME"
+}
+
+###
+
+### CAP_CREATE_ERR_13 — name_english exceeds max_length (50 chars)  →  400
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "اسم طويل",
+  "name_english": "This capability name is intentionally way too long and exceeds fifty characters",
+  "criterion_code": "CRIT-3827"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 8 — CAPABILITY RETRIEVE
+# ──────────────────────────────────────────────────────────────
+
+### CAP_GET_01 — Get all capabilities (list endpoint)  →  200
+GET {{baseUrl}}/capability/
+
+###
+
+### CAP_GET_02 — Get single capability by valid code  →  200
+GET {{baseUrl}}/capability/{{valid_cap_code}}/
+
+###
+
+### CAP_GET_ERR_01 — Get capability with non-existent code  →  404
+GET {{baseUrl}}/capability/FAKE-CAP-CODE/
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 9 — CAPABILITY UPDATE (PATCH capability/{code}/)
+# ──────────────────────────────────────────────────────────────
+
+### CAP_UPDATE_01 — Partial update — change only weight  →  200
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "weight": 0.9
+}
+
+###
+
+### CAP_UPDATE_02 — Partial update — change name_arabic  →  200
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة محدثة"
+}
+
+###
+
+### CAP_UPDATE_03 — Update criterion_code — reassign to different active criterion  →  200
+# Precondition: A second active criterion must exist
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "criterion_code": "CRIT-OTHER-001"
+}
+
+###
+
+### CAP_UPDATE_04 — Update description fields only  →  200
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "description_arabic": "وصف محدث",
+  "description_english": "Updated description"
+}
+
+###
+
+### CAP_UPDATE_05 — Deactivate capability via update  →  200
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "is_active": false
+}
+
+###
+
+### CAP_UPDATE_06 — Empty body update (no-op)  →  200
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{}
+
+###
+
+### CAP_UPDATE_ERR_01 — Update with invalid weight (negative)  →  400
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "weight": -1.0
+}
+
+###
+
+### CAP_UPDATE_ERR_02 — Reassign to inactive criterion  →  400
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "criterion_code": "{{inactive_criterion_code}}"
+}
+
+###
+
+### CAP_UPDATE_ERR_03 — Reassign to non-existent criterion  →  400
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "criterion_code": "GHOST-CRIT"
+}
+
+###
+
+### CAP_UPDATE_ERR_04 — Update non-existent capability  →  404
+PATCH {{baseUrl}}/capability/NO-SUCH-CAP/
+Content-Type: application/json
+
+{
+  "weight": 0.5
+}
+
+###
+
+### CAP_UPDATE_ERR_05 — Update name_english to duplicate value  →  400
+PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
+Content-Type: application/json
+
+{
+  "name_english": "Analysis Capability"
+}
+
+###
+
+
+# ──────────────────────────────────────────────────────────────
+# SECTION 10 — CAPABILITY DELETE
+# ──────────────────────────────────────────────────────────────
+
+### CAP_DELETE_01 — Soft-delete an active capability  →  204
+DELETE {{baseUrl}}/capability/{{valid_cap_code}}/
+
+###
+
+### CAP_DELETE_02 — Delete an already-inactive capability (idempotent)  →  204
+DELETE {{baseUrl}}/capability/{{inactive_cap_code}}/
+
+###
+
+### CAP_DELETE_ERR_01 — Delete non-existent capability  →  404
+DELETE {{baseUrl}}/capability/GHOST-CAP/
+
+###
+
+
+# ══════════════════════════════════════════════════════════════
+# PART 3 — INTEGRATION SCENARIOS
+# ══════════════════════════════════════════════════════════════
+
+### INT_01 Step 1 — Create lifecycle criterion  →  201 (save code as code_from_step_1)
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار دورة الحياة",
+  "name_english": "Lifecycle Criterion",
+  "weight": 0.5
+}
+
+###
+
+### INT_01 Step 2 — Create lifecycle capability  →  201 (save code as code_from_step_2)
+# Replace code_from_step_1 with value from step above
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة دورة الحياة",
+  "name_english": "Lifecycle Capability",
+  "criterion_code": "CRIT-LIFECYCLE"
+}
+
+###
+
+### INT_01 Step 3 — PATCH criterion weight  →  200
+PATCH {{baseUrl}}/criterion/CRIT-LIFECYCLE/
+Content-Type: application/json
+
+{
+  "weight": 0.9
+}
+
+###
+
+### INT_01 Step 4 — PATCH capability weight and maturity  →  200
+PATCH {{baseUrl}}/capability/CAP-LIFECYCLE/
+Content-Type: application/json
+
+{
+  "weight": 0.7,
+  "maturity_level_arabic": "HIGH"
+}
+
+###
+
+### INT_01 Step 5 — DELETE capability  →  204
+DELETE {{baseUrl}}/capability/CAP-LIFECYCLE/
+
+###
+
+### INT_01 Step 6 — DELETE criterion (cascades soft-delete)  →  204
+DELETE {{baseUrl}}/criterion/CRIT-LIFECYCLE/
+
+###
+
+### INT_02 Step 1 — Create cascade criterion  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار التتالي",
+  "name_english": "Cascade Criterion"
+}
+
+###
+
+### INT_02 Step 2 — Create Cascade Cap A  →  201
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة أ",
+  "name_english": "Cascade Cap A",
+  "criterion_code": "CRIT-CASCADE"
+}
+
+###
+
+### INT_02 Step 3 — Create Cascade Cap B  →  201
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة ب",
+  "name_english": "Cascade Cap B",
+  "criterion_code": "CRIT-CASCADE"
+}
+
+###
+
+### INT_02 Step 4 — DELETE criterion (should cascade soft-delete to caps)  →  204
+DELETE {{baseUrl}}/criterion/CRIT-CASCADE/
+
+###
+
+### INT_02 Step 5 — GET Cascade Cap A — is_active must be false  →  200
+GET {{baseUrl}}/capability/CAP-CASCADE-A/
+
+###
+
+### INT_02 Step 6 — GET Cascade Cap B — is_active must be false  →  200
+GET {{baseUrl}}/capability/CAP-CASCADE-B/
+
+###
+
+### INT_03 Step 1 — Attempt to link capability to now-inactive criterion — rejected  →  400
+# Precondition: INT_02 completed (CRIT-CASCADE is now inactive)
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة مرفوضة",
+  "name_english": "Rejected Link",
+  "criterion_code": "CRIT-CASCADE"
+}
+
+###
+
+### INT_04 Step 1 — Create Count Criterion  →  201
+POST {{baseUrl}}/criterion/
+Content-Type: application/json
+
+{
+  "name_arabic": "معيار العد",
+  "name_english": "Count Criterion"
+}
+
+###
+
+### INT_04 Step 2 — GET Count Criterion — capability_count should be 0  →  200
+GET {{baseUrl}}/criterion/CRIT-COUNT/
+
+###
+
+### INT_04 Step 3 — Create Count Cap A  →  201
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة عد أ",
+  "name_english": "Count Cap A",
+  "criterion_code": "CRIT-COUNT"
+}
+
+###
+
+### INT_04 Step 4 — GET Count Criterion — capability_count should be 1  →  200
+GET {{baseUrl}}/criterion/CRIT-COUNT/
+
+###
+
+### INT_04 Step 5 — Create Count Cap B  →  201
+POST {{baseUrl}}/capability/
+Content-Type: application/json
+
+{
+  "name_arabic": "قدرة عد ب",
+  "name_english": "Count Cap B",
+  "criterion_code": "CRIT-COUNT"
+}
+
+###
+
+### INT_04 Step 6 — GET Count Criterion — capability_count should be 2  →  200
+GET {{baseUrl}}/criterion/CRIT-COUNT/
+
+###
