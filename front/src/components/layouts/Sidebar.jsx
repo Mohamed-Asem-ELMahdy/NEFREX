@@ -119,7 +119,7 @@ export default function Sidebar() {
     ];
 
     const sidebarClasses = cn(
-        "fixed inset-y-0 start-0 z-40 flex flex-col bg-brand-sidebar border-e border-brand-border transition-[width,transform,margin,padding,opacity] duration-300 duration-300 ease-out shadow-[4px_0_24px_rgba(0,0,0,0.02)]",
+        "fixed inset-y-0 start-0 z-40 flex flex-col bg-brand-sidebar border-e border-neutral-300 transition-[width,transform,margin,padding,opacity] duration-300 duration-300 ease-out shadow-[4px_0_24px_rgba(0,0,0,0.02)]",
         isMobile
             ? showMobileSidebar
                 ? "translate-x-0 w-64"
@@ -142,7 +142,7 @@ export default function Sidebar() {
             )}
 
             <aside className={sidebarClasses}>
-                <div className="h-16 flex items-center justify-center border-b border-brand-border/50 relative overflow-hidden p-4">
+                <div className="h-16 flex items-center justify-center border-b border-neutral-300/50 relative overflow-hidden p-4">
                     <div
                         className={`transition-all duration-300 ease-out ${
                             collapsed
@@ -150,7 +150,7 @@ export default function Sidebar() {
                                 : "opacity-100 translate-x-0 scale-100"
                         }`}
                     >
-                        <img src={logo} className="xl:w-40" alt="Logo" />
+                        <img src={logo} className="lg:w-40 xl:w-56 2xl:w-72" alt="Logo" />
                     </div>
                     <div
                         className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out ${
@@ -159,11 +159,11 @@ export default function Sidebar() {
                                 : "opacity-0 scale-50 pointer-events-none"
                         }`}
                     >
-                        <img src={icon} className="xl:w-10" alt="Icon" />
+                        <img src={icon} className="lg:w-20 xl:w-28 2xl:w-36" alt="Icon" />
                     </div>
                 </div>
 
-                <div className="flex-1 overflow-y-hidden overflow-x-hidden py-1 px-3">
+                <div className="flex-1 overflow-y-auto overflow-x-hidden py-1 px-3">
                     {SIDEBAR_SECTIONS.map((section, idx) => (
                         <div key={idx} className="mb-1">
                             {/* 1. The Section Header Wrapper (Fixed Height to keep icons in place) */}
@@ -207,7 +207,7 @@ export default function Sidebar() {
                     ))}
                 </div>
 
-                <div className="p-3 border-t border-brand-border bg-brand-wrapper/40">
+                <div className="p-3 border-t border-neutral-300 bg-brand-wrapper/40">
                     <div className="space-y-1">
                         <SidebarItem
                             item={{ icon: Settings, label: _("settings"), path: "/settings" }}

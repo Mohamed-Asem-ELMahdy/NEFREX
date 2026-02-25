@@ -19,7 +19,7 @@ const LanguageSwitcher = () => {
                 onClick={() => changeLanguage("en")}
                 className={`px-3 py-1 rounded transition-colors ${
                     i18n.language === "en"
-                        ? "bg-blue-600 text-white"
+                        ? "bg-primary-500 text-white"
                         : "bg-gray-200 text-gray-800 hover:bg-gray-300"
                 }`}
             >
@@ -29,7 +29,7 @@ const LanguageSwitcher = () => {
                 onClick={() => changeLanguage("ar")}
                 className={`px-3 py-1 rounded transition-colors ${
                     i18n.language === "ar"
-                        ? "bg-blue-600 text-white"
+                        ? "bg-primary-500 text-white"
                         : "bg-gray-200 text-gray-800 hover:bg-gray-300"
                 }`}
             >

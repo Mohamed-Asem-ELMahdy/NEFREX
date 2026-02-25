@@ -10,12 +10,21 @@
                     if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
                         document.documentElement.classList.add("dark");
                     }
-
+                    
                     // --- Language Logic ---
-                    var savedLang = localStorage.getItem("lang") || "ar";
-                    var dir = savedLang === "ar" ? "rtl" : "ltr";
-                    document.documentElement.lang = savedLang;
-                    document.documentElement.dir = dir;
+                    // 1. Check storage first, then browser, default to 'en'
+                    const stored  = (localStorage.getItem("i18nextLng") || "").replace(/"/g, "");
+                    const browser = (navigator.language || "").split("-")[0];
+                    
+                    // 2. Determine language: if stored exists use it, else if browser is 'en' use 'en', else 'ar'
+                    const lang = stored || (browser === "en" ? "en" : "ar");
+                    
+                    // 3. Apply to HTML
+                    document.documentElement.lang = lang;
+                    document.documentElement.dir  = lang === "ar" ? "rtl" : "ltr";
+                    
+                    // 4. Ensure i18next picks up this choice on first load
+                    if (!stored) localStorage.setItem("i18nextLng", lang);
                 } catch (e) {
                     console.error("Critical initialization failed", e);
                 }

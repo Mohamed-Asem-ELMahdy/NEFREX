@@ -107,10 +107,10 @@
 
     /* ---------------- BRAND ------------------ */
     --color-brand-main: var(--color-primary-400); /* Main Brand Color */
-    --color-brand-bg: var(--color-neutral-100); /* Main Background */
+    --color-brand-bg: oklch(0.13 0.0125 264); /* Main Background */
     --color-brand-wrapper: var(--color-neutral-200); /* Main Wrapper */
-    --color-brand-sidebar: var(--color-neutral-50); /* sidebar */
-    --color-brand-header: var(--color-neutral-50); /* header */
+    --color-brand-sidebar: var(--color-white); /* sidebar */
+    --color-brand-header: var(--color-white); /* header */
     --color-brand-text-main: var(--color-neutral-900); /* Primary Text */
     --color-brand-text-muted: var(--color-neutral-600); /* Secondary Text */
     --color-brand-accent: var(--color-primary-50); /* Primary Blue */

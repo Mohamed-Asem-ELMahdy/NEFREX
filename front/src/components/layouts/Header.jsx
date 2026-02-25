@@ -24,7 +24,7 @@ export default function Header() {
     const { user, logout } = useAuth(); // 2. Get user data
 
     return (
-        <header className="sticky top-0 z-30 h-16 px-6 flex items-center justify-between bg-brand-header border-b border-brand-border shadow-sm">
+        <header className="sticky top-0 z-30 h-16 px-6 flex items-center justify-between bg-brand-header border-b border-neutral-300 shadow-sm">
             {/* RIGHT SIDE (Start in RTL) */}
             <div className="flex items-center gap-4">
                 <button
@@ -60,7 +60,7 @@ export default function Header() {
             <div className="flex items-center gap-2 sm:gap-4">
                 {/* User Profile Dropdown */}
                 {user ? (
-                    <button className="flex items-center gap-3 px-2 py-1 hover:bg-slate-50 rounded-lg transition-colors group">
+                    <button className="flex items-center gap-3 px-2 py-1 hover:bg-slate-100 rounded-lg transition-colors group">
                         <div className="h-9 w-9 rounded-full bg-slate-100 border-2 border-white shadow-sm overflow-hidden flex items-center justify-center">
                             {/* 6. Check if avatar exists, otherwise show icon */}
                             {user.avatar ? (

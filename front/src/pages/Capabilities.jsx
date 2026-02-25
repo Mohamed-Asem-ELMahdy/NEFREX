@@ -96,7 +96,7 @@ export default function Capabilities() {
 
     // --- 7. VALIDATION LOGIC ---
     const runValidation = async (field, validator, ...args) => {
-        const result = await validator(...args);
+        const result = await validator(_, ...args); // args here is [value, isFinal, extraParam1, ...]
         setFormFeedback((prev) => ({
             ...prev,
             [field]: { state: result.state, msg: result.msg },
@@ -121,7 +121,8 @@ export default function Capabilities() {
         runValidation("weight", validators.validateWeight, formData.weight, isFinal);
     const checkMaturity = (isFinal) =>
         runValidation("maturity", validators.validateMaturity, formData.maturity, isFinal);
-    const checkDesc = () => runValidation("desc", validators.validateDesc, formData.desc);
+    const checkDesc = (isFinal) =>
+        runValidation("desc", validators.validateDesc, formData.desc, isFinal);
 
     // --- 8. HANDLERS ---
     const handleChange = (field, value) => {
@@ -137,7 +138,7 @@ export default function Capabilities() {
             checkStandard(true),
             checkWeight(true),
             checkMaturity(true),
-            checkDesc(),
+            checkDesc(true),
         ]);
         if (!results.every(Boolean)) return;
 
@@ -306,7 +307,7 @@ export default function Capabilities() {
                 <div className="absolute inset-0 backdrop-blur-[2px]" onClick={handleDismiss} />
 
                 <div
-                    className={`relative bg-white rounded-3xl shadow-2xl w-full max-w-md flex flex-col max-h-[85vh] transition-all duration-500 ease-out transform ${modalClasses}`}
+                    className={`relative bg-white border border-neutral-300 rounded-3xl shadow-2xl w-full max-w-md flex flex-col max-h-[85vh] transition-all duration-500 ease-out transform ${modalClasses}`}
                 >
                     <div className="p-8 pb-4">
                         <Text align="right" variant="title1" weight="bold">

@@ -95,6 +95,14 @@ export const validateMaturity = (_, value, isFinal) => {
 };
 
 //to validate description
-export const validateDesc = () => {
-    return { isValid: true, state: "success", msg: "" };
+export const validateDesc = (_, value, isFinal) => {
+    const trimmed = value.trim();
+    if (!trimmed) {
+        return {
+            isValid: true,
+            state: isFinal ? "success" : "default",
+            msg: "",
+        };
+    }
+    return { isValid: true, state: "success", msg: _("desc_verified") };
 };
