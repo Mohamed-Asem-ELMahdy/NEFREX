@@ -11,41 +11,39 @@ erDiagram
 
     criterion {
         UUID id PK
-        string name_en
+        string name
         string name_ar
         string code
         number weight
-        text description_en
+        text description
         text description_ar
-        text maturity_level_en
-        text maturity_level_ar
+        text maturity_level
         enum status 
     }
 
     capability {
         uuid id PK
         uuid criterion_id FK
-        string name_en
+        string name
         string name_ar
         string code
-        text description_en
+        text description
         text description_ar
-        text maturity_level_en
-        text maturity_level_ar
+        text maturity_level
         enum status 
     }
 
     kpi {
         uuid id PK
         string code
-        string name_en
+        string name
         string name_ar
-        text description_en
+        text description
         text description_ar
         number frequency
         boolean preferred_trend
         uuid measurement_unit_id FK
-        text formula_en
+        text formula
         text formula_ar
         date created_at
         date valid_to
@@ -54,9 +52,9 @@ erDiagram
 
     measurement_unit {
         uuid id PK
-        text name_en
+        text name
         text name_ar
-        text type_en
+        text type
         text type_ar
         enum status
     }
@@ -72,7 +70,7 @@ erDiagram
 
     academic_term{
         uuid id PK
-        text name_en
+        text name
         text name_ar
         date start_date
         date end_date
@@ -84,7 +82,7 @@ erDiagram
         number value
         uuid data_source FK
         text variable_name
-        text description_en
+        text description
         text description_ar
         text raw_data
         uuid entered_by FK
@@ -96,10 +94,10 @@ erDiagram
 
     evidence {
         uuid id PK
-        text title_en
+        text title
         text title_ar
         uuid observation_id FK
-        text description_en
+        text description
         text description_ar
         date updated_at
         enum status
@@ -110,7 +108,7 @@ erDiagram
         uuid evidence_id FK
         text object_type
         text object_url
-        text description_en
+        text description
         text description_ar
         uuid uploaded_by FK
         data uploaded_at
@@ -120,9 +118,9 @@ erDiagram
     workflow {
         uuid id PK
         uuid observation_id FK
-        text description_en
+        text description
         text description_ar
-        text state_en
+        text state
         text state_ar
         uuid approved_by FK
         date created_at
@@ -132,7 +130,7 @@ erDiagram
 
     organization_unit {
         uuid id PK
-        text name_en
+        text name
         text name_ar
         uuid parent_unit_id FK
         enum status
@@ -151,29 +149,29 @@ erDiagram
 
     permission {
         uuid id PK
-        text name_en
+        text name
         text name_ar
         text related_module
     }
 
     data_source {
         uuid id PK
-        text name_en
+        text name
         text name_ar
         uuid responsible_user FK
-        string type_en
+        string type
         string type_ar
         enum status
     }
 
     task {
         uuid id PK
-        text status_en
+        text status
         text status_ar
         uuid assigned_to FK
         uuid assigned_by FK
         text related_module
-        text description_en
+        text description
         text description_ar
         date assigned_at
         date deadline
@@ -192,7 +190,7 @@ erDiagram
     system_output {
         uuid id PK
         text object_type
-        text description_en
+        text description
         text description_ar
         text verification_code
         uuid generated_by FK
