@@ -6,8 +6,8 @@ from kpis.models.kpi_model import KPI
 
 class OrganizationUnitModel(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name_english = models.CharField(max_length=255, unique=True, null=False)
-    name_arabic = models.CharField(max_length=255, unique=True, null=False)
+    name = models.CharField(max_length=255, unique=True, null=False)
+    name_ar = models.CharField(max_length=255, unique=True, null=False)
 
     kpis = models.ManyToManyField(
         KPI,
@@ -15,7 +15,7 @@ class OrganizationUnitModel(models.Model):
         blank=True,
     )
 
-    is_active = models.BooleanField(default=True)
+    status = models.CharField(max_length=20, default='active')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -25,14 +25,14 @@ class OrganizationUnitModel(models.Model):
         verbose_name_plural = 'Organization Units'
 
         indexes = [
-            models.Index(fields=['is_active']),
-            models.Index(fields=['name_english']),
+            models.Index(fields=['status']),
+            models.Index(fields=['name']),
         ]
 
         constraints = [
-            models.UniqueConstraint(fields=['name_english'], name='unique_name_english'),
-            models.UniqueConstraint(fields=['name_arabic'], name='unique_name_arabic'),
+            models.UniqueConstraint(fields=['name'], name='unique_name'),
+            models.UniqueConstraint(fields=['name_ar'], name='unique_name_ar'),
         ]
 
     def __str__(self):
-        return f'{self.name_english} - {self.name_arabic}'
+        return f'{self.name} - {self.name_ar}'

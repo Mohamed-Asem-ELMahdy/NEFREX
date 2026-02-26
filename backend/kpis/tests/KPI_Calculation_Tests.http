@@ -7,8 +7,8 @@ POST {{BASE_URL}}/api/v1/kpis/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "الفصل التجريبي",
-  "name_english": "Test Semester",
+  "name_ar": "الفصل التجريبي",
+  "name": "Test Semester",
   "start_date": "2024-09-01",
   "end_date": "2025-06-30"
 }
@@ -28,8 +28,8 @@ POST {{BASE_URL}}/api/v1/kpis/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "فصل معطل",
-  "name_english": "Inactive Semester",
+  "name_ar": "فصل معطل",
+  "name": "Inactive Semester",
   "start_date": "2023-01-01",
   "end_date": "2023-06-30"
 }
@@ -65,8 +65,8 @@ POST {{BASE_URL}}/api/v1/kpis/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل النجاح",
-  "name_english": "Pass Rate",
+  "name_ar": "معدل النجاح",
+  "name": "Pass Rate",
   "formula": "passed / total * 100",
   "target": {
     "target_value": 90.0,
@@ -90,8 +90,8 @@ POST {{BASE_URL}}/api/v1/kpis/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "نسبة الحضور",
-  "name_english": "Attendance Ratio",
+  "name_ar": "نسبة الحضور",
+  "name": "Attendance Ratio",
   "formula": "ناجح / مجموع * 100"
 }
 
@@ -110,8 +110,8 @@ POST {{BASE_URL}}/api/v1/kpis/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "نسبة مختلطة",
-  "name_english": "Mixed Ratio",
+  "name_ar": "نسبة مختلطة",
+  "name": "Mixed Ratio",
   "formula": "ناجح / total * 100"
 }
 
@@ -130,8 +130,8 @@ POST {{BASE_URL}}/api/v1/kpis/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون صيغة",
-  "name_english": "No Formula KPI"
+  "name_ar": "بدون صيغة",
+  "name": "No Formula KPI"
 }
 
 > {%
@@ -149,8 +149,8 @@ POST {{BASE_URL}}/api/v1/kpis/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "مؤشر معطل",
-  "name_english": "Inactive KPI",
+  "name_ar": "مؤشر معطل",
+  "name": "Inactive KPI",
   "formula": "a + b"
 }
 

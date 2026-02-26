@@ -1,3 +1,4 @@
+from core.enums import ObjectStatus
 from criteria.models.capability_model import Capability
 from criteria.models.criterion_model import Criterion
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -8,27 +9,25 @@ from rest_framework.exceptions import ValidationError as DRFValidationError
 @transaction.atomic
 def create_criterion(
     *,
-    name_arabic,
-    name_english,
+    name_ar,
+    name,
     weight=0.0,
-    maturity_level_arabic,
-    maturity_level_english,
-    description_arabic='',
-    description_english='',
-    is_active=True,
+    maturity_level,
+    description_ar='',
+    description='',
+    status=ObjectStatus.ACTIVE,
     code=None,
 ) -> Criterion:
-    name_english = name_english.lower()
+    name = name.lower()
     instance = Criterion(
-        name_arabic=name_arabic,
-        name_english=name_english,
+        name_ar=name_ar,
+        name=name,
         code=code,
         weight=weight,
-        maturity_level_arabic=maturity_level_arabic,
-        maturity_level_english=maturity_level_english,
-        description_arabic=description_arabic,
-        description_english=description_english,
-        is_active=is_active,
+        maturity_level=maturity_level,
+        description_ar=description_ar,
+        description=description,
+        status=status,
     )
     try:
         instance.full_clean()  # Triggers model-level validation & constraints
@@ -59,9 +58,9 @@ def update_criterion(*, instance: Criterion, data) -> Criterion:
 
 @transaction.atomic
 def delete_criterion(*, instance: Criterion) -> None:
-    instance.is_active = False
+    instance.status = ObjectStatus.ACTIVE
     instance.save()
-    Capability.objects.filter(criterion=instance).update(is_active=False)
+    Capability.objects.filter(criterion=instance).update(status=ObjectStatus.ACTIVE)
 
 
 @transaction.atomic

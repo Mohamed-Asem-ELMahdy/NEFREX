@@ -16,4 +16,4 @@ class Target(models.Model):
         db_table = 'target'
 
     def __str__(self):
-        return f'Target for {self.kpi.name_english}' if self.kpi else 'Unlinked Target'
+        return f'Target for {self.kpi.name}' if self.kpi else 'Unlinked Target'

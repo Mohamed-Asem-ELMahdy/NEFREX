@@ -1,3 +1,4 @@
+from core.enums import ObjectStatus
 from criteria.models.capability_model import Capability
 from django.db.models import QuerySet
 
@@ -15,7 +16,7 @@ def get_capability_by_code(capability_code: str) -> Capability | None:
 
 
 def active_capability() -> QuerySet[Capability]:
-    return Capability.objects.filter(is_active=True)
+    return Capability.objects.filter(status=ObjectStatus.ACTIVE)
 
 
 def count_capabilities_by_criterion(criterion_code: str) -> int:

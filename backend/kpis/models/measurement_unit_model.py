@@ -1,5 +1,6 @@
 import uuid
 
+from core.enums import ObjectStatus
 from django.db import models
 
 
@@ -11,17 +12,17 @@ class MeasurementUnit(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
-    name_arabic = models.CharField(max_length=50)
-    name_english = models.CharField(max_length=50)
+    name_ar = models.CharField(max_length=50)
+    name = models.CharField(max_length=50)
 
-    type_arabic = models.CharField(
+    type_ar = models.CharField(
         max_length=20,
     )
-    type_english = models.CharField(
+    type = models.CharField(
         max_length=20,
     )
 
-    is_active = models.BooleanField(default=True)
+    status = models.CharField(max_length=10, default=ObjectStatus.ACTIVE, choices=ObjectStatus)
 
     class Meta:
         db_table = 'measurement_unit'
@@ -29,23 +30,19 @@ class MeasurementUnit(models.Model):
         verbose_name_plural = 'Measurement Units'
 
         constraints = [
-            models.UniqueConstraint(
-                fields=['name_arabic', 'type_arabic'], name='unique_measurement_unit_name_type_arabic'
-            ),
-            models.UniqueConstraint(
-                fields=['name_english', 'type_english'], name='unique_measurement_unit_name_type_english'
-            ),
+            models.UniqueConstraint(fields=['name_ar', 'type_ar'], name='unique_measurement_unit_name_type_ar'),
+            models.UniqueConstraint(fields=['name', 'type'], name='unique_measurement_unit_name_type'),
         ]
 
     def __str__(self):
-        return f'{self.name_arabic}-{self.type_arabic}'
+        return f'{self.name_ar}-{self.type_ar}'
 
     def save(self, *args, **kwargs):
-        self.name_english = self.name_english.lower()
-        self.type_english = self.type_english.lower()
+        self.name = self.name.lower()
+        self.type = self.type.lower()
         self.full_clean()
         super().save(*args, **kwargs)
 
     @property
     def full_name(self):
-        return f'{self.name_english}-{self.type_english}'
+        return f'{self.name}-{self.type}'

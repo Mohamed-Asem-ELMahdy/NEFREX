@@ -12,10 +12,10 @@
 ###  3. Replace placeholder UUIDs in detail/update/delete
 ###     requests with actual values from CREATE responses.
 ###  NOTES:
-###    - name_english and type_english are stored LOWERCASE
-###    - full_name (read-only) = '{name_english}-{type_english}'
-###    - Unique constraints: (name_arabic, type_arabic)
-###      AND (name_english, type_english) — both COMPOSITE
+###    - name and type are stored LOWERCASE
+###    - full_name (read-only) = '{name}-{type}'
+###    - Unique constraints: (name_ar, type_ar)
+###      AND (name, type) — both COMPOSITE
 ###    - No soft delete — hard delete
 ### ============================================================
 
@@ -32,10 +32,10 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "النسبة المئوية",
-  "name_english": "Percentage",
-  "type_arabic": "نسبة",
-  "type_english": "PERCENTAGE"
+  "name_ar": "النسبة المئوية",
+  "name": "Percentage",
+  "type_ar": "نسبة",
+  "type": "PERCENTAGE"
 }
 
 ###
@@ -45,10 +45,10 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "الجنيه المصري",
-  "name_english": "Egyptian Pound",
-  "type_arabic": "عملة",
-  "type_english": "CURRENCY"
+  "name_ar": "الجنيه المصري",
+  "name": "Egyptian Pound",
+  "type_ar": "عملة",
+  "type": "CURRENCY"
 }
 
 ###
@@ -58,24 +58,24 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "عدد",
-  "name_english": "Count",
-  "type_arabic": "رقم",
-  "type_english": "NUMBER"
+  "name_ar": "عدد",
+  "name": "Count",
+  "type_ar": "رقم",
+  "type": "NUMBER"
 }
 
 ###
 
-### MU_CREATE_04 — Same name_english, different type_english — composite uniqueness allows this  →  201
+### MU_CREATE_04 — Same name, different type — composite uniqueness allows this  →  201
 # Precondition: MU_CREATE_01 created (Percentage, PERCENTAGE)
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "النسبة كرقم",
-  "name_english": "Percentage",
-  "type_arabic": "رقم خاص",
-  "type_english": "NUMBER"
+  "name_ar": "النسبة كرقم",
+  "name": "Percentage",
+  "type_ar": "رقم خاص",
+  "type": "NUMBER"
 }
 
 ###
@@ -86,10 +86,10 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "نسبة مركبة",
-  "name_english": "Compound Ratio",
-  "type_arabic": "نسبة مركبة",
-  "type_english": "RATIO"
+  "name_ar": "نسبة مركبة",
+  "name": "Compound Ratio",
+  "type_ar": "نسبة مركبة",
+  "type": "RATIO"
 }
 
 ###
@@ -99,23 +99,23 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "نقطة",
-  "name_english": "POINT",
-  "type_arabic": "نوع رقمي",
-  "type_english": "SCORE"
+  "name_ar": "نقطة",
+  "name": "POINT",
+  "type_ar": "نوع رقمي",
+  "type": "SCORE"
 }
 
 ###
 
-### MU_CREATE_07 — name_english at max length (50 chars exactly)  →  201
+### MU_CREATE_07 — name at max length (50 chars exactly)  →  201
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم بالحد الأقصى",
-  "name_english": "Exactly Fifty Characters Long Name For Testing!!",
-  "type_arabic": "نوع خاص",
-  "type_english": "SPECIAL"
+  "name_ar": "اسم بالحد الأقصى",
+  "name": "Exactly Fifty Characters Long Name For Testing!!",
+  "type_ar": "نوع خاص",
+  "type": "SPECIAL"
 }
 
 ###
@@ -125,10 +125,10 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "وحدة مخصصة",
-  "name_english": "Custom Unit",
-  "type_arabic": "نوع-2024",
-  "type_english": "TYPE-2024"
+  "name_ar": "وحدة مخصصة",
+  "name": "Custom Unit",
+  "type_ar": "نوع-2024",
+  "type": "TYPE-2024"
 }
 
 ###
@@ -138,50 +138,50 @@ Content-Type: application/json
 # SECTION 2 — CREATE VALIDATION ERRORS
 # ──────────────────────────────────────────────────────────────
 
-### MU_CREATE_ERR_01 — Missing name_arabic  →  400
+### MU_CREATE_ERR_01 — Missing name_ar  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_english": "Missing Arabic",
-  "type_arabic": "نوع",
-  "type_english": "TYPE"
+  "name": "Missing Arabic",
+  "type_ar": "نوع",
+  "type": "TYPE"
 }
 
 ###
 
-### MU_CREATE_ERR_02 — Missing name_english  →  400
+### MU_CREATE_ERR_02 — Missing name  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون اسم انجليزي",
-  "type_arabic": "نوع",
-  "type_english": "TYPE"
+  "name_ar": "بدون اسم انجليزي",
+  "type_ar": "نوع",
+  "type": "TYPE"
 }
 
 ###
 
-### MU_CREATE_ERR_03 — Missing type_arabic  →  400
+### MU_CREATE_ERR_03 — Missing type_ar  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون نوع عربي",
-  "name_english": "No Arabic Type",
-  "type_english": "TYPE"
+  "name_ar": "بدون نوع عربي",
+  "name": "No Arabic Type",
+  "type": "TYPE"
 }
 
 ###
 
-### MU_CREATE_ERR_04 — Missing type_english  →  400
+### MU_CREATE_ERR_04 — Missing type  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون نوع انجليزي",
-  "name_english": "No English Type",
-  "type_arabic": "نوع"
+  "name_ar": "بدون نوع انجليزي",
+  "name": "No English Type",
+  "type_ar": "نوع"
 }
 
 ###
@@ -194,109 +194,109 @@ Content-Type: application/json
 
 ###
 
-### MU_CREATE_ERR_06 — Duplicate (name_arabic, type_arabic) — composite constraint  →  400
+### MU_CREATE_ERR_06 — Duplicate (name_ar, type_ar) — composite constraint  →  400
 # Precondition: MU_CREATE_01 exists
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "النسبة المئوية",
-  "name_english": "Completely Different English",
-  "type_arabic": "نسبة",
-  "type_english": "DIFFERENT"
+  "name_ar": "النسبة المئوية",
+  "name": "Completely Different English",
+  "type_ar": "نسبة",
+  "type": "DIFFERENT"
 }
 
 ###
 
-### MU_CREATE_ERR_07 — Duplicate (name_english, type_english) — composite constraint (stored lowercase)  →  400
-# Precondition: MU_CREATE_01 stored name_english='percentage', type_english='percentage'
+### MU_CREATE_ERR_07 — Duplicate (name, type) — composite constraint (stored lowercase)  →  400
+# Precondition: MU_CREATE_01 stored name='percentage', type='percentage'
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "عربي مختلف تماماً",
-  "name_english": "PERCENTAGE",
-  "type_arabic": "نوع آخر",
-  "type_english": "percentage"
+  "name_ar": "عربي مختلف تماماً",
+  "name": "PERCENTAGE",
+  "type_ar": "نوع آخر",
+  "type": "percentage"
 }
 
 ###
 
-### MU_CREATE_ERR_08 — name_english exceeds max_length (50 chars)  →  400
+### MU_CREATE_ERR_08 — name exceeds max_length (50 chars)  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم طويل",
-  "name_english": "This English name is intentionally too long and goes over fifty characters easily",
-  "type_arabic": "نوع",
-  "type_english": "TYPE"
+  "name_ar": "اسم طويل",
+  "name": "This English name is intentionally too long and goes over fifty characters easily",
+  "type_ar": "نوع",
+  "type": "TYPE"
 }
 
 ###
 
-### MU_CREATE_ERR_09 — name_arabic exceeds max_length (50 chars)  →  400
+### MU_CREATE_ERR_09 — name_ar exceeds max_length (50 chars)  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "هذا الاسم العربي طويل جداً ويتجاوز الحد الأقصى المسموح به وهو خمسون حرفاً",
-  "name_english": "Short",
-  "type_arabic": "نوع",
-  "type_english": "TYPE"
+  "name_ar": "هذا الاسم العربي طويل جداً ويتجاوز الحد الأقصى المسموح به وهو خمسون حرفاً",
+  "name": "Short",
+  "type_ar": "نوع",
+  "type": "TYPE"
 }
 
 ###
 
-### MU_CREATE_ERR_10 — type_english exceeds max_length (20 chars)  →  400
+### MU_CREATE_ERR_10 — type exceeds max_length (20 chars)  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "نوع طويل",
-  "name_english": "Long Type English",
-  "type_arabic": "نوع",
-  "type_english": "VERYLONGTYPENAMEOVER20"
+  "name_ar": "نوع طويل",
+  "name": "Long Type English",
+  "type_ar": "نوع",
+  "type": "VERYLONGTYPENAMEOVER20"
 }
 
 ###
 
-### MU_CREATE_ERR_11 — type_arabic exceeds max_length (20 chars)  →  400
+### MU_CREATE_ERR_11 — type_ar exceeds max_length (20 chars)  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "نوع عربي طويل",
-  "name_english": "Long Arabic Type",
-  "type_arabic": "نوع عربي طويل جداً يتجاوز الحد",
-  "type_english": "TYPE"
+  "name_ar": "نوع عربي طويل",
+  "name": "Long Arabic Type",
+  "type_ar": "نوع عربي طويل جداً يتجاوز الحد",
+  "type": "TYPE"
 }
 
 ###
 
-### MU_CREATE_ERR_12 — Empty string for name_english  →  400
+### MU_CREATE_ERR_12 — Empty string for name  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم عربي",
-  "name_english": "",
-  "type_arabic": "نوع",
-  "type_english": "TYPE"
+  "name_ar": "اسم عربي",
+  "name": "",
+  "type_ar": "نوع",
+  "type": "TYPE"
 }
 
 ###
 
-### MU_CREATE_ERR_13 — Numeric value for name_english — DRF coerces to string  →  201
+### MU_CREATE_ERR_13 — Numeric value for name — DRF coerces to string  →  201
 # DRF CharField coerces integer to '12345' — verify stored value
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "رقم كاسم",
-  "name_english": 12345,
-  "type_arabic": "نوع",
-  "type_english": "TYPE"
+  "name_ar": "رقم كاسم",
+  "name": 12345,
+  "type_ar": "نوع",
+  "type": "TYPE"
 }
 
 ###
@@ -342,30 +342,30 @@ PUT {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_arabic": "النسبة المئوية المحدثة",
-  "name_english": "Updated Percentage",
-  "type_arabic": "نسبة محدثة",
-  "type_english": "UPDATED_PCT"
+  "name_ar": "النسبة المئوية المحدثة",
+  "name": "Updated Percentage",
+  "type_ar": "نسبة محدثة",
+  "type": "UPDATED_PCT"
 }
 
 ###
 
-### MU_UPDATE_02 — PATCH — change name_arabic only  →  200
+### MU_UPDATE_02 — PATCH — change name_ar only  →  200
 PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_arabic": "نسبة مئوية محدثة جزئياً"
+  "name_ar": "نسبة مئوية محدثة جزئياً"
 }
 
 ###
 
-### MU_UPDATE_03 — PATCH — change type_english (stored lowercase)  →  200
+### MU_UPDATE_03 — PATCH — change type (stored lowercase)  →  200
 PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "type_english": "RATIO"
+  "type": "RATIO"
 }
 
 ###
@@ -383,19 +383,19 @@ PUT {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_arabic": "حقل واحد فقط"
+  "name_ar": "حقل واحد فقط"
 }
 
 ###
 
-### MU_UPDATE_ERR_02 — PATCH — update to duplicate (name_english, type_english)  →  400
+### MU_UPDATE_ERR_02 — PATCH — update to duplicate (name, type)  →  400
 # Conflicts with MU_CREATE_03 record (Count, NUMBER)
 PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_english": "Count",
-  "type_english": "NUMBER"
+  "name": "Count",
+  "type": "NUMBER"
 }
 
 ###
@@ -405,17 +405,17 @@ PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000000/
 Content-Type: application/json
 
 {
-  "name_english": "Phantom"
+  "name": "Phantom"
 }
 
 ###
 
-### MU_UPDATE_ERR_04 — PATCH name_english exceeds max_length  →  400
+### MU_UPDATE_ERR_04 — PATCH name exceeds max_length  →  400
 PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_english": "This updated English name is intentionally too long and exceeds fifty characters"
+  "name": "This updated English name is intentionally too long and exceeds fifty characters"
 }
 
 ###
@@ -459,10 +459,10 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "ساعة معتمدة",
-  "name_english": "Credit Hour",
-  "type_arabic": "وحدة أكاديمية",
-  "type_english": "ACADEMIC"
+  "name_ar": "ساعة معتمدة",
+  "name": "Credit Hour",
+  "type_ar": "وحدة أكاديمية",
+  "type": "ACADEMIC"
 }
 
 ###
@@ -472,12 +472,12 @@ GET {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000099/
 
 ###
 
-### INT_MU_01 Step 3 — PATCH type_english to CREDIT — full_name updates  →  200
+### INT_MU_01 Step 3 — PATCH type to CREDIT — full_name updates  →  200
 PATCH {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000099/
 Content-Type: application/json
 
 {
-  "type_english": "CREDIT"
+  "type": "CREDIT"
 }
 
 ###
@@ -487,10 +487,10 @@ PUT {{baseUrl}}/measurement-units/00000000-0000-0000-0000-000000000099/
 Content-Type: application/json
 
 {
-  "name_arabic": "ساعة معتمدة محدثة",
-  "name_english": "Updated Credit Hour",
-  "type_arabic": "وحدة",
-  "type_english": "UNIT"
+  "name_ar": "ساعة معتمدة محدثة",
+  "name": "Updated Credit Hour",
+  "type_ar": "وحدة",
+  "type": "UNIT"
 }
 
 ###
@@ -510,36 +510,36 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "وحدة مشتركة أ",
-  "name_english": "Shared Name",
-  "type_arabic": "نوع أ",
-  "type_english": "TYPE_A"
+  "name_ar": "وحدة مشتركة أ",
+  "name": "Shared Name",
+  "type_ar": "نوع أ",
+  "type": "TYPE_A"
 }
 
 ###
 
-### INT_MU_02 Step 2 — Same name_english, different type — allowed  →  201
+### INT_MU_02 Step 2 — Same name, different type — allowed  →  201
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "وحدة مشتركة ب",
-  "name_english": "Shared Name",
-  "type_arabic": "نوع ب",
-  "type_english": "TYPE_B"
+  "name_ar": "وحدة مشتركة ب",
+  "name": "Shared Name",
+  "type_ar": "نوع ب",
+  "type": "TYPE_B"
 }
 
 ###
 
-### INT_MU_02 Step 3 — Same (name_english, type_english) as step 1 — rejected  →  400
+### INT_MU_02 Step 3 — Same (name, type) as step 1 — rejected  →  400
 POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "عربي مختلف",
-  "name_english": "Shared Name",
-  "type_arabic": "نوع مختلف",
-  "type_english": "TYPE_A"
+  "name_ar": "عربي مختلف",
+  "name": "Shared Name",
+  "type_ar": "نوع مختلف",
+  "type": "TYPE_A"
 }
 
 ###

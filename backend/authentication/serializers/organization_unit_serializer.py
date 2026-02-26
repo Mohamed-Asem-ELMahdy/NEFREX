@@ -7,7 +7,7 @@ from authentication.models.organization_unit_model import OrganizationUnitModel
 
 
 class OrganizationUnitInputSerializer(serializers.Serializer):
-    name_arabic = serializers.CharField(
+    name_ar = serializers.CharField(
         max_length=255,
         required=True,
         validators=[
@@ -17,7 +17,7 @@ class OrganizationUnitInputSerializer(serializers.Serializer):
         ],
     )
 
-    name_english = serializers.CharField(
+    name = serializers.CharField(
         max_length=255,
         required=True,
         validators=[
@@ -33,7 +33,7 @@ class OrganizationUnitInputSerializer(serializers.Serializer):
 class KPIShortSerializer(serializers.ModelSerializer):
     class Meta:
         model = KPI
-        fields = ['code', 'name_arabic', 'name_english']
+        fields = ['code', 'name_ar', 'name']
 
 
 class OrganizationUnitOutputSerializer(serializers.ModelSerializer):
@@ -43,8 +43,8 @@ class OrganizationUnitOutputSerializer(serializers.ModelSerializer):
         model = OrganizationUnitModel
         fields = (
             'id',
-            'name_arabic',
-            'name_english',
+            'name_ar',
+            'name',
             'kpis',
             'created_at',
             'updated_at',
@@ -52,7 +52,7 @@ class OrganizationUnitOutputSerializer(serializers.ModelSerializer):
 
 
 class OrganizationUnitUpdateSerializer(serializers.Serializer):
-    name_arabic = serializers.CharField(
+    name_ar = serializers.CharField(
         max_length=255,
         required=False,
         validators=[
@@ -62,7 +62,7 @@ class OrganizationUnitUpdateSerializer(serializers.Serializer):
         ],
     )
 
-    name_english = serializers.CharField(
+    name = serializers.CharField(
         max_length=255,
         required=False,
         validators=[

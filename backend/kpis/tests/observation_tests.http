@@ -42,8 +42,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "الفصل التجريبي",
-  "name_english": "Test Semester",
+  "name_ar": "الفصل التجريبي",
+  "name": "Test Semester",
   "start_date": "2024-09-01",
   "end_date": "2025-06-30"
 }
@@ -55,8 +55,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل النجاح",
-  "name_english": "Pass Rate"
+  "name_ar": "معدل النجاح",
+  "name": "Pass Rate"
 }
 
 ###
@@ -66,8 +66,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل الحضور",
-  "name_english": "Attendance Rate"
+  "name_ar": "معدل الحضور",
+  "name": "Attendance Rate"
 }
 
 ###
@@ -99,8 +99,8 @@ Content-Type: application/json
   "variable": "pass_count",
   "value": 98.5,
   "academic_term": "{{ACTIVE_TERM_ID}}",
-  "description_arabic": "عدد الطلاب الناجحين",
-  "description_english": "Number of students who passed"
+  "description_ar": "عدد الطلاب الناجحين",
+  "description": "Number of students who passed"
 }
 
 ###
@@ -431,22 +431,22 @@ Content-Type: application/json
 
 ###
 
-### OBS_UPDATE_03 — PATCH — update description_arabic  →  200
+### OBS_UPDATE_03 — PATCH — update description_ar  →  200
 PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
 Content-Type: application/json
 
 {
-  "description_arabic": "وصف عربي محدث"
+  "description_ar": "وصف عربي محدث"
 }
 
 ###
 
-### OBS_UPDATE_04 — PATCH — update description_english  →  200
+### OBS_UPDATE_04 — PATCH — update description  →  200
 PATCH {{baseUrl}}/observations/{{OBS_ID_02}}/
 Content-Type: application/json
 
 {
-  "description_english": "Updated English description"
+  "description": "Updated English description"
 }
 
 ###
@@ -469,8 +469,8 @@ Content-Type: application/json
 {
   "variable": "fully_updated_var",
   "value": 500.0,
-  "description_arabic": "وصف عربي شامل",
-  "description_english": "Full update description",
+  "description_ar": "وصف عربي شامل",
+  "description": "Full update description",
   "academic_term": "{{ACTIVE_TERM_ID}}"
 }
 

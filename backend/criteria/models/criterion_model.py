@@ -24,18 +24,17 @@ class Criterion(models.Model):
         unique=True,
     )
 
-    name_arabic = models.CharField(max_length=50, unique=True)
-    name_english = models.CharField(max_length=50, unique=True)
+    name_ar = models.CharField(max_length=50, unique=True)
+    name = models.CharField(max_length=50, unique=True)
 
     weight = models.FloatField(default=0.0)
 
-    description_arabic = models.TextField(blank=True)
-    description_english = models.TextField(blank=True)
+    description_ar = models.TextField(blank=True)
+    description = models.TextField(blank=True)
 
-    maturity_level_arabic = models.CharField(max_length=10)
-    maturity_level_english = models.CharField(max_length=10)
+    maturity_level = models.CharField(max_length=10)
 
-    is_active = models.BooleanField(default=True)
+    status = models.CharField(max_length=20, default='active')
 
     class Meta:
         verbose_name = 'Criterion'
@@ -49,11 +48,11 @@ class Criterion(models.Model):
         ]
 
     def __str__(self):
-        return f'{self.name_english}-({self.code})'
+        return f'{self.name}-({self.code})'
 
     def save(self, *args, **kwargs):
         if not self.code:
             self.code = Generator.generate_code(prefix='CRIT', entity=Criterion)
-        self.maturity_level_english = self.maturity_level_english.lower()
-        self.name_english = self.name_english.lower()
+        self.maturity_level = self.maturity_level.lower()
+        self.name = self.name.lower()
         super().save(*args, **kwargs)

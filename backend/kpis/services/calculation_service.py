@@ -3,6 +3,7 @@ import operator
 import statistics
 from typing import Any
 
+from core.enums import ObjectStatus
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404
 from kpis.models.academic_term_model import AcademicTerm
@@ -31,7 +32,7 @@ class KPICalculator:
     }
 
     def __init__(self, kpi_code: str, academic_term_id: str):
-        self.kpi = get_object_or_404(KPI, code=kpi_code, is_active=True)
+        self.kpi = get_object_or_404(KPI, code=kpi_code, status=ObjectStatus.ACTIVE)
         self.academic_term = get_object_or_404(AcademicTerm, id=academic_term_id)
 
     def calculate(self) -> float:
@@ -78,7 +79,7 @@ class KPICalculator:
             raise ValidationError(
                 f"No observations found for KPI '{self.kpi.code}' "
                 f"in academic term id '{self.academic_term.id}' "
-                f"('{self.academic_term.name_english}'). "
+                f"('{self.academic_term.name}'). "
                 f'Please add observations before calculating KPI value.'
             )
 

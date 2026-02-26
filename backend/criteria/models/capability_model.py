@@ -1,5 +1,6 @@
 import uuid
 
+from core.enums import ObjectStatus
 from django.db import models
 from utils.code_generator import Generator
 
@@ -26,8 +27,8 @@ class Capability(models.Model):
         unique=True,
     )
 
-    name_arabic = models.CharField(max_length=50, unique=True)
-    name_english = models.CharField(max_length=50, unique=True)
+    name_ar = models.CharField(max_length=50, unique=True)
+    name = models.CharField(max_length=50, unique=True)
 
     criterion = models.ForeignKey(
         Criterion,
@@ -35,13 +36,12 @@ class Capability(models.Model):
         related_name='capability',
     )
 
-    description_arabic = models.TextField(blank=True)
-    description_english = models.TextField(blank=True)
+    description_ar = models.TextField(blank=True)
+    description = models.TextField(blank=True)
 
-    maturity_level_arabic = models.CharField(max_length=10)
-    maturity_level_english = models.CharField(max_length=10)
+    maturity_level = models.CharField(max_length=10)
 
-    is_active = models.BooleanField(default=True)
+    status = models.CharField(max_length=10, choices=ObjectStatus, default=ObjectStatus.ACTIVE)
 
     class Meta:
         verbose_name = 'Capability'
@@ -49,14 +49,12 @@ class Capability(models.Model):
         db_table = 'capability'
 
     def __str__(self):
-        return f'{self.name_english}-({self.code})'
+        return f'{self.name}-({self.code})'
 
     def save(self, *args, **kwargs):
         if not self.code:
             self.code = Generator.generate_code(prefix='CAP', entity=Capability)
-        if self.maturity_level_arabic:
-            self.maturity_level_arabic = self.maturity_level_arabic.upper()
-        if self.maturity_level_english:
-            self.maturity_level_english = self.maturity_level_english.upper()
-        self.name_english = self.name_english.lower()
+        if self.maturity_level:
+            self.maturity_level = self.maturity_level.upper()
+        self.name = self.name.lower()
         super().save(*args, **kwargs)

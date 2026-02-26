@@ -1,3 +1,4 @@
+from core.enums import ObjectStatus
 from criteria.models.capability_model import Capability, MaturityLevel
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
@@ -7,26 +8,24 @@ from rest_framework.exceptions import ValidationError as DRFValidationError
 @transaction.atomic
 def create_capability(
     *,
-    name_arabic,
-    name_english,
+    name_ar,
+    name,
     criterion,
-    description_arabic='',
-    description_english='',
-    maturity_level_arabic=MaturityLevel.LOW,
-    maturity_level_english=MaturityLevel.LOW,
-    is_active=True,
+    description_ar='',
+    description='',
+    maturity_level=MaturityLevel.LOW,
+    status=ObjectStatus.ACTIVE,
     code=None,
 ) -> Capability:
     instance = Capability(
         code=code,
-        name_arabic=name_arabic,
-        name_english=name_english,
+        name_ar=name_ar,
+        name=name,
         criterion=criterion,
-        description_arabic=description_arabic,
-        description_english=description_english,
-        maturity_level_arabic=maturity_level_arabic,
-        maturity_level_english=maturity_level_english,
-        is_active=is_active,
+        description_ar=description_ar,
+        description=description,
+        maturity_level=maturity_level,
+        status=status,
     )
 
     try:
@@ -55,7 +54,7 @@ def update_capability(*, instance: Capability, data) -> Capability:
 @transaction.atomic
 def delete_capability(*, instance: Capability) -> None:
     # Soft delete approach
-    instance.is_active = False
+    instance.status = ObjectStatus.ACTIVE
     instance.save()
 
 

@@ -100,7 +100,7 @@ and applies the KPI's formula to compute the final value.
 
             return Response(
                 {
-                    'kpi_name': kpi.name_english,
+                    'kpi_name': kpi.name,
                     'kpi_code': kpi_code,
                     'academic_term_id': academic_term_id,
                     'value': value,

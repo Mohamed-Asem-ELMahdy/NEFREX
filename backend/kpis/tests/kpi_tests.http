@@ -18,7 +18,7 @@
 ###     with real values from responses.
 ###  NOTES:
 ###    - Detail lookup is by 'code' (format: KPI-XXXX)
-###    - name_english, formula are stored lowercase
+###    - name, formula are stored lowercase
 ###    - frequency choices: ANNUALLY | MONTHLY | WEEKLY | SEMESTERLY
 ###    - preferred_trend: true=higher is better, false=lower is better
 ###    - Delete is HARD delete
@@ -40,10 +40,10 @@ POST {{baseUrl}}/measurement-units/
 Content-Type: application/json
 
 {
-  "name_arabic": "النسبة المئوية",
-  "name_english": "Percentage",
-  "type_arabic": "نسبة",
-  "type_english": "PERCENTAGE"
+  "name_ar": "النسبة المئوية",
+  "name": "Percentage",
+  "type_ar": "نسبة",
+  "type": "PERCENTAGE"
 }
 
 ###
@@ -59,8 +59,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل النجاح",
-  "name_english": "Pass Rate"
+  "name_ar": "معدل النجاح",
+  "name": "Pass Rate"
 }
 
 ###
@@ -70,11 +70,11 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل الحضور",
-  "name_english": "Attendance Rate",
+  "name_ar": "معدل الحضور",
+  "name": "Attendance Rate",
   "code": "KPI-ATTEND",
-  "description_arabic": "قياس معدل حضور الطلاب",
-  "description_english": "Measures student attendance percentage",
+  "description_ar": "قياس معدل حضور الطلاب",
+  "description": "Measures student attendance percentage",
   "frequency": "MONTHLY",
   "preferred_trend": true,
   "formula": "ATTENDED / TOTAL * 100",
@@ -93,8 +93,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل الإنجاز الأكاديمي",
-  "name_english": "Academic Achievement Rate",
+  "name_ar": "معدل الإنجاز الأكاديمي",
+  "name": "Academic Achievement Rate",
   "capability_codes": ["{{ACTIVE_CAP_CODE}}"]
 }
 
@@ -105,33 +105,33 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل الرسوب",
-  "name_english": "Failure Rate",
+  "name_ar": "معدل الرسوب",
+  "name": "Failure Rate",
   "preferred_trend": false,
   "frequency": "SEMESTERLY"
 }
 
 ###
 
-### KPI_CREATE_05 — name_english with mixed case — stored lowercase  →  201
+### KPI_CREATE_05 — name with mixed case — stored lowercase  →  201
 # Save returned code as {code_from_KPI_CREATE_05} for delete test
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل التسرب",
-  "name_english": "DROPOUT Rate UPPER"
+  "name_ar": "معدل التسرب",
+  "name": "DROPOUT Rate UPPER"
 }
 
 ###
 
-### KPI_CREATE_06 — name_arabic with surrounding whitespace — stripped  →  201
+### KPI_CREATE_06 — name_ar with surrounding whitespace — stripped  →  201
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "  معدل القبول  ",
-  "name_english": "Acceptance Rate"
+  "name_ar": "  معدل القبول  ",
+  "name": "Acceptance Rate"
 }
 
 ###
@@ -141,8 +141,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل إنجاز المهام الأسبوعي",
-  "name_english": "Weekly Task Completion Rate",
+  "name_ar": "معدل إنجاز المهام الأسبوعي",
+  "name": "Weekly Task Completion Rate",
   "frequency": "WEEKLY"
 }
 
@@ -153,8 +153,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل الإجازات",
-  "name_english": "Leave Rate",
+  "name_ar": "معدل الإجازات",
+  "name": "Leave Rate",
   "measurement_unit_id": null
 }
 
@@ -165,8 +165,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل التميز",
-  "name_english": "Excellence Rate",
+  "name_ar": "معدل التميز",
+  "name": "Excellence Rate",
   "capability_codes": []
 }
 
@@ -177,8 +177,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل الاستبقاء",
-  "name_english": "Retention Rate",
+  "name_ar": "معدل الاستبقاء",
+  "name": "Retention Rate",
   "target": {
     "target_value": 85.0
   }
@@ -191,8 +191,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "مؤشر مجهول",
-  "name_english": "Unknown Field KPI",
+  "name_ar": "مؤشر مجهول",
+  "name": "Unknown Field KPI",
   "nonexistent_field": "should be ignored",
   "hacked": true
 }
@@ -204,22 +204,22 @@ Content-Type: application/json
 # SECTION 2 — CREATE VALIDATION ERRORS
 # ──────────────────────────────────────────────────────────────
 
-### KPI_CREATE_ERR_01 — Missing name_arabic  →  400
+### KPI_CREATE_ERR_01 — Missing name_ar  →  400
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_english": "Missing Arabic KPI"
+  "name": "Missing Arabic KPI"
 }
 
 ###
 
-### KPI_CREATE_ERR_02 — Missing name_english  →  400
+### KPI_CREATE_ERR_02 — Missing name  →  400
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون اسم انجليزي"
+  "name_ar": "بدون اسم انجليزي"
 }
 
 ###
@@ -232,46 +232,46 @@ Content-Type: application/json
 
 ###
 
-### KPI_CREATE_ERR_04 — Empty string for name_arabic  →  400
+### KPI_CREATE_ERR_04 — Empty string for name_ar  →  400
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "",
-  "name_english": "Valid English"
+  "name_ar": "",
+  "name": "Valid English"
 }
 
 ###
 
-### KPI_CREATE_ERR_05 — Empty string for name_english  →  400
+### KPI_CREATE_ERR_05 — Empty string for name  →  400
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم عربي صحيح",
-  "name_english": ""
+  "name_ar": "اسم عربي صحيح",
+  "name": ""
 }
 
 ###
 
-### KPI_CREATE_ERR_06 — Duplicate name_english — run after KPI_CREATE_01  →  400
+### KPI_CREATE_ERR_06 — Duplicate name — run after KPI_CREATE_01  →  400
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم عربي مختلف",
-  "name_english": "Pass Rate"
+  "name_ar": "اسم عربي مختلف",
+  "name": "Pass Rate"
 }
 
 ###
 
-### KPI_CREATE_ERR_07 — Duplicate name_arabic — run after KPI_CREATE_01  →  400
+### KPI_CREATE_ERR_07 — Duplicate name_ar — run after KPI_CREATE_01  →  400
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل النجاح",
-  "name_english": "Totally Different English"
+  "name_ar": "معدل النجاح",
+  "name": "Totally Different English"
 }
 
 ###
@@ -281,8 +281,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم جديد تماما",
-  "name_english": "Brand New Name",
+  "name_ar": "اسم جديد تماما",
+  "name": "Brand New Name",
   "code": "KPI-ATTEND"
 }
 
@@ -294,8 +294,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "تكرار غير صحيح",
-  "name_english": "Bad Frequency KPI",
+  "name_ar": "تكرار غير صحيح",
+  "name": "Bad Frequency KPI",
   "frequency": "DAILY"
 }
 
@@ -306,8 +306,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "وحدة قياس غير موجودة",
-  "name_english": "Nonexistent Unit KPI",
+  "name_ar": "وحدة قياس غير موجودة",
+  "name": "Nonexistent Unit KPI",
   "measurement_unit_id": "00000000-0000-0000-0000-000000000000"
 }
 
@@ -318,8 +318,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "معرف قياس غير صالح",
-  "name_english": "Invalid Unit ID KPI",
+  "name_ar": "معرف قياس غير صالح",
+  "name": "Invalid Unit ID KPI",
   "measurement_unit_id": "not-a-uuid"
 }
 
@@ -330,20 +330,20 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة غير موجودة",
-  "name_english": "Nonexistent Capability KPI",
+  "name_ar": "قدرة غير موجودة",
+  "name": "Nonexistent Capability KPI",
   "capability_codes": ["CAP-GHOST"]
 }
 
 ###
 
-### KPI_CREATE_ERR_13 — name_english over max_length (100 chars)  →  400
+### KPI_CREATE_ERR_13 — name over max_length (100 chars)  →  400
 POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم طويل جدا",
-  "name_english": "This KPI English name is intentionally way too long and it exceeds one hundred characters which is the maximum allowed value"
+  "name_ar": "اسم طويل جدا",
+  "name": "This KPI English name is intentionally way too long and it exceeds one hundred characters which is the maximum allowed value"
 }
 
 ###
@@ -353,8 +353,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "كود طويل",
-  "name_english": "Long Code KPI",
+  "name_ar": "كود طويل",
+  "name": "Long Code KPI",
   "code": "KPI-THIS-CODE-IS-WAY-TOO-LONG-TO-FIT"
 }
 
@@ -365,8 +365,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "قيمة منطقية خاطئة",
-  "name_english": "Bad Boolean Trend",
+  "name_ar": "قيمة منطقية خاطئة",
+  "name": "Bad Boolean Trend",
   "preferred_trend": "yes"
 }
 
@@ -377,8 +377,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "هدف غير صحيح",
-  "name_english": "Bad Target KPI",
+  "name_ar": "هدف غير صحيح",
+  "name": "Bad Target KPI",
   "target": {
     "target_value": "not-a-number",
     "tolerance_low": "abc"
@@ -417,22 +417,22 @@ GET {{baseUrl}}/kpis/Pass Rate/
 # SECTION 4 — UPDATE (PATCH kpis/{code}/)
 # ──────────────────────────────────────────────────────────────
 
-### KPI_UPDATE_01 — PATCH — change name_arabic only  →  200
+### KPI_UPDATE_01 — PATCH — change name_ar only  →  200
 PATCH {{baseUrl}}/kpis/KPI-ATTEND/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل الحضور المحدث"
+  "name_ar": "معدل الحضور المحدث"
 }
 
 ###
 
-### KPI_UPDATE_02 — PATCH — change name_english (stored lowercase)  →  200
+### KPI_UPDATE_02 — PATCH — change name (stored lowercase)  →  200
 PATCH {{baseUrl}}/kpis/KPI-ATTEND/
 Content-Type: application/json
 
 {
-  "name_english": "Updated Attendance Rate"
+  "name": "Updated Attendance Rate"
 }
 
 ###
@@ -539,22 +539,22 @@ Content-Type: application/json
 
 ###
 
-### KPI_UPDATE_ERR_01 — Update to a duplicate name_english  →  400
+### KPI_UPDATE_ERR_01 — Update to a duplicate name  →  400
 PATCH {{baseUrl}}/kpis/KPI-ATTEND/
 Content-Type: application/json
 
 {
-  "name_english": "Pass Rate"
+  "name": "Pass Rate"
 }
 
 ###
 
-### KPI_UPDATE_ERR_02 — Update to a duplicate name_arabic  →  400
+### KPI_UPDATE_ERR_02 — Update to a duplicate name_ar  →  400
 PATCH {{baseUrl}}/kpis/KPI-ATTEND/
 Content-Type: application/json
 
 {
-  "name_arabic": "معدل النجاح"
+  "name_ar": "معدل النجاح"
 }
 
 ###
@@ -574,7 +574,7 @@ PATCH {{baseUrl}}/kpis/KPI-GHOST/
 Content-Type: application/json
 
 {
-  "name_arabic": "مؤشر وهمي"
+  "name_ar": "مؤشر وهمي"
 }
 
 ###
@@ -722,8 +722,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "مؤشر دورة الحياة",
-  "name_english": "Lifecycle KPI",
+  "name_ar": "مؤشر دورة الحياة",
+  "name": "Lifecycle KPI",
   "frequency": "MONTHLY",
   "target": {
     "target_value": 75.0,
@@ -744,7 +744,7 @@ PATCH {{baseUrl}}/kpis/KPI-LIFECYCLE/
 Content-Type: application/json
 
 {
-  "name_arabic": "مؤشر دورة الحياة المحدث",
+  "name_ar": "مؤشر دورة الحياة المحدث",
   "frequency": "ANNUALLY"
 }
 
@@ -787,8 +787,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "مؤشر اختبار القدرات",
-  "name_english": "Capability Cycle KPI"
+  "name_ar": "مؤشر اختبار القدرات",
+  "name": "Capability Cycle KPI"
 }
 
 ###
@@ -838,8 +838,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "مؤشر أ",
-  "name_english": "Auto Code KPI A"
+  "name_ar": "مؤشر أ",
+  "name": "Auto Code KPI A"
 }
 
 ###
@@ -849,8 +849,8 @@ POST {{baseUrl}}/kpis/
 Content-Type: application/json
 
 {
-  "name_arabic": "مؤشر ب",
-  "name_english": "Auto Code KPI B"
+  "name_ar": "مؤشر ب",
+  "name": "Auto Code KPI B"
 }
 
 ###

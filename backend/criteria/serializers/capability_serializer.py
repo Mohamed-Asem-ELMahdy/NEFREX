@@ -1,3 +1,4 @@
+from core.enums import ObjectStatus
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
 
@@ -8,7 +9,7 @@ from criteria.models.criterion_model import Criterion
 class CriterionShortOutputSerializer(serializers.ModelSerializer):
     class Meta:
         model = Criterion
-        fields = ['code', 'name_arabic', 'name_english']
+        fields = ['code', 'name_ar', 'name']
 
 
 class CapababilityOutputSerializer(serializers.ModelSerializer):
@@ -19,14 +20,13 @@ class CapababilityOutputSerializer(serializers.ModelSerializer):
         model = Capability
         fields = [
             'code',
-            'name_arabic',
-            'name_english',
+            'name_ar',
+            'name',
             'criterion',
-            'description_arabic',
-            'description_english',
-            'maturity_level_arabic',
-            'maturity_level_english',
-            'is_active',
+            'description_ar',
+            'description',
+            'maturity_level',
+            'status',
         ]
 
 
@@ -41,7 +41,7 @@ class CapabilityInputSerializer(serializers.Serializer):
             )
         ],
     )
-    name_arabic = serializers.CharField(
+    name_ar = serializers.CharField(
         max_length=50,
         validators=[
             UniqueValidator(
@@ -50,7 +50,7 @@ class CapabilityInputSerializer(serializers.Serializer):
             )
         ],
     )
-    name_english = serializers.CharField(
+    name = serializers.CharField(
         max_length=50,
         validators=[
             UniqueValidator(
@@ -69,16 +69,15 @@ class CapabilityInputSerializer(serializers.Serializer):
         error_messages={'does_not_exist': 'The selected criterion is either inactive or does not exist.'},
     )
 
-    description_arabic = serializers.CharField(allow_blank=True, required=False, default='')
-    description_english = serializers.CharField(allow_blank=True, required=False, default='')
-    maturity_level_arabic = serializers.CharField(allow_blank=True, required=False, default='low')
-    maturity_level_english = serializers.CharField(allow_blank=True, required=False, default='low')
-    is_active = serializers.BooleanField(default=True)
+    description_ar = serializers.CharField(allow_blank=True, required=False, default='')
+    description = serializers.CharField(allow_blank=True, required=False, default='')
+    maturity_level = serializers.CharField(allow_blank=True, required=False, default='low')
+    status = serializers.CharField(max_length=10, default=ObjectStatus.ACTIVE)
 
     def validate(self, data):
-        if 'name_english' in data and isinstance(data['name_english'], str):
-            data['name_english'] = data['name_english'].strip().lower()
-        if 'name_arabic' in data and isinstance(data['name_arabic'], str):
-            data['name_arabic'] = data['name_arabic'].strip()
+        if 'name' in data and isinstance(data['name'], str):
+            data['name'] = data['name'].strip().lower()
+        if 'name_ar' in data and isinstance(data['name_ar'], str):
+            data['name_ar'] = data['name_ar'].strip()
 
         return data

@@ -1,5 +1,6 @@
 import uuid
 
+from core.enums import ObjectStatus
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils import timezone
@@ -31,11 +32,11 @@ class Observation(models.Model):
 
     value = models.FloatField(validators=[MinValueValidator(0)], null=False, blank=False)
 
-    description_arabic = models.TextField(blank=True, default='')
-    description_english = models.TextField(blank=True, default='')
+    description_ar = models.TextField(blank=True, default='')
+    description = models.TextField(blank=True, default='')
 
     created_at = models.DateTimeField(default=timezone.now)
-    is_active = models.BooleanField(default=True)
+    status = models.CharField(max_length=10, default=ObjectStatus.ACTIVE, choices=ObjectStatus)
 
     class Meta:
         db_table = 'observation'
@@ -47,9 +48,7 @@ class Observation(models.Model):
         ]
 
         constraints = [
-            models.UniqueConstraint(
-                fields=['variable', 'academic_term'], name='unique_observation_name_per_term_english'
-            ),
+            models.UniqueConstraint(fields=['variable', 'academic_term'], name='unique_observation_name_per_term'),
         ]
 
     def __str__(self):

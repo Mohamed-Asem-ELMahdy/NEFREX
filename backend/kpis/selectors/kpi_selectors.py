@@ -1,3 +1,4 @@
+from core.enums import ObjectStatus
 from django.db.models import QuerySet
 from kpis.models import KPI
 
@@ -30,7 +31,7 @@ def get_kpi_by_code(code: str) -> KPI | None:
 def active_kpis() -> QuerySet[KPI]:
 
     return (
-        KPI.objects.filter(is_active=True)
+        KPI.objects.filter(status=ObjectStatus.ACTIVE)
         .select_related('measurement_unit', 'target')
         .prefetch_related('capabilities', 'observations')
     )

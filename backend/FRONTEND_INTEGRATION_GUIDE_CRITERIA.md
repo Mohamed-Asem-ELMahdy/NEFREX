@@ -61,8 +61,8 @@ Academic terms represent time periods (semesters, years) for observations and ca
 | Field          | Type    | Notes                              |
 | -------------- | ------- | ---------------------------------- |
 | `id`           | UUID    | Auto-generated, read-only          |
-| `name_arabic`  | string  | Unique Arabic name                 |
-| `name_english` | string  | Unique English name, auto-lowercased |
+| `name_ar`  | string  | Unique Arabic name                 |
+| `name` | string  | Unique English name, auto-lowercased |
 | `start_date`   | string  | Format: `YYYY-MM-DD`              |
 | `end_date`     | string  | Format: `YYYY-MM-DD`              |
 | `is_active`    | boolean | Default: `true`                    |
@@ -71,8 +71,8 @@ Academic terms represent time periods (semesters, years) for observations and ca
 
 | Field          | Type    | Required | Notes                              |
 | -------------- | ------- | -------- | ---------------------------------- |
-| `name_arabic`  | string  | ✅ Yes   | Must be unique                     |
-| `name_english` | string  | ✅ Yes   | Must be unique, auto-lowercased    |
+| `name_ar`  | string  | ✅ Yes   | Must be unique                     |
+| `name` | string  | ✅ Yes   | Must be unique, auto-lowercased    |
 | `start_date`   | string  | ✅ Yes   | Format: `YYYY-MM-DD`              |
 | `end_date`     | string  | ✅ Yes   | Format: `YYYY-MM-DD`              |
 
@@ -80,18 +80,18 @@ Academic terms represent time periods (semesters, years) for observations and ca
 
 | Field          | Type    | Notes                              |
 | -------------- | ------- | ---------------------------------- |
-| `name_arabic`  | string  | Must remain unique if changed      |
-| `name_english` | string  | Must remain unique if changed      |
+| `name_ar`  | string  | Must remain unique if changed      |
+| `name` | string  | Must remain unique if changed      |
 | `start_date`   | string  | Date format: `YYYY-MM-DD`         |
 | `end_date`     | string  | Date format: `YYYY-MM-DD`         |
 | `is_active`    | boolean |                                    |
 
 ### Validation Rules
 
-- `name_arabic` and `name_english` must each be **unique**
+- `name_ar` and `name` must each be **unique**
 - `start_date` must be **strictly before** `end_date`
 - The `(start_date, end_date)` pair must be **unique** (no two terms with the same date range)
-- `name_english` is automatically **lowercased** before saving
+- `name` is automatically **lowercased** before saving
 
 ### Request Examples
 
@@ -100,8 +100,8 @@ Academic terms represent time periods (semesters, years) for observations and ca
 ```json
 POST /api/v1/kpis/academic-terms/
 {
-  "name_arabic": "خريف 2024",
-  "name_english": "Fall 2024",
+  "name_ar": "خريف 2024",
+  "name": "Fall 2024",
   "start_date": "2024-09-01",
   "end_date": "2024-12-31"
 }
@@ -123,8 +123,8 @@ PATCH /api/v1/kpis/academic-terms/3fa85f64-5717-4562-b3fc-2c963f66afa6/
 ```json
 {
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "name_arabic": "خريف 2024",
-  "name_english": "fall 2024",
+  "name_ar": "خريف 2024",
+  "name": "fall 2024",
   "start_date": "2024-09-01",
   "end_date": "2024-12-31",
   "is_active": true
@@ -141,8 +141,8 @@ PATCH /api/v1/kpis/academic-terms/3fa85f64-5717-4562-b3fc-2c963f66afa6/
 
 ```json
 {
-  "name_english": ["An Academic Term with this English name already exists."],
-  "name_arabic": ["An Academic Term with this Arabic name already exists."]
+  "name": ["An Academic Term with this English name already exists."],
+  "name_ar": ["An Academic Term with this Arabic name already exists."]
 }
 ```
 
@@ -187,31 +187,31 @@ Units of measurement for KPIs (e.g., Percentage, Count, Ratio).
 
 | Field          | Type   | Required | Notes                                           |
 | -------------- | ------ | -------- | ----------------------------------------------- |
-| `name_arabic`  | string | ✅ Yes   | Arabic name of the unit                         |
-| `name_english` | string | ✅ Yes   | Short symbol or name (e.g., `%`)               |
-| `type_arabic`  | string | Optional | Arabic classification (e.g., نسبة مئوية)       |
-| `type_english` | string | Optional | English classification (e.g., `percentage`)    |
+| `name_ar`  | string | ✅ Yes   | Arabic name of the unit                         |
+| `name` | string | ✅ Yes   | Short symbol or name (e.g., `%`)               |
+| `type_ar`  | string | Optional | Arabic classification (e.g., نسبة مئوية)       |
+| `type` | string | Optional | English classification (e.g., `percentage`)    |
 
 **Output Fields (GET):**
 
 | Field          | Type   | Notes                                          |
 | -------------- | ------ | ---------------------------------------------- |
 | `id`           | UUID   | Auto-generated, read-only                      |
-| `name_arabic`  | string |                                                |
-| `name_english` | string |                                                |
-| `type_arabic`  | string |                                                |
-| `type_english` | string |                                                |
-| `full_name`    | string | Computed: `name_english (type_english)`, read-only |
+| `name_ar`  | string |                                                |
+| `name` | string |                                                |
+| `type_ar`  | string |                                                |
+| `type` | string |                                                |
+| `full_name`    | string | Computed: `name (type)`, read-only |
 
 ### Request Example
 
 ```json
 POST /api/v1/kpis/measurement-units/
 {
-  "name_arabic": "نسبة مئوية",
-  "name_english": "%",
-  "type_arabic": "نسبة مئوية",
-  "type_english": "percentage"
+  "name_ar": "نسبة مئوية",
+  "name": "%",
+  "type_ar": "نسبة مئوية",
+  "type": "percentage"
 }
 ```
 
@@ -220,10 +220,10 @@ POST /api/v1/kpis/measurement-units/
 ```json
 {
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "name_arabic": "نسبة مئوية",
-  "name_english": "%",
-  "type_arabic": "نسبة مئوية",
-  "type_english": "percentage",
+  "name_ar": "نسبة مئوية",
+  "name": "%",
+  "type_ar": "نسبة مئوية",
+  "type": "percentage",
   "full_name": "% (percentage)"
 }
 ```
@@ -254,12 +254,12 @@ The core entity representing a performance metric.
 | ------------------------- | --------------- | --------------------------------------------- |
 | `id`                      | UUID            | Auto-generated, read-only                     |
 | `code`                    | string          | Auto-generated (e.g., `KPI-001`), read-only   |
-| `name_arabic`             | string          | Unique Arabic name                            |
-| `name_english`            | string          | Unique English name, auto-lowercased          |
+| `name_ar`             | string          | Unique Arabic name                            |
+| `name`            | string          | Unique English name, auto-lowercased          |
 | `capability_codes`        | array[string]   | Codes of linked capabilities, read-only       |
 | `target`                  | object          | Auto-created target object (see below)        |
-| `description_arabic`      | string          | Arabic description                            |
-| `description_english`     | string          | English description                           |
+| `description_ar`      | string          | Arabic description                            |
+| `description`     | string          | English description                           |
 | `frequency`               | string          | Measurement frequency (see Enums section)     |
 | `preferred_trend`         | boolean         | `true` = higher is better                     |
 | `formula`                 | string          | Calculation formula, auto-lowercased          |
@@ -279,11 +279,11 @@ The core entity representing a performance metric.
 
 | Field                 | Type          | Required | Notes                                              |
 | --------------------- | ------------- | -------- | -------------------------------------------------- |
-| `name_arabic`         | string        | ✅ Yes   | Max 100 chars, must be unique                      |
-| `name_english`        | string        | ✅ Yes   | Max 100 chars, must be unique, auto-lowercased     |
+| `name_ar`         | string        | ✅ Yes   | Max 100 chars, must be unique                      |
+| `name`        | string        | ✅ Yes   | Max 100 chars, must be unique, auto-lowercased     |
 | `code`                | string        | Optional | Max 20 chars, must be unique; auto-generated if omitted |
-| `description_arabic`  | string        | Optional | Default `""`                                       |
-| `description_english` | string        | Optional | Default `""`                                       |
+| `description_ar`  | string        | Optional | Default `""`                                       |
+| `description` | string        | Optional | Default `""`                                       |
 | `frequency`           | string        | Optional | See Frequency enum below; default `""` (empty)     |
 | `preferred_trend`     | boolean       | Optional | Default `true`                                     |
 | `formula`             | string        | Optional | Auto-lowercased; default `""`                      |
@@ -296,8 +296,8 @@ The core entity representing a performance metric.
 
 ### Validation Rules
 
-- `name_arabic` must be **unique** across all KPIs
-- `name_english` must be **unique** across all KPIs
+- `name_ar` must be **unique** across all KPIs
+- `name` must be **unique** across all KPIs
 - `code` must be **unique** if provided
 - `measurement_unit_id` must reference an **existing** measurement unit
 - `capability_codes` must reference **active** capabilities
@@ -316,11 +316,11 @@ The core entity representing a performance metric.
 ```json
 POST /api/v1/kpis/kpis/
 {
-  "name_arabic": "معدل نجاح الطلاب",
-  "name_english": "Student Success Rate",
+  "name_ar": "معدل نجاح الطلاب",
+  "name": "Student Success Rate",
   "code": "SSR-2024",
-  "description_arabic": "نسبة الطلاب الذين اجتازوا جميع المقررات",
-  "description_english": "Percentage of students who passed all courses",
+  "description_ar": "نسبة الطلاب الذين اجتازوا جميع المقررات",
+  "description": "Percentage of students who passed all courses",
   "frequency": "SEMESTERLY",
   "preferred_trend": true,
   "formula": "(passed_students / total_students) * 100",
@@ -340,8 +340,8 @@ POST /api/v1/kpis/kpis/
 ```json
 POST /api/v1/kpis/kpis/
 {
-  "name_arabic": "عدد الطلاب المسجلين",
-  "name_english": "Student Enrollment Count"
+  "name_ar": "عدد الطلاب المسجلين",
+  "name": "Student Enrollment Count"
 }
 ```
 
@@ -350,7 +350,7 @@ POST /api/v1/kpis/kpis/
 ```json
 PATCH /api/v1/kpis/kpis/KPI-001/
 {
-  "description_english": "Updated description",
+  "description": "Updated description",
   "target": {
     "target_value": 90.0
   }
@@ -387,16 +387,16 @@ POST /api/v1/kpis/kpis/KPI-001/capabilities/remove/
 {
   "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
   "code": "KPI-001",
-  "name_arabic": "معدل نجاح الطلاب",
-  "name_english": "student success rate",
+  "name_ar": "معدل نجاح الطلاب",
+  "name": "student success rate",
   "capability_codes": ["CAP-001", "CAP-002"],
   "target": {
     "target_value": 85.0,
     "tolerance_low": 5.0,
     "tolerance_high": 2.0
   },
-  "description_arabic": "نسبة الطلاب الذين اجتازوا جميع المقررات",
-  "description_english": "percentage of students who passed all courses",
+  "description_ar": "نسبة الطلاب الذين اجتازوا جميع المقررات",
+  "description": "percentage of students who passed all courses",
   "frequency": "SEMESTERLY",
   "preferred_trend": true,
   "formula": "(passed_students / total_students) * 100",
@@ -420,8 +420,8 @@ POST /api/v1/kpis/kpis/KPI-001/capabilities/remove/
 
 ```json
 {
-  "name_arabic": ["KPI Arabic name must be unique."],
-  "name_english": ["KPI English name must be unique."]
+  "name_ar": ["KPI Arabic name must be unique."],
+  "name": ["KPI English name must be unique."]
 }
 ```
 
@@ -472,8 +472,8 @@ Recorded data points used as inputs to KPI formulas.
 | `id`                  | UUID          | Auto-generated, read-only                              |
 | `variable`            | string        | The observation variable name, auto-lowercased         |
 | `value`               | float         | The measured value (must be ≥ 0)                       |
-| `description_arabic`  | string        | Arabic description                                     |
-| `description_english` | string        | English description                                    |
+| `description_ar`  | string        | Arabic description                                     |
+| `description` | string        | English description                                    |
 | `kpis`                | array[string] | List of KPI **codes** linked to this observation       |
 | `academic_term`       | string        | English name of the linked academic term (read-only)   |
 | `created_at`          | datetime      | Auto-generated, read-only                              |
@@ -486,14 +486,14 @@ Recorded data points used as inputs to KPI formulas.
 | `variable`            | string  | ✅ Yes   | Max 50 chars; auto-lowercased; unique per `(variable, academic_term)` |
 | `value`               | float   | ✅ Yes   | Must be **≥ 0**                                                      |
 | `academic_term`       | UUID    | ✅ Yes   | UUID of an **active** academic term                                  |
-| `description_arabic`  | string  | Optional | Default `""`                                                         |
-| `description_english` | string  | Optional | Default `""`                                                         |
+| `description_ar`  | string  | Optional | Default `""`                                                         |
+| `description` | string  | Optional | Default `""`                                                         |
 | `is_active`           | boolean | Optional | Default `true`                                                       |
 
 **Input Fields (PATCH):** All fields are optional; `kpis` cannot be updated here — use the dedicated add/remove endpoints.
 
 > **⚠️ Key changes from previous version:**
-> - **`variable`** replaces `name_arabic` / `name_english` — there is now a **single** variable field (string, max 50 chars)
+> - **`variable`** replaces `name_ar` / `name` — there is now a **single** variable field (string, max 50 chars)
 > - **`academic_term`** is now sent as a **UUID**, not a name string
 > - **`value`** must be **≥ 0** (negative values are rejected)
 > - **`kpis`** in responses returns an **array of KPI codes** (not nested objects)
@@ -517,8 +517,8 @@ POST /api/v1/kpis/observations/
   "variable": "total_enrolled_students",
   "value": 1200,
   "academic_term": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-  "description_arabic": "العدد الإجمالي للطلاب المسجلين",
-  "description_english": "Total number of enrolled students",
+  "description_ar": "العدد الإجمالي للطلاب المسجلين",
+  "description": "Total number of enrolled students",
   "is_active": true
 }
 ```
@@ -563,8 +563,8 @@ POST /api/v1/kpis/observations/a1b2c3d4-e5f6-7890-abcd-ef1234567890/kpis/remove/
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "variable": "total_enrolled_students",
   "value": 1200,
-  "description_arabic": "العدد الإجمالي للطلاب المسجلين",
-  "description_english": "Total number of enrolled students",
+  "description_ar": "العدد الإجمالي للطلاب المسجلين",
+  "description": "Total number of enrolled students",
   "kpis": ["KPI-001", "KPI-002"],
   "academic_term": "fall 2024",
   "created_at": "2024-09-01T10:00:00Z",
@@ -738,13 +738,13 @@ Criteria represent assessment categories with weights and maturity levels.
 | Field                   | Type    | Notes                                         |
 | ----------------------- | ------- | --------------------------------------------- |
 | `code`                  | string  | Auto-generated (e.g., `CRIT-001`), read-only  |
-| `name_arabic`           | string  | Unique Arabic name, max 50 chars              |
-| `name_english`          | string  | Unique English name, max 50 chars, auto-lowercased |
+| `name_ar`           | string  | Unique Arabic name, max 50 chars              |
+| `name`          | string  | Unique English name, max 50 chars, auto-lowercased |
 | `weight`                | float   | Between `0.0` and `1.0`                       |
-| `description_arabic`    | string  | Arabic description                            |
-| `description_english`   | string  | English description                           |
-| `maturity_level_arabic` | string  | Arabic maturity label (e.g., `منخفض`)         |
-| `maturity_level_english`| string  | English maturity label (e.g., `low`)          |
+| `description_ar`    | string  | Arabic description                            |
+| `description`   | string  | English description                           |
+| `maturity_level_ar` | string  | Arabic maturity label (e.g., `منخفض`)         |
+| `maturity_level`| string  | English maturity label (e.g., `low`)          |
 | `is_active`             | boolean | Active status                                 |
 | `capability_count`      | integer | Number of linked capabilities, read-only      |
 
@@ -752,21 +752,21 @@ Criteria represent assessment categories with weights and maturity levels.
 
 | Field                   | Type    | Required | Notes                                                  |
 | ----------------------- | ------- | -------- | ------------------------------------------------------ |
-| `name_arabic`           | string  | ✅ Yes   | Max 50 chars, must be unique                           |
-| `name_english`          | string  | ✅ Yes   | Max 50 chars, must be unique, auto-lowercased          |
+| `name_ar`           | string  | ✅ Yes   | Max 50 chars, must be unique                           |
+| `name`          | string  | ✅ Yes   | Max 50 chars, must be unique, auto-lowercased          |
 | `code`                  | string  | Optional | Max 100 chars, must be unique; auto-generated if omitted |
 | `weight`                | float   | Optional | Default `0.0`; must be between `0.0` and `1.0`        |
-| `description_arabic`    | string  | Optional | Default `""`                                           |
-| `description_english`   | string  | Optional | Default `""`                                           |
-| `maturity_level_arabic` | string  | Optional | Default `"منخفض"` (low in Arabic)                      |
-| `maturity_level_english`| string  | Optional | Default `"low"`                                        |
+| `description_ar`    | string  | Optional | Default `""`                                           |
+| `description`   | string  | Optional | Default `""`                                           |
+| `maturity_level_ar` | string  | Optional | Default `"منخفض"` (low in Arabic)                      |
+| `maturity_level`| string  | Optional | Default `"low"`                                        |
 | `is_active`             | boolean | Optional | Default `true`                                         |
 
 **Input Fields (PATCH):** All fields are optional.
 
 ### Validation Rules
 
-- `name_arabic` and `name_english` must be **unique**
+- `name_ar` and `name` must be **unique**
 - `weight` must be between `0.0` and `1.0`
 - `code` must be unique if provided
 
@@ -777,13 +777,13 @@ Criteria represent assessment categories with weights and maturity levels.
 ```json
 POST /api/v1/criteria/criterion/
 {
-  "name_arabic": "جودة البيانات",
-  "name_english": "Data Quality",
+  "name_ar": "جودة البيانات",
+  "name": "Data Quality",
   "weight": 0.75,
-  "description_arabic": "يقيس جودة جمع البيانات والتحقق منها",
-  "description_english": "Measures the quality of data collection and validation",
-  "maturity_level_arabic": "مرتفع",
-  "maturity_level_english": "high",
+  "description_ar": "يقيس جودة جمع البيانات والتحقق منها",
+  "description": "Measures the quality of data collection and validation",
+  "maturity_level_ar": "مرتفع",
+  "maturity_level": "high",
   "is_active": true
 }
 ```
@@ -805,13 +805,13 @@ PATCH /api/v1/criteria/criterion/CRIT-001/
 ```json
 {
   "code": "CRIT-001",
-  "name_arabic": "جودة البيانات",
-  "name_english": "data quality",
+  "name_ar": "جودة البيانات",
+  "name": "data quality",
   "weight": 0.75,
-  "description_arabic": "يقيس جودة جمع البيانات والتحقق منها",
-  "description_english": "Measures the quality of data collection and validation",
-  "maturity_level_arabic": "مرتفع",
-  "maturity_level_english": "high",
+  "description_ar": "يقيس جودة جمع البيانات والتحقق منها",
+  "description": "Measures the quality of data collection and validation",
+  "maturity_level_ar": "مرتفع",
+  "maturity_level": "high",
   "is_active": true,
   "capability_count": 0
 }
@@ -821,8 +821,8 @@ PATCH /api/v1/criteria/criterion/CRIT-001/
 
 ```json
 {
-  "name_arabic": ["A criterion with this Arabic name already exists."],
-  "name_english": ["A criterion with this English name already exists."],
+  "name_ar": ["A criterion with this Arabic name already exists."],
+  "name": ["A criterion with this English name already exists."],
   "weight": ["Weight must be between 0.0 and 1.0."]
 }
 ```
@@ -868,13 +868,13 @@ Capabilities represent specific competency areas linked to a criterion.
 | Field                   | Type   | Notes                                                |
 | ----------------------- | ------ | ---------------------------------------------------- |
 | `code`                  | string | Auto-generated (e.g., `CAP-001`), read-only          |
-| `name_arabic`           | string | Unique Arabic name, max 50 chars                     |
-| `name_english`          | string | Unique English name, max 50 chars, auto-lowercased   |
-| `criterion`             | object | Nested criterion: `{ code, name_arabic, name_english }` |
-| `description_arabic`    | string | Arabic description                                   |
-| `description_english`   | string | English description                                  |
-| `maturity_level_arabic` | string | Arabic maturity label                                |
-| `maturity_level_english`| string | English maturity label                               |
+| `name_ar`           | string | Unique Arabic name, max 50 chars                     |
+| `name`          | string | Unique English name, max 50 chars, auto-lowercased   |
+| `criterion`             | object | Nested criterion: `{ code, name_ar, name }` |
+| `description_ar`    | string | Arabic description                                   |
+| `description`   | string | English description                                  |
+| `maturity_level_ar` | string | Arabic maturity label                                |
+| `maturity_level`| string | English maturity label                               |
 | `is_active`             | boolean| Active status                                        |
 
 > **Note**: `weight` is an input field but is **not included** in the output serializer.
@@ -883,21 +883,21 @@ Capabilities represent specific competency areas linked to a criterion.
 
 | Field                   | Type    | Required | Notes                                                  |
 | ----------------------- | ------- | -------- | ------------------------------------------------------ |
-| `name_arabic`           | string  | ✅ Yes   | Max 50 chars, must be unique                           |
-| `name_english`          | string  | ✅ Yes   | Max 50 chars, must be unique, auto-lowercased          |
+| `name_ar`           | string  | ✅ Yes   | Max 50 chars, must be unique                           |
+| `name`          | string  | ✅ Yes   | Max 50 chars, must be unique, auto-lowercased          |
 | `criterion_code`        | string  | ✅ Yes   | Code of an existing criterion                         |
 | `code`                  | string  | Optional | Max 100 chars, must be unique; auto-generated if omitted |
-| `description_arabic`    | string  | Optional | Default `""`                                           |
-| `description_english`   | string  | Optional | Default `""`                                           |
-| `maturity_level_arabic` | string  | Optional | Default `"low"`                                        |
-| `maturity_level_english`| string  | Optional | Default `"low"`                                        |
+| `description_ar`    | string  | Optional | Default `""`                                           |
+| `description`   | string  | Optional | Default `""`                                           |
+| `maturity_level_ar` | string  | Optional | Default `"low"`                                        |
+| `maturity_level`| string  | Optional | Default `"low"`                                        |
 | `is_active`             | boolean | Optional | Default `true`                                         |
 
 **Input Fields (PATCH):** All fields are optional.
 
 ### Validation Rules
 
-- `name_arabic` and `name_english` must be **unique**
+- `name_ar` and `name` must be **unique**
 - `criterion_code` must reference an **existing** criterion
 - `code` must be unique if provided
 
@@ -908,13 +908,13 @@ Capabilities represent specific competency areas linked to a criterion.
 ```json
 POST /api/v1/criteria/capability/
 {
-  "name_arabic": "التحقق من البيانات",
-  "name_english": "Data Validation",
+  "name_ar": "التحقق من البيانات",
+  "name": "Data Validation",
   "criterion_code": "CRIT-001",
-  "description_arabic": "القدرة على التحقق من البيانات الواردة",
-  "description_english": "Ability to validate incoming data",
-  "maturity_level_arabic": "متوسط",
-  "maturity_level_english": "medium",
+  "description_ar": "القدرة على التحقق من البيانات الواردة",
+  "description": "Ability to validate incoming data",
+  "maturity_level_ar": "متوسط",
+  "maturity_level": "medium",
   "is_active": true
 }
 ```
@@ -924,7 +924,7 @@ POST /api/v1/criteria/capability/
 ```json
 PATCH /api/v1/criteria/capability/CAP-001/
 {
-  "maturity_level_english": "high"
+  "maturity_level": "high"
 }
 ```
 
@@ -935,17 +935,17 @@ PATCH /api/v1/criteria/capability/CAP-001/
 ```json
 {
   "code": "CAP-001",
-  "name_arabic": "التحقق من البيانات",
-  "name_english": "data validation",
+  "name_ar": "التحقق من البيانات",
+  "name": "data validation",
   "criterion": {
     "code": "CRIT-001",
-    "name_arabic": "جودة البيانات",
-    "name_english": "data quality"
+    "name_ar": "جودة البيانات",
+    "name": "data quality"
   },
-  "description_arabic": "القدرة على التحقق من البيانات الواردة",
-  "description_english": "Ability to validate incoming data",
-  "maturity_level_arabic": "متوسط",
-  "maturity_level_english": "medium",
+  "description_ar": "القدرة على التحقق من البيانات الواردة",
+  "description": "Ability to validate incoming data",
+  "maturity_level_ar": "متوسط",
+  "maturity_level": "medium",
   "is_active": true
 }
 ```
@@ -954,8 +954,8 @@ PATCH /api/v1/criteria/capability/CAP-001/
 
 ```json
 {
-  "name_arabic": ["A capability with this Arabic name already exists."],
-  "name_english": ["A capability with this English name already exists."],
+  "name_ar": ["A capability with this Arabic name already exists."],
+  "name": ["A capability with this English name already exists."],
   "criterion_code": ["The selected criterion is either inactive or does not exist."]
 }
 ```
@@ -1086,10 +1086,10 @@ or
 **Academic Terms:**
 - `start_date` < `end_date` (strictly)
 - `(start_date, end_date)` must be unique (no overlapping terms with same date range)
-- `name_english` auto-lowercased
+- `name` auto-lowercased
 
 **KPIs:**
-- `name_arabic` and `name_english` unique; `name_english` auto-lowercased
+- `name_ar` and `name` unique; `name` auto-lowercased
 - `formula` auto-lowercased
 - `capability_codes` must reference active capabilities
 - A Target is always created (defaults to `0.0`)
@@ -1102,11 +1102,11 @@ or
 
 **Criteria:**
 - `weight` between `0.0` and `1.0`
-- `name_english` auto-lowercased
+- `name` auto-lowercased
 
 **Capabilities:**
 - `criterion_code` must reference an **existing** criterion
-- `name_english` auto-lowercased
+- `name` auto-lowercased
 
 ---
 
@@ -1179,7 +1179,7 @@ graph TD
 
 ### 📝 Naming Conventions
 
-- `name_english` fields are always automatically **lowercased** before saving
+- `name` fields are always automatically **lowercased** before saving
 - `variable` in Observation is automatically **lowercased**
 - `formula` in KPI is automatically **lowercased**
 - Codes (`KPI-001`, `CRIT-001`, `CAP-001`) are auto-generated with prefix + sequential number

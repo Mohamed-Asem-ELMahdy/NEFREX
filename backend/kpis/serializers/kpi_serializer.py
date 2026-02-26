@@ -1,3 +1,4 @@
+from core.enums import ObjectStatus
 from criteria.selectors.capability_selectors import active_capability
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
@@ -40,25 +41,25 @@ class KPIOutputSerializer(serializers.ModelSerializer):
         fields = [
             'id',
             'code',
-            'name_arabic',
-            'name_english',
+            'name_ar',
+            'name',
             'capability_codes',
             'target',
-            'description_arabic',
-            'description_english',
+            'description_ar',
+            'description',
             'frequency',
             'preferred_trend',
             'formula',
             'formula_ar',
             'measurement_unit_full_name',
-            'is_active',
+            'status',
             'created_at',
         ]
 
 
 class KPIInputSerializer(serializers.Serializer):
-    name_arabic = serializers.CharField(required=True, allow_blank=False, max_length=100)
-    name_english = serializers.CharField(required=True, allow_blank=False, max_length=100)
+    name_ar = serializers.CharField(required=True, allow_blank=False, max_length=100)
+    name = serializers.CharField(required=True, allow_blank=False, max_length=100)
     code = serializers.CharField(
         validators=[UniqueValidator(queryset=KPI.objects.all(), message='KPI code must be unique.')],
         required=False,
@@ -66,8 +67,8 @@ class KPIInputSerializer(serializers.Serializer):
         max_length=20,
     )
 
-    description_arabic = serializers.CharField(required=False, allow_blank=True, default='')
-    description_english = serializers.CharField(required=False, allow_blank=True, default='')
+    description_ar = serializers.CharField(required=False, allow_blank=True, default='')
+    description = serializers.CharField(required=False, allow_blank=True, default='')
     frequency = serializers.CharField(required=False, allow_blank=True)
     preferred_trend = serializers.BooleanField(default=True)
 
@@ -89,12 +90,12 @@ class KPIInputSerializer(serializers.Serializer):
 
     target = TargetInputSerializer(required=False)
 
-    is_active = serializers.BooleanField(default=True)
+    status = serializers.CharField(max_length=10, default=ObjectStatus.ACTIVE)
 
-    def validate_name_arabic(self, value):
+    def validate_name_ar(self, value):
         return value.strip()
 
-    def validate_name_english(self, value):
+    def validate_name(self, value):
         return value.strip().lower()
 
     def validate_formula(self, value):
@@ -103,22 +104,22 @@ class KPIInputSerializer(serializers.Serializer):
     def validate(self, data):
         instance = self.instance
 
-        name_arabic = data.get('name_arabic', getattr(instance, 'name_arabic', None))
-        name_english = data.get('name_english', getattr(instance, 'name_english', None))
+        name_ar = data.get('name_ar', getattr(instance, 'name_ar', None))
+        name = data.get('name', getattr(instance, 'name', None))
 
-        if name_arabic:
-            qs = KPI.objects.filter(name_arabic=name_arabic)
+        if name_ar:
+            qs = KPI.objects.filter(name_ar=name_ar)
             if instance:
                 qs = qs.exclude(pk=instance.pk)
             if qs.exists():
-                raise serializers.ValidationError({'name_arabic': 'KPI Arabic name must be unique.'})
+                raise serializers.ValidationError({'name_ar': 'KPI Arabic name must be unique.'})
 
-        if name_english:
-            qs = KPI.objects.filter(name_english=name_english)
+        if name:
+            qs = KPI.objects.filter(name=name)
             if instance:
                 qs = qs.exclude(pk=instance.pk)
             if qs.exists():
-                raise serializers.ValidationError({'name_english': 'KPI English name must be unique.'})
+                raise serializers.ValidationError({'name': 'KPI English name must be unique.'})
 
         return data
 

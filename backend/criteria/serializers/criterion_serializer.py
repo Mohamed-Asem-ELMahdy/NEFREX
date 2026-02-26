@@ -1,3 +1,4 @@
+from core.enums import ObjectStatus
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
 
@@ -13,7 +14,7 @@ class CriterionInputSerializer(serializers.Serializer):
         validators=[UniqueValidator(queryset=criterion_list(), message='Criterion code must be unique.')],
     )
 
-    name_arabic = serializers.CharField(
+    name_ar = serializers.CharField(
         max_length=50,
         validators=[
             UniqueValidator(
@@ -22,7 +23,7 @@ class CriterionInputSerializer(serializers.Serializer):
             )
         ],
     )
-    name_english = serializers.CharField(
+    name = serializers.CharField(
         max_length=50,
         validators=[
             UniqueValidator(
@@ -32,11 +33,10 @@ class CriterionInputSerializer(serializers.Serializer):
         ],
     )
     weight = serializers.FloatField(required=False, default=0.0)
-    description_arabic = serializers.CharField(allow_blank=True, required=False, default='')
-    description_english = serializers.CharField(allow_blank=True, required=False, default='')
-    maturity_level_arabic = serializers.CharField(allow_blank=True, required=False, default='منخفض')
-    maturity_level_english = serializers.CharField(allow_blank=True, required=False, default='low')
-    is_active = serializers.BooleanField(default=True)
+    description_ar = serializers.CharField(allow_blank=True, required=False, default='')
+    description = serializers.CharField(allow_blank=True, required=False, default='')
+    maturity_level = serializers.CharField(allow_blank=True, required=False, default='low')
+    status = serializers.CharField(max_length=10, default=ObjectStatus.ACTIVE)
 
     def validate_weight(self, value):
         if value < 0.0 or value > 1.0:
@@ -44,10 +44,10 @@ class CriterionInputSerializer(serializers.Serializer):
         return value
 
     def validate(self, data):
-        if 'name_english' in data and isinstance(data['name_english'], str):
-            data['name_english'] = data['name_english'].strip().lower()
-        if 'name_arabic' in data and isinstance(data['name_arabic'], str):
-            data['name_arabic'] = data['name_arabic'].strip()
+        if 'name' in data and isinstance(data['name'], str):
+            data['name'] = data['name'].strip().lower()
+        if 'name_ar' in data and isinstance(data['name_ar'], str):
+            data['name_ar'] = data['name_ar'].strip()
 
         return data
 
@@ -59,14 +59,13 @@ class CriterionOutputSerializer(serializers.ModelSerializer):
         model = Criterion
         fields = [
             'code',
-            'name_arabic',
-            'name_english',
+            'name_ar',
+            'name',
             'weight',
-            'description_arabic',
-            'description_english',
-            'maturity_level_arabic',
-            'maturity_level_english',
-            'is_active',
+            'description_ar',
+            'description',
+            'maturity_level',
+            'status',
             'capability_count',
         ]
 

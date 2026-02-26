@@ -17,7 +17,7 @@
 ###    - weight must be between 0.0 and 1.0
 ###    - Maturity levels: LOW | MEDIUM | HIGH (stored uppercase)
 ###    - Code is auto-generated if not provided (CRIT- or CAP-)
-###    - name_english is stored lowercase
+###    - name is stored lowercase
 ###    - Delete is SOFT-delete (sets is_active=false)
 ###    - Deleting a criterion cascades soft-delete to capabilities
 ### ============================================================
@@ -46,8 +46,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار الجودة",
-  "name_english": "Quality Criterion"
+  "name_ar": "معيار الجودة",
+  "name": "Quality Criterion"
 }
 
 ###
@@ -58,14 +58,13 @@ Content-Type: application/json
 
 {
   "code": "CRIT-CUSTOM-001",
-  "name_arabic": "معيار الأداء",
-  "name_english": "Performance Criterion",
+  "name_ar": "معيار الأداء",
+  "name": "Performance Criterion",
   "weight": 0.75,
-  "description_arabic": "وصف معيار الأداء بالعربية",
-  "description_english": "Performance criterion description",
-  "maturity_level_arabic": "HIGH",
-  "maturity_level_english": "MEDIUM",
-  "is_active": true
+  "description_ar": "وصف معيار الأداء بالعربية",
+  "description": "Performance criterion description",
+  "maturity_level": "MEDIUM",
+  "status": "AC"
 }
 
 ###
@@ -75,8 +74,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار الحد الأدنى",
-  "name_english": "Minimum Boundary",
+  "name_ar": "معيار الحد الأدنى",
+  "name": "Minimum Boundary",
   "weight": 0.0
 }
 
@@ -87,8 +86,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار الحد الأقصى",
-  "name_english": "Maximum Boundary",
+  "name_ar": "معيار الحد الأقصى",
+  "name": "Maximum Boundary",
   "weight": 1.0
 }
 
@@ -99,8 +98,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار الدقة",
-  "name_english": "Precision Weight",
+  "name_ar": "معيار الدقة",
+  "name": "Precision Weight",
   "weight": 0.001
 }
 
@@ -111,9 +110,9 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار غير نشط",
-  "name_english": "Inactive From Start",
-  "is_active": false
+  "name_ar": "معيار غير نشط",
+  "name": "Inactive From Start",
+  "status": "NA"
 }
 
 ###
@@ -123,10 +122,9 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار مستوى صغير",
-  "name_english": "Lowercase Maturity",
-  "maturity_level_arabic": "low",
-  "maturity_level_english": "high"
+  "name_ar": "معيار مستوى صغير",
+  "name": "Lowercase Maturity",
+  "maturity_level": "high"
 }
 
 ###
@@ -136,10 +134,9 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار مختلف",
-  "name_english": "Mixed Maturity Levels",
-  "maturity_level_arabic": "HIGH",
-  "maturity_level_english": "LOW"
+  "name_ar": "معيار مختلف",
+  "name": "Mixed Maturity Levels",
+  "maturity_level": "LOW"
 }
 
 ###
@@ -149,22 +146,22 @@ Content-Type: application/json
 # SECTION 2 — CRITERION CREATE VALIDATION ERRORS
 # ──────────────────────────────────────────────────────────────
 
-### CRIT_CREATE_ERR_01 — Missing name_arabic  →  400
+### CRIT_CREATE_ERR_01 — Missing name_ar  →  400
 POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_english": "Missing Arabic Name"
+  "name": "Missing Arabic Name"
 }
 
 ###
 
-### CRIT_CREATE_ERR_02 — Missing name_english  →  400
+### CRIT_CREATE_ERR_02 — Missing name  →  400
 POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون اسم انجليزي"
+  "name_ar": "بدون اسم انجليزي"
 }
 
 ###
@@ -192,8 +189,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "وزن فوق الحد",
-  "name_english": "Weight Over Max",
+  "name_ar": "وزن فوق الحد",
+  "name": "Weight Over Max",
   "weight": 1.01
 }
 
@@ -204,8 +201,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "وزن سالب",
-  "name_english": "Negative Weight",
+  "name_ar": "وزن سالب",
+  "name": "Negative Weight",
   "weight": -0.1
 }
 
@@ -216,8 +213,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "وزن كبير جدا",
-  "name_english": "Extreme Weight",
+  "name_ar": "وزن كبير جدا",
+  "name": "Extreme Weight",
   "weight": 999999.99
 }
 
@@ -228,31 +225,31 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "وزن نصي",
-  "name_english": "String Weight",
+  "name_ar": "وزن نصي",
+  "name": "String Weight",
   "weight": "not_a_number"
 }
 
 ###
 
-### CRIT_CREATE_ERR_09 — Duplicate name_english — run after CRIT_CREATE_01  →  400
+### CRIT_CREATE_ERR_09 — Duplicate name — run after CRIT_CREATE_01  →  400
 POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم عربي جديد",
-  "name_english": "Quality Criterion"
+  "name_ar": "اسم عربي جديد",
+  "name": "Quality Criterion"
 }
 
 ###
 
-### CRIT_CREATE_ERR_10 — Duplicate name_arabic — run after CRIT_CREATE_01  →  400
+### CRIT_CREATE_ERR_10 — Duplicate name_ar — run after CRIT_CREATE_01  →  400
 POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار الجودة",
-  "name_english": "Unique English Name"
+  "name_ar": "معيار الجودة",
+  "name": "Unique English Name"
 }
 
 ###
@@ -263,8 +260,8 @@ Content-Type: application/json
 
 {
   "code": "CRIT-CUSTOM-001",
-  "name_arabic": "اسم فريد",
-  "name_english": "Unique Name Here"
+  "name_ar": "اسم فريد",
+  "name": "Unique Name Here"
 }
 
 ###
@@ -274,42 +271,41 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "مستوى خاطئ",
-  "name_english": "Invalid Maturity",
-  "maturity_level_arabic": "ULTRA_HIGH"
+  "name_ar": "مستوى خاطئ",
+  "name": "Invalid Maturity"
 }
 
 ###
 
-### CRIT_CREATE_ERR_13 — name_english exceeds max_length (50 chars)  →  400
+### CRIT_CREATE_ERR_13 — name exceeds max_length (50 chars)  →  400
 POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم طويل",
-  "name_english": "This name is way too long and exceeds the fifty character maximum limit set"
+  "name_ar": "اسم طويل",
+  "name": "This name is way too long and exceeds the fifty character maximum limit set"
 }
 
 ###
 
-### CRIT_CREATE_ERR_14 — name_arabic exceeds max_length (50 chars)  →  400
+### CRIT_CREATE_ERR_14 — name_ar exceeds max_length (50 chars)  →  400
 POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "هذا الاسم طويل جدا ويتجاوز الحد الأقصى المسموح به وهو خمسون حرفا فقط لا غير",
-  "name_english": "Long Arabic Name"
+  "name_ar": "هذا الاسم طويل جدا ويتجاوز الحد الأقصى المسموح به وهو خمسون حرفا فقط لا غير",
+  "name": "Long Arabic Name"
 }
 
 ###
 
-### CRIT_CREATE_ERR_15 — Empty string for name_english  →  400
+### CRIT_CREATE_ERR_15 — Empty string for name  →  400
 POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم فارغ",
-  "name_english": ""
+  "name_ar": "اسم فارغ",
+  "name": ""
 }
 
 ###
@@ -319,9 +315,9 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "نشط نصي",
-  "name_english": "String Active",
-  "is_active": "yes"
+  "name_ar": "نشط نصي",
+  "name": "String Active",
+  "status": "AC"
 }
 
 ###
@@ -331,8 +327,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "حقول اضافية",
-  "name_english": "Extra Fields",
+  "name_ar": "حقول اضافية",
+  "name": "Extra Fields",
   "unknown_field": "some_value",
   "another_fake": 123
 }
@@ -384,12 +380,12 @@ Content-Type: application/json
 
 ###
 
-### CRIT_UPDATE_02 — Partial update — change only name_arabic  →  200
+### CRIT_UPDATE_02 — Partial update — change only name_ar  →  200
 PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم عربي محدث"
+  "name_ar": "اسم عربي محدث"
 }
 
 ###
@@ -399,8 +395,8 @@ PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
 Content-Type: application/json
 
 {
-  "description_arabic": "وصف محدث بالعربية",
-  "description_english": "Updated English description"
+  "description_ar": "وصف محدث بالعربية",
+  "description": "Updated English description"
 }
 
 ###
@@ -410,8 +406,7 @@ PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
 Content-Type: application/json
 
 {
-  "maturity_level_arabic": "HIGH",
-  "maturity_level_english": "MEDIUM"
+  "maturity_level": "MEDIUM"
 }
 
 ###
@@ -421,7 +416,7 @@ PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
 Content-Type: application/json
 
 {
-  "is_active": false
+  "status": "NA"
 }
 
 ###
@@ -431,7 +426,7 @@ PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
 Content-Type: application/json
 
 {
-  "is_active": true
+  "status": "AC"
 }
 
 ###
@@ -441,10 +436,9 @@ PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم محدث شامل",
-  "name_english": "Comprehensive Update",
-  "weight": 0.65,
-  "maturity_level_arabic": "MEDIUM"
+  "name_ar": "اسم محدث شامل",
+  "name": "Comprehensive Update",
+  "weight": 0.65
 }
 
 ###
@@ -459,12 +453,12 @@ Content-Type: application/json
 
 ###
 
-### CRIT_UPDATE_ERR_02 — Update name_english to an existing name (duplicate)  →  400
+### CRIT_UPDATE_ERR_02 — Update name to an existing name (duplicate)  →  400
 PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
 Content-Type: application/json
 
 {
-  "name_english": "Quality Criterion"
+  "name": "Quality Criterion"
 }
 
 ###
@@ -484,7 +478,6 @@ PATCH {{baseUrl}}/criterion/{{valid_criterion_code}}/
 Content-Type: application/json
 
 {
-  "maturity_level_arabic": "SUPER"
 }
 
 ###
@@ -534,8 +527,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة التحليل",
-  "name_english": "Analysis Capability",
+  "name_ar": "قدرة التحليل",
+  "name": "Analysis Capability",
   "criterion_code": "{{active_criterion_code}}"
 }
 
@@ -547,15 +540,14 @@ Content-Type: application/json
 
 {
   "code": "CAP-CUSTOM-001",
-  "name_arabic": "قدرة البحث",
-  "name_english": "Research Capability",
+  "name_ar": "قدرة البحث",
+  "name": "Research Capability",
   "criterion_code": "{{active_criterion_code}}",
   "weight": 0.6,
-  "description_arabic": "وصف قدرة البحث",
-  "description_english": "Research capability description",
-  "maturity_level_arabic": "MEDIUM",
-  "maturity_level_english": "HIGH",
-  "is_active": true
+  "description_ar": "وصف قدرة البحث",
+  "description": "Research capability description",
+  "maturity_level": "HIGH",
+  "status": "AC"
 }
 
 ###
@@ -565,8 +557,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة التقييم",
-  "name_english": "Evaluation Capability",
+  "name_ar": "قدرة التقييم",
+  "name": "Evaluation Capability",
   "criterion_code": "{{active_criterion_code}}"
 }
 
@@ -577,8 +569,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة بوزن كامل",
-  "name_english": "Full Weight Cap",
+  "name_ar": "قدرة بوزن كامل",
+  "name": "Full Weight Cap",
   "criterion_code": "{{active_criterion_code}}",
   "weight": 1.0
 }
@@ -590,10 +582,10 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة غير نشطة",
-  "name_english": "Inactive Capability",
+  "name_ar": "قدرة غير نشطة",
+  "name": "Inactive Capability",
   "criterion_code": "{{active_criterion_code}}",
-  "is_active": false
+  "status": "NA"
 }
 
 ###
@@ -608,8 +600,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون معيار",
-  "name_english": "No Criterion"
+  "name_ar": "بدون معيار",
+  "name": "No Criterion"
 }
 
 ###
@@ -619,8 +611,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار مفقود",
-  "name_english": "Fake Criterion",
+  "name_ar": "معيار مفقود",
+  "name": "Fake Criterion",
   "criterion_code": "NON-EXISTENT-CRIT"
 }
 
@@ -632,30 +624,30 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "ربط بمعيار غير نشط",
-  "name_english": "Link To Inactive",
+  "name_ar": "ربط بمعيار غير نشط",
+  "name": "Link To Inactive",
   "criterion_code": "{{inactive_criterion_code}}"
 }
 
 ###
 
-### CAP_CREATE_ERR_04 — Missing name_arabic  →  400
+### CAP_CREATE_ERR_04 — Missing name_ar  →  400
 POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_english": "No Arabic",
+  "name": "No Arabic",
   "criterion_code": "{{active_criterion_code}}"
 }
 
 ###
 
-### CAP_CREATE_ERR_05 — Missing name_english  →  400
+### CAP_CREATE_ERR_05 — Missing name  →  400
 POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون اسم انجليزي",
+  "name_ar": "بدون اسم انجليزي",
   "criterion_code": "{{active_criterion_code}}"
 }
 
@@ -669,25 +661,25 @@ Content-Type: application/json
 
 ###
 
-### CAP_CREATE_ERR_07 — Duplicate name_english — run after CAP_CREATE_01  →  400
+### CAP_CREATE_ERR_07 — Duplicate name — run after CAP_CREATE_01  →  400
 POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم عربي فريد",
-  "name_english": "Analysis Capability",
+  "name_ar": "اسم عربي فريد",
+  "name": "Analysis Capability",
   "criterion_code": "{{active_criterion_code}}"
 }
 
 ###
 
-### CAP_CREATE_ERR_08 — Duplicate name_arabic — run after CAP_CREATE_01  →  400
+### CAP_CREATE_ERR_08 — Duplicate name_ar — run after CAP_CREATE_01  →  400
 POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة التحليل",
-  "name_english": "Unique English Cap",
+  "name_ar": "قدرة التحليل",
+  "name": "Unique English Cap",
   "criterion_code": "{{active_criterion_code}}"
 }
 
@@ -699,8 +691,8 @@ Content-Type: application/json
 
 {
   "code": "CAP-CUSTOM-001",
-  "name_arabic": "كود مكرر",
-  "name_english": "Dup Code Cap",
+  "name_ar": "كود مكرر",
+  "name": "Dup Code Cap",
   "criterion_code": "{{active_criterion_code}}"
 }
 
@@ -711,8 +703,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "وزن زائد",
-  "name_english": "Over Weight Cap",
+  "name_ar": "وزن زائد",
+  "name": "Over Weight Cap",
   "criterion_code": "{{active_criterion_code}}",
   "weight": 2.0
 }
@@ -724,8 +716,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "وزن سالب",
-  "name_english": "Negative Weight Cap",
+  "name_ar": "وزن سالب",
+  "name": "Negative Weight Cap",
   "criterion_code": "{{active_criterion_code}}",
   "weight": -0.5
 }
@@ -737,21 +729,20 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "مستوى خاطئ",
-  "name_english": "Bad Maturity Cap",
-  "criterion_code": "{{active_criterion_code}}",
-  "maturity_level_arabic": "EXTREME"
+  "name_ar": "مستوى خاطئ",
+  "name": "Bad Maturity Cap",
+  "criterion_code": "{{active_criterion_code}}"
 }
 
 ###
 
-### CAP_CREATE_ERR_13 — name_english exceeds max_length (50 chars)  →  400
+### CAP_CREATE_ERR_13 — name exceeds max_length (50 chars)  →  400
 POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم طويل",
-  "name_english": "This capability name is intentionally way too long and exceeds fifty characters",
+  "name_ar": "اسم طويل",
+  "name": "This capability name is intentionally way too long and exceeds fifty characters",
   "criterion_code": "CRIT-3827"
 }
 
@@ -792,12 +783,12 @@ Content-Type: application/json
 
 ###
 
-### CAP_UPDATE_02 — Partial update — change name_arabic  →  200
+### CAP_UPDATE_02 — Partial update — change name_ar  →  200
 PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة محدثة"
+  "name_ar": "قدرة محدثة"
 }
 
 ###
@@ -818,8 +809,8 @@ PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
 Content-Type: application/json
 
 {
-  "description_arabic": "وصف محدث",
-  "description_english": "Updated description"
+  "description_ar": "وصف محدث",
+  "description": "Updated description"
 }
 
 ###
@@ -829,7 +820,7 @@ PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
 Content-Type: application/json
 
 {
-  "is_active": false
+  "status": "NA"
 }
 
 ###
@@ -882,12 +873,12 @@ Content-Type: application/json
 
 ###
 
-### CAP_UPDATE_ERR_05 — Update name_english to duplicate value  →  400
+### CAP_UPDATE_ERR_05 — Update name to duplicate value  →  400
 PATCH {{baseUrl}}/capability/{{valid_cap_code}}/
 Content-Type: application/json
 
 {
-  "name_english": "Analysis Capability"
+  "name": "Analysis Capability"
 }
 
 ###
@@ -922,8 +913,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار دورة الحياة",
-  "name_english": "Lifecycle Criterion",
+  "name_ar": "معيار دورة الحياة",
+  "name": "Lifecycle Criterion",
   "weight": 0.5
 }
 
@@ -935,8 +926,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة دورة الحياة",
-  "name_english": "Lifecycle Capability",
+  "name_ar": "قدرة دورة الحياة",
+  "name": "Lifecycle Capability",
   "criterion_code": "CRIT-LIFECYCLE"
 }
 
@@ -957,8 +948,7 @@ PATCH {{baseUrl}}/capability/CAP-LIFECYCLE/
 Content-Type: application/json
 
 {
-  "weight": 0.7,
-  "maturity_level_arabic": "HIGH"
+  "weight": 0.7
 }
 
 ###
@@ -978,8 +968,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار التتالي",
-  "name_english": "Cascade Criterion"
+  "name_ar": "معيار التتالي",
+  "name": "Cascade Criterion"
 }
 
 ###
@@ -989,8 +979,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة أ",
-  "name_english": "Cascade Cap A",
+  "name_ar": "قدرة أ",
+  "name": "Cascade Cap A",
   "criterion_code": "CRIT-CASCADE"
 }
 
@@ -1001,8 +991,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة ب",
-  "name_english": "Cascade Cap B",
+  "name_ar": "قدرة ب",
+  "name": "Cascade Cap B",
   "criterion_code": "CRIT-CASCADE"
 }
 
@@ -1029,8 +1019,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة مرفوضة",
-  "name_english": "Rejected Link",
+  "name_ar": "قدرة مرفوضة",
+  "name": "Rejected Link",
   "criterion_code": "CRIT-CASCADE"
 }
 
@@ -1041,8 +1031,8 @@ POST {{baseUrl}}/criterion/
 Content-Type: application/json
 
 {
-  "name_arabic": "معيار العد",
-  "name_english": "Count Criterion"
+  "name_ar": "معيار العد",
+  "name": "Count Criterion"
 }
 
 ###
@@ -1057,8 +1047,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة عد أ",
-  "name_english": "Count Cap A",
+  "name_ar": "قدرة عد أ",
+  "name": "Count Cap A",
   "criterion_code": "CRIT-COUNT"
 }
 
@@ -1074,8 +1064,8 @@ POST {{baseUrl}}/capability/
 Content-Type: application/json
 
 {
-  "name_arabic": "قدرة عد ب",
-  "name_english": "Count Cap B",
+  "name_ar": "قدرة عد ب",
+  "name": "Count Cap B",
   "criterion_code": "CRIT-COUNT"
 }
 

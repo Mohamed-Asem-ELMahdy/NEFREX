@@ -1,5 +1,6 @@
 import uuid
 
+from core.enums import ObjectStatus
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -7,37 +8,37 @@ from django.db import models
 class AcademicTerm(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
-    name_arabic = models.TextField(null=False, blank=False, unique=True)
-    name_english = models.TextField(null=False, blank=False, unique=True)
+    name_ar = models.TextField(null=False, blank=False, unique=True)
+    name = models.TextField(null=False, blank=False, unique=True)
 
     start_date = models.DateField(null=False, blank=False)
     end_date = models.DateField(null=False, blank=False)
 
-    is_active = models.BooleanField(default=True)
+    status = models.CharField(max_length=10, default=ObjectStatus.ACTIVE, choices=ObjectStatus)
 
     class Meta:
-        db_table = 'academic_terms'
+        db_table = 'academic_term'
         verbose_name = 'Academic Term'
         verbose_name_plural = 'Academic Terms'
         constraints = [
-            models.UniqueConstraint(fields=['name_arabic'], name='unique_academic_term_name_arabic'),
-            models.UniqueConstraint(fields=['name_english'], name='unique_academic_term_name_english'),
+            models.UniqueConstraint(fields=['name_ar'], name='unique_academic_term_name_ar'),
+            models.UniqueConstraint(fields=['name'], name='unique_academic_term_name'),
             models.UniqueConstraint(fields=['start_date', 'end_date'], name='unique_academic_term_dates'),
             models.CheckConstraint(
                 check=models.Q(end_date__gte=models.F('start_date')), name='end_date_after_start_date'
             ),
         ]
         indexes = [
-            models.Index(fields=['name_arabic'], name='idx_academic_term_name_arabic'),
-            models.Index(fields=['name_english'], name='idx_academic_term_name_english'),
+            models.Index(fields=['name_ar'], name='idx_academic_term_name_ar'),
+            models.Index(fields=['name'], name='idx_academic_term_name'),
             models.Index(fields=['start_date', 'end_date'], name='date_range_index'),
         ]
 
     def __str__(self):
-        return self.name_arabic
+        return self.name_ar
 
     def save(self, *args, **kwargs):
-        self.name_english = self.name_english.lower()
+        self.name = self.name.lower()
         self.full_clean()
         super().save(*args, **kwargs)
 

@@ -14,7 +14,7 @@
 ###     detail/update/delete tests.
 ### ============================================================
 
-@baseUrl = http://localhost:8000/api/kpis
+@baseUrl = http://localhost:8000/api/v1/kpis
 
 
 # ──────────────────────────────────────────────────────────────
@@ -26,8 +26,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "الفصل الدراسي الأول 2024",
-  "name_english": "First Semester 2024",
+  "name_ar": "الفصل الدراسي الأول 2024",
+  "name": "First Semester 2024",
   "start_date": "2024-09-01",
   "end_date": "2025-01-31"
 }
@@ -39,8 +39,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "الفصل الدراسي الثاني 2024",
-  "name_english": "Second Semester 2024",
+  "name_ar": "الفصل الدراسي الثاني 2024",
+  "name": "Second Semester 2024",
   "start_date": "2025-02-01",
   "end_date": "2025-06-30"
 }
@@ -52,8 +52,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "الفصل الصيفي 2025",
-  "name_english": "Summer Term 2025",
+  "name_ar": "الفصل الصيفي 2025",
+  "name": "Summer Term 2025",
   "start_date": "2025-07-01",
   "end_date": "2025-07-31"
 }
@@ -66,47 +66,47 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "دورة مكثفة",
-  "name_english": "Intensive Course",
+  "name_ar": "دورة مكثفة",
+  "name": "Intensive Course",
   "start_date": "2025-08-01",
   "end_date": "2025-08-02"
 }
 
 ###
 
-### AT_CREATE_05 — name_english with mixed case — stored as lowercase  →  201
+### AT_CREATE_05 — name with mixed case — stored as lowercase  →  201
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "فصل اختبار الحالة",
-  "name_english": "FALL Semester UPPER",
+  "name_ar": "فصل اختبار الحالة",
+  "name": "FALL Semester UPPER",
   "start_date": "2025-09-01",
   "end_date": "2026-01-31"
 }
 
 ###
 
-### AT_CREATE_06 — name_english with leading/trailing whitespace — stripped then lowercased  →  201
+### AT_CREATE_06 — name with leading/trailing whitespace — stripped then lowercased  →  201
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "فصل مع مسافات",
-  "name_english": "  Spring Term 2026  ",
+  "name_ar": "فصل مع مسافات",
+  "name": "  Spring Term 2026  ",
   "start_date": "2026-02-01",
   "end_date": "2026-06-30"
 }
 
 ###
 
-### AT_CREATE_07 — name_arabic with leading/trailing whitespace — should be stripped  →  201
+### AT_CREATE_07 — name_ar with leading/trailing whitespace — should be stripped  →  201
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "  فصل مع مسافات عربية  ",
-  "name_english": "Arabic Spaces Term",
+  "name_ar": "  فصل مع مسافات عربية  ",
+  "name": "Arabic Spaces Term",
   "start_date": "2026-07-01",
   "end_date": "2026-12-31"
 }
@@ -118,8 +118,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "العام الدراسي 2026-2027",
-  "name_english": "Academic Year 2026-2027",
+  "name_ar": "العام الدراسي 2026-2027",
+  "name": "Academic Year 2026-2027",
   "start_date": "2026-09-01",
   "end_date": "2027-06-30"
 }
@@ -131,8 +131,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "حقول إضافية",
-  "name_english": "Extra Fields Term",
+  "name_ar": "حقول إضافية",
+  "name": "Extra Fields Term",
   "start_date": "2028-09-01",
   "end_date": "2029-01-31",
   "unknown_field": "ignored_value",
@@ -146,24 +146,24 @@ Content-Type: application/json
 # SECTION 2 — CREATE VALIDATION ERRORS
 # ──────────────────────────────────────────────────────────────
 
-### AT_CREATE_ERR_01 — Missing name_arabic  →  400
+### AT_CREATE_ERR_01 — Missing name_ar  →  400
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_english": "Missing Arabic",
+  "name": "Missing Arabic",
   "start_date": "2029-09-01",
   "end_date": "2030-01-31"
 }
 
 ###
 
-### AT_CREATE_ERR_02 — Missing name_english  →  400
+### AT_CREATE_ERR_02 — Missing name  →  400
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون اسم انجليزي",
+  "name_ar": "بدون اسم انجليزي",
   "start_date": "2029-09-01",
   "end_date": "2030-01-31"
 }
@@ -175,8 +175,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون تاريخ بدء",
-  "name_english": "No Start Date",
+  "name_ar": "بدون تاريخ بدء",
+  "name": "No Start Date",
   "end_date": "2030-01-31"
 }
 
@@ -187,8 +187,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "بدون تاريخ نهاية",
-  "name_english": "No End Date",
+  "name_ar": "بدون تاريخ نهاية",
+  "name": "No End Date",
   "start_date": "2029-09-01"
 }
 
@@ -207,8 +207,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "تواريخ متساوية",
-  "name_english": "Same Date Term",
+  "name_ar": "تواريخ متساوية",
+  "name": "Same Date Term",
   "start_date": "2029-09-01",
   "end_date": "2029-09-01"
 }
@@ -220,8 +220,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "تواريخ مقلوبة",
-  "name_english": "Reversed Dates",
+  "name_ar": "تواريخ مقلوبة",
+  "name": "Reversed Dates",
   "start_date": "2029-12-31",
   "end_date": "2029-01-01"
 }
@@ -233,34 +233,34 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "تواريخ مكررة",
-  "name_english": "Duplicate Dates Term",
+  "name_ar": "تواريخ مكررة",
+  "name": "Duplicate Dates Term",
   "start_date": "2024-09-01",
   "end_date": "2025-01-31"
 }
 
 ###
 
-### AT_CREATE_ERR_09 — Duplicate name_english — run after AT_CREATE_01  →  400
+### AT_CREATE_ERR_09 — Duplicate name — run after AT_CREATE_01  →  400
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم عربي فريد",
-  "name_english": "First Semester 2024",
+  "name_ar": "اسم عربي فريد",
+  "name": "First Semester 2024",
   "start_date": "2030-09-01",
   "end_date": "2031-01-31"
 }
 
 ###
 
-### AT_CREATE_ERR_10 — Duplicate name_arabic — run after AT_CREATE_01  →  400
+### AT_CREATE_ERR_10 — Duplicate name_ar — run after AT_CREATE_01  →  400
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "الفصل الدراسي الأول 2024",
-  "name_english": "Totally Unique English Name",
+  "name_ar": "الفصل الدراسي الأول 2024",
+  "name": "Totally Unique English Name",
   "start_date": "2030-09-01",
   "end_date": "2031-01-31"
 }
@@ -272,8 +272,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "تنسيق خاطئ",
-  "name_english": "Bad Date Format",
+  "name_ar": "تنسيق خاطئ",
+  "name": "Bad Date Format",
   "start_date": "01/09/2030",
   "end_date": "31/01/2031"
 }
@@ -285,8 +285,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "نص بدلاً من تاريخ",
-  "name_english": "String Instead Of Date",
+  "name_ar": "نص بدلاً من تاريخ",
+  "name": "String Instead Of Date",
   "start_date": "not-a-date",
   "end_date": "also-not-a-date"
 }
@@ -298,34 +298,34 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": null,
-  "name_english": null,
+  "name_ar": null,
+  "name": null,
   "start_date": null,
   "end_date": null
 }
 
 ###
 
-### AT_CREATE_ERR_14 — Empty string for name_english  →  400
+### AT_CREATE_ERR_14 — Empty string for name  →  400
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "اسم عربي صحيح",
-  "name_english": "",
+  "name_ar": "اسم عربي صحيح",
+  "name": "",
   "start_date": "2030-09-01",
   "end_date": "2031-01-31"
 }
 
 ###
 
-### AT_CREATE_ERR_15 — Empty string for name_arabic  →  400
+### AT_CREATE_ERR_15 — Empty string for name_ar  →  400
 POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "",
-  "name_english": "Valid English Name Here",
+  "name_ar": "",
+  "name": "Valid English Name Here",
   "start_date": "2030-09-01",
   "end_date": "2031-01-31"
 }
@@ -337,8 +337,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "تاريخ مستحيل",
-  "name_english": "Impossible Date Term",
+  "name_ar": "تاريخ مستحيل",
+  "name": "Impossible Date Term",
   "start_date": "2025-02-30",
   "end_date": "2025-06-30"
 }
@@ -376,7 +376,7 @@ GET {{baseUrl}}/academic-terms/1/
 
 ###
 
-### AT_GET_ERR_05 — Passing name_english as ID (name-based lookup no longer works)  →  404
+### AT_GET_ERR_05 — Passing name as ID (name-based lookup no longer works)  →  404
 GET {{baseUrl}}/academic-terms/first semester 2024/
 
 ###
@@ -387,22 +387,22 @@ GET {{baseUrl}}/academic-terms/first semester 2024/
 # Replace placeholder UUIDs with real values from CREATE responses
 # ──────────────────────────────────────────────────────────────
 
-### AT_UPDATE_01 — PATCH — change name_arabic only  →  200
+### AT_UPDATE_01 — PATCH — change name_ar only  →  200
 PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_arabic": "الفصل الأول المحدث 2024"
+  "name_ar": "الفصل الأول المحدث 2024"
 }
 
 ###
 
-### AT_UPDATE_02 — PATCH — change name_english (stored lowercase)  →  200
+### AT_UPDATE_02 — PATCH — change name (stored lowercase)  →  200
 PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_english": "Updated First Semester 2024"
+  "name": "Updated First Semester 2024"
 }
 
 ###
@@ -433,7 +433,7 @@ PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "is_active": false
+  "status": "NA"
 }
 
 ###
@@ -443,7 +443,7 @@ PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "is_active": true
+  "status": "AC"
 }
 
 ###
@@ -477,22 +477,22 @@ Content-Type: application/json
 
 ###
 
-### AT_UPDATE_ERR_03 — Duplicate name_english on update — conflicts with AT_CREATE_02  →  400
+### AT_UPDATE_ERR_03 — Duplicate name on update — conflicts with AT_CREATE_02  →  400
 PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_english": "Second Semester 2024"
+  "name": "Second Semester 2024"
 }
 
 ###
 
-### AT_UPDATE_ERR_04 — Duplicate name_arabic on update  →  400
+### AT_UPDATE_ERR_04 — Duplicate name_ar on update  →  400
 PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000001/
 Content-Type: application/json
 
 {
-  "name_arabic": "الفصل الدراسي الثاني 2024"
+  "name_ar": "الفصل الدراسي الثاني 2024"
 }
 
 ###
@@ -502,7 +502,7 @@ PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000000/
 Content-Type: application/json
 
 {
-  "is_active": false
+  "status": "NA"
 }
 
 ###
@@ -556,8 +556,8 @@ POST {{baseUrl}}/academic-terms/
 Content-Type: application/json
 
 {
-  "name_arabic": "فصل دورة الحياة",
-  "name_english": "Lifecycle Term",
+  "name_ar": "فصل دورة الحياة",
+  "name": "Lifecycle Term",
   "start_date": "2032-09-01",
   "end_date": "2033-01-31"
 }
@@ -584,7 +584,7 @@ PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000099/
 Content-Type: application/json
 
 {
-  "is_active": false
+  "status": "NA"
 }
 
 ###
@@ -594,7 +594,7 @@ PATCH {{baseUrl}}/academic-terms/00000000-0000-0000-0000-000000000099/
 Content-Type: application/json
 
 {
-  "is_active": true
+  "status": "AC"
 }
 
 ###

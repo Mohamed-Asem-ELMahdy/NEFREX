@@ -1,3 +1,4 @@
+from core.enums import ObjectStatus
 from rest_framework import serializers
 
 from kpis.models.academic_term_model import AcademicTerm
@@ -7,7 +8,7 @@ from kpis.models.observation_model import Observation
 
 class ObservationOutputSerializer(serializers.ModelSerializer):
     kpis = serializers.SerializerMethodField()
-    academic_term = serializers.SlugRelatedField(read_only=True, slug_field='name_english')
+    academic_term = serializers.SlugRelatedField(read_only=True, slug_field='name')
 
     class Meta:
         model = Observation
@@ -15,12 +16,12 @@ class ObservationOutputSerializer(serializers.ModelSerializer):
             'id',
             'variable',
             'value',
-            'description_arabic',
-            'description_english',
+            'description_ar',
+            'description',
             'kpis',
             'academic_term',
             'created_at',
-            'is_active',
+            'status',
         )
 
     def get_kpis(self, obj):
@@ -32,22 +33,22 @@ class ObservationInputSerializer(serializers.Serializer):
 
     value = serializers.FloatField(required=True, min_value=0)
 
-    description_arabic = serializers.CharField(required=False, allow_blank=True, default='')
-    description_english = serializers.CharField(required=False, allow_blank=True, default='')
+    description_ar = serializers.CharField(required=False, allow_blank=True, default='')
+    description = serializers.CharField(required=False, allow_blank=True, default='')
 
     academic_term = serializers.PrimaryKeyRelatedField(
         queryset=AcademicTerm.objects.all(),
         required=True,
     )
-    is_active = serializers.BooleanField(required=False, default=True)
+    status = serializers.CharField(required=False, max_length=10, default=ObjectStatus.ACTIVE)
 
     def validate_variable(self, value: str) -> str:
         return value.strip().lower()
 
     def validate_academic_term(self, term: AcademicTerm) -> AcademicTerm:
-        if not term.is_active:
+        if not term.status == ObjectStatus.ACTIVE:
             raise serializers.ValidationError(
-                f"Academic term '{term.name_english}' is not active and cannot accept new observations."
+                f"Academic term '{term.name}' is not active and cannot accept new observations."
             )
         return term
 
@@ -62,7 +63,7 @@ class ObservationInputSerializer(serializers.Serializer):
             qs = Observation.objects.filter(
                 variable=variable,
                 academic_term=academic_term,
-                is_active=True,
+                status=ObjectStatus.ACTIVE,
             )
             if instance:
                 qs = qs.exclude(pk=instance.pk)
@@ -71,7 +72,7 @@ class ObservationInputSerializer(serializers.Serializer):
                     {
                         'variable': (
                             f"An observation with the variable '{variable}' "
-                            f"already exists for the academic term '{academic_term.name_english}'."
+                            f"already exists for the academic term '{academic_term.name}'."
                         )
                     }
                 )
