@@ -14,6 +14,8 @@ import Measurements from "@/pages/Measurements";
 import Standards from "./pages/Standards";
 import Capabilities from "./pages/Capabilities";
 import Settings from "./pages/Settings";
+import KPIs from "./pages/KPIs";
+
 export default function App() {
     return (
         <AuthProvider>
@@ -26,7 +28,7 @@ export default function App() {
                     {/* Structural Pages */}
                     <Route path="/criteria" element={<Standards />} />
                     <Route path="/capabilities" element={<Capabilities />} />
-                    <Route path="/kpis" element={<div>صفحة مؤشرات الأداء (قريباً)</div>} />
+                    <Route path="/kpis" element={<KPIs />} />
 
                     {/* Operational Pages */}
                     <Route path="/measurements" element={<Measurements />} />

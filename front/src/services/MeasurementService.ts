@@ -2,6 +2,7 @@ import { Measurement } from "@/types/Measurement";
 import { MeasurementMock } from "@/services/mock/measurementMock";
 import { MeasurementApiClient } from "@/services/api/measurementApi";
 import { IMeasurementService } from "./interfaces/IMeasurementService";
+import { SelectOption } from "@/types/common";
 
 const USE_API_ENV = import.meta.env.VITE_USE_API;
 const FROM_SERVER = USE_API_ENV === "true";
@@ -40,4 +41,17 @@ export const deleteMeasurement = async (measurement: Measurement): Promise<void>
 
 export const addMeasurement = async (measurement: Partial<Measurement>): Promise<void> => {
     await measurementService.create(measurement);
+};
+
+export const getAllOptions = async (): Promise<SelectOption[]> => {
+    try {
+        const allMeasurements = await getMeasurements();
+        return allMeasurements.map((measurement) => ({
+            value: measurement.id,
+            label: measurement.name,
+        }));
+    } catch (error) {
+        console.error("Failed to fetch measurement unit options", error);
+        throw error;
+    }
 };

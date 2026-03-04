@@ -1,0 +1,27 @@
+[
+    {
+        "code": "KPI-002",
+        "value": 1,
+        "period": "2024-09-01"
+    },
+    {
+        "code": "KPI-003",
+        "value": 2,
+        "period": "2024-09-02"
+    },
+    {
+        "code": "KPI-004",
+        "value": 3,
+        "period": "2024-09-03"
+    },
+    {
+        "code": "KPI-005",
+        "value": 4,
+        "period": "2024-09-04"
+    },
+    {
+        "code": "KPI-006",
+        "value": 5,
+        "period": "2024-09-05"
+    }
+]

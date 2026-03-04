@@ -1,0 +1,97 @@
+[
+    {
+        "id": "2",
+        "code": "KPI-002",
+        "name": "Student Attendance Rate",
+        "name_ar": "معدل حضور الطلاب",
+        "description": "Percentage of students attending classes regularly across the semester.",
+        "description_ar": "نسبة الطلاب الذين يحضرون الفصول الدراسية بانتظام على مدار الفصل الدراسي.",
+        "frequency": "weekly",
+        "preferred_trend": "on",
+        "formula": "2",
+        "created_at": "2026-02-22T10:00:00.000Z",
+        "measurement_unit_id": 2,
+        "status": "AC",
+        "target": {
+            "target_value": 90,
+            "tolerance_low": 5,
+            "tolerance_high": 5
+        }
+    },
+    {
+        "id": "3",
+        "code": "KPI-003",
+        "name": "Student Dropout Rate",
+        "name_ar": "معدل تسرب الطلاب",
+        "description": "The percentage of students who leave the academic program before graduating.",
+        "description_ar": "نسبة الطلاب الذين يتركون البرنامج الأكاديمي قبل التخرج.",
+        "frequency": "daily",
+        "preferred_trend": "off",
+        "formula": "3",
+        "created_at": "2026-02-22T10:00:00.000Z",
+        "measurement_unit_id": 2,
+        "status": "AC",
+        "target": {
+            "target_value": 5,
+            "tolerance_low": 2,
+            "tolerance_high": 2
+        }
+    },
+    {
+        "id": "4",
+        "code": "KPI-004",
+        "name": "Average Graduation Time",
+        "name_ar": "متوسط وقت التخرج",
+        "description": "The average number of years it takes for a student to complete their degree.",
+        "description_ar": "متوسط عدد السنوات التي يستغرقها الطالب لإكمال درجته العلمية.",
+        "frequency": "monthly",
+        "preferred_trend": "off",
+        "formula": "4",
+        "created_at": "2026-02-22T10:00:00.000Z",
+        "measurement_unit_id": 1,
+        "status": "PN",
+        "target": {
+            "target_value": 4,
+            "tolerance_low": 0.5,
+            "tolerance_high": 1
+        }
+    },
+    {
+        "id": "5",
+        "code": "KPI-005",
+        "name": "Faculty-to-Student Ratio",
+        "name_ar": "نسبة أعضاء هيئة التدريس إلى الطلاب",
+        "description": "The number of enrolled students compared to the number of available academic staff.",
+        "description_ar": "عدد الطلاب المسجلين مقارنة بعدد أعضاء هيئة التدريس المتاحين.",
+        "frequency": "daily",
+        "preferred_trend": "off",
+        "formula": "5",
+        "created_at": "2026-02-22T10:00:00.000Z",
+        "measurement_unit_id": 2,
+        "status": "NA",
+        "target": {
+            "target_value": 20,
+            "tolerance_low": 2,
+            "tolerance_high": 5
+        }
+    },
+    {
+        "id": "6",
+        "code": "KPI-006",
+        "name": "Research Publication Output",
+        "name_ar": "معدل نشر الأبحاث",
+        "description": "The total number of peer-reviewed research papers published by the university faculty.",
+        "description_ar": "إجمالي عدد الأبحاث العلمية المحكمة المنشورة من قبل أعضاء هيئة التدريس بالجامعة.",
+        "frequency": "weekly",
+        "preferred_trend": "on",
+        "formula": "6",
+        "created_at": "2026-02-22T10:00:00.000Z",
+        "measurement_unit_id": 1,
+        "status": "AC",
+        "target": {
+            "target_value": 50,
+            "tolerance_low": 10,
+            "tolerance_high": 20
+        }
+    }
+]

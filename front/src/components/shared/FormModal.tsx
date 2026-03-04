@@ -1,0 +1,176 @@
+import { useTranslation } from "react-i18next";
+import BaseModal from "./BaseModal";
+import { useEffect, useState } from "react";
+
+import Button from "../ui/Button";
+import { FieldConfig } from "@/validations/FieldConfig";
+import { CustomChangeEvent } from "@/types/common";
+
+export interface FormModalProps<T> {
+    isOpen: boolean;
+    onClose: () => void;
+    onSave: (data: Partial<T>, addAnother: boolean) => Promise<void>;
+    initialData: Partial<T> | null;
+    defaultState: Partial<T>;
+    title: string;
+    renderForm: (
+        formData: Partial<T>,
+        handleChange: (
+            e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement> | CustomChangeEvent
+        ) => void,
+        errors: Record<string, string>
+    ) => React.ReactNode;
+    validateConfig: Record<keyof T, FieldConfig<unknown>>;
+    validate: (data: Partial<T>) => { isValid: boolean; errors: Record<string, string> };
+    saveLabel?: string;
+}
+
+type footerButton = {
+    label: string;
+    onClick: () => void | Promise<void>;
+    variant: "secondary" | "primary";
+    shape: "radius" | "rectangle";
+    size: "md" | "lg" | "sm";
+    icon?: React.ReactNode;
+    icon_pos?: "left" | "right" | "center";
+    key: string;
+};
+/**
+ * @description FormModal is a component that renders a modal with a form and a save button
+ * @param isOpen - whether the modal is open
+ * @param onClose - function to close the modal
+ * @param onSave - function to save the form data
+ * @param initialData - initial data for the form
+ * @param defaultState - default state for the form
+ * @param title - title of the modal
+ * @param renderForm - function to render the form
+ * @param validateConfig - validation configuration for the form
+ * @param validate - function to validate the form data
+ * @param saveLabel - label for the save button
+ * @returns A modal component with a form and a save button
+ * @example
+ * <FormModal
+ * isOpen={true}
+ * onClose={() => {}}
+ * onSave={() => {}}
+ * initialData={null}
+ * defaultState={{}}
+ * title="Add KPI"
+ * renderForm={() => {}}
+ * validateConfig={{}}
+ * validate={() => {}}
+ * saveLabel="Save"
+ * />
+ */
+export function FormModal<T>({
+    isOpen,
+    onClose,
+    onSave,
+    initialData,
+    defaultState,
+    title,
+    renderForm,
+    validateConfig,
+    validate,
+}: FormModalProps<T>) {
+    const [formData, setFormData] = useState<Partial<T>>(initialData ? initialData : defaultState);
+    const [errors, setErrors] = useState<Record<string, string>>({});
+    const [isSaving, setIsSaving] = useState(false);
+
+    const { t: _ } = useTranslation();
+
+    useEffect(() => {
+        if (isOpen) {
+            setFormData(initialData || defaultState);
+            setErrors({});
+        }
+    }, [isOpen, initialData, defaultState]);
+
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement> | CustomChangeEvent
+    ) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+        const validator = validateConfig[name as keyof typeof validateConfig];
+        if (validator) {
+            const error = validator.validate(value, _);
+            setErrors((prev) => ({ ...prev, [name]: error || "" }));
+        }
+    };
+
+    // to handle form submission
+    const handleSubmit = async (addAnother: boolean) => {
+        const { isValid, errors: newErrors } = validate(formData);
+        setErrors({});
+        if (!isValid) {
+            setErrors(newErrors);
+            return;
+        }
+        try {
+            setIsSaving(true);
+            await onSave(formData as T, addAnother);
+            if (addAnother) {
+                setFormData(defaultState);
+                setErrors({});
+            } else {
+                onClose();
+            }
+        } catch (error) {
+            console.error(error);
+            throw error;
+        } finally {
+            setIsSaving(false);
+        }
+    };
+
+    const footerButtons: footerButton[] = [
+        {
+            label: isSaving ? _("saving") : _("save"),
+            onClick: () => handleSubmit(false),
+            variant: "primary",
+            shape: "radius",
+            size: "md",
+            key: "save",
+        },
+        {
+            label: isSaving ? _("saving") : _("save_and_add_another"),
+            onClick: () => handleSubmit(true),
+            variant: "primary",
+            shape: "radius",
+            size: "md",
+            key: "save_and_add_another",
+        },
+        {
+            label: _("cancel"),
+            onClick: onClose,
+            variant: "secondary",
+            shape: "radius",
+            size: "md",
+            key: "cancel",
+        },
+    ];
+
+    const footer = (
+        <>
+            {footerButtons.map((button) => (
+                <Button
+                    key={button.key}
+                    onClick={button.onClick}
+                    variant={button.variant}
+                    shape={button.shape}
+                    size={button.size}
+                    icon={button.icon}
+                    icon_pos={button.icon_pos}
+                    disabled={isSaving}
+                >
+                    {button.label}
+                </Button>
+            ))}
+        </>
+    );
+    return (
+        <BaseModal isOpen={isOpen} onClose={onClose} title={title} footer={footer}>
+            <div className="space-y-4">{renderForm(formData, handleChange, errors)}</div>
+        </BaseModal>
+    );
+}

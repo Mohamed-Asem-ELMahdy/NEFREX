@@ -1,5 +1,5 @@
 const baseURL = import.meta.env.VITE_API_URL;
-
+// TODO make fetch client class as we can implement multiple clients with different base URLs
 export const fetchClient = async (url: string, options: RequestInit = {}) => {
     const headers = {
         "Content-Type": "application/json",
@@ -9,8 +9,8 @@ export const fetchClient = async (url: string, options: RequestInit = {}) => {
         ...options,
         headers,
     };
-    const response = await fetch(`${baseURL}${url}/`, configs);
-
+    const fullUrl = new URL(url, baseURL).href;
+    const response = await fetch(fullUrl, configs);
     if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
     }

@@ -1,14 +1,14 @@
 [
     {
-        "id": "1",
+        "id": 1,
         "name": "Student",
         "type": "Number",
         "status": "active"
     },
     {
-        "id": "2",
+        "id": 2,
         "name": "Student per professor",
         "type": "Percentage",
-        "status": "inactive"
+        "status": "active"
     }
 ]
