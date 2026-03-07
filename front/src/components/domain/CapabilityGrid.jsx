@@ -9,14 +9,14 @@ export default function CapabilityGrid({
     loading,
     error,
     onEdit,
-    onToggleActive,
+    onUpdateStatus,
     activeStandards,
     onAddLocal,
     onDelete,
 }) {
     // 1. CONSTANTS & CONFIG (Static - Move outside component)
     const { t: _, i18n } = useTranslation();
-    const currentLanguage = i18n.language;
+    const isAr = i18n.language === "ar";
     const getCountText = (count) => {
         if (count === 1) return _("capability_one");
         if (count === 2) return _("capability_two");
@@ -34,7 +34,7 @@ export default function CapabilityGrid({
         // 1. Single Pass: Filter and Group at the same time
         const groups = {};
         for (const item of data) {
-            const criterionName = item.criterion.name;
+            const criterionName = isAr ? item.criterion.name_ar : item.criterion.name;
             const criterionCode = item.criterion.code;
 
             // Skip if not in active standards
@@ -51,12 +51,12 @@ export default function CapabilityGrid({
         }
 
         const result = Object.keys(groups)
-            .sort((a, b) => a.localeCompare(b, currentLanguage))
+            .sort((a, b) => a.localeCompare(b, isAr ? "ar" : "en"))
             .map((name) => {
                 const group = groups[name];
                 const sortedItems = [...group.items].sort((a, b) => {
-                    if (b.weight !== a.weight) return b.weight - a.weight;
-                    return a.name.localeCompare(b.name, currentLanguage);
+                    if (isAr) return a.name_ar.localeCompare(b.name_ar, "ar");
+                    return a.name.localeCompare(b.name, "en");
                 });
                 return {
                     name: group.name,
@@ -65,10 +65,8 @@ export default function CapabilityGrid({
                 };
             });
 
-        //console.log("Grouped Data Updated:", result);
-
         return result;
-    }, [data, activeStandards, currentLanguage]);
+    }, [data, activeStandards, isAr]);
 
     // 4. HANDLERS
     const handleToggleSection = (name) => {
@@ -156,27 +154,35 @@ export default function CapabilityGrid({
 
                             {/* Collapsible Grid */}
                             {!isCollapsed && (
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-in fade-in slide-in-from-top-2 duration-300">
-                                    {items.map((item, index) => (
-                                        <div
-                                            key={`${item.code}-${item.name}-${item.weight}-${item.maturity_level}-${item.description}`}
-                                            className="animate-card"
-                                            style={{ "--card-idx": index }}
-                                        >
-                                            <CapabilityCard
-                                                code={item.code}
-                                                name={item.name}
-                                                weight={item.weight}
-                                                maturity_level={item.maturity_level}
-                                                description={item.description}
-                                                isActive={item.is_active}
-                                                number_of_indicators={0}
-                                                onEdit={() => onEdit(item)}
-                                                onToggleActive={() => onToggleActive(item)}
-                                                onDelete={() => onDelete(item.code)}
-                                            />
-                                        </div>
-                                    ))}
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
+                                    {items.map((item, index) => {
+                                        const displayName = isAr ? item.name_ar : item.name;
+                                        const displayDescription = isAr
+                                            ? item.description_ar
+                                            : item.description;
+
+                                        return (
+                                            <div
+                                                key={`${item.code}-${displayName}-${item.maturity_level}-${displayDescription}`}
+                                                className="animate-card"
+                                                style={{ "--card-idx": index }}
+                                            >
+                                                <CapabilityCard
+                                                    code={item.code}
+                                                    name={displayName}
+                                                    maturity_level={item.maturity_level}
+                                                    description={displayDescription}
+                                                    status={item.status}
+                                                    number_of_indicators={0}
+                                                    onEdit={() => onEdit(item)}
+                                                    onToggleStatus={(nextStatus) =>
+                                                        onUpdateStatus(item.code, nextStatus)
+                                                    }
+                                                    onDelete={() => onDelete(item.code)}
+                                                />
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             )}
                         </div>

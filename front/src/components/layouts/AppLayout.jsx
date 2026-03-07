@@ -13,12 +13,13 @@ function cn(...inputs) {
 
 // Inner component to consume the context
 const LayoutContent = ({ children }) => {
-    const { collapsed, isMobile } = useLayout();
+    const { collapsed, isMobile, isBlurred } = useLayout();
     const { t: _ } = useTranslation();
 
+    const blurEffect = isBlurred ? "blur-sm pointer-events-none" : "blur-0";
     return (
         <div className="min-h-screen flex bg-brand-bg text-brand-text-main font-sans selection:bg-brand-accent/20">
-            <Sidebar />
+            <Sidebar className={blurEffect} />
 
             <div
                 className={cn(
@@ -26,7 +27,7 @@ const LayoutContent = ({ children }) => {
                     !isMobile && (collapsed ? "ms-20" : "ms-64")
                 )}
             >
-                <Header />
+                <Header className={blurEffect} />
 
                 <main className="flex-1 p-6 overflow-x-hidden">
                     {children || (

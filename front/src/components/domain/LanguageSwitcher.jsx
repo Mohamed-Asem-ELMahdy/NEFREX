@@ -17,7 +17,7 @@ const LanguageSwitcher = () => {
         <div className="flex gap-2">
             <button
                 onClick={() => changeLanguage("en")}
-                className={`px-3 py-1 rounded transition-colors ${
+                className={`px-3 py-1 rounded ${
                     i18n.language === "en"
                         ? "bg-primary-500 text-white"
                         : "bg-gray-200 text-gray-800 hover:bg-gray-300"
@@ -27,7 +27,7 @@ const LanguageSwitcher = () => {
             </button>
             <button
                 onClick={() => changeLanguage("ar")}
-                className={`px-3 py-1 rounded transition-colors ${
+                className={`px-3 py-1 rounded ${
                     i18n.language === "ar"
                         ? "bg-primary-500 text-white"
                         : "bg-gray-200 text-gray-800 hover:bg-gray-300"

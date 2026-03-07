@@ -37,7 +37,7 @@ export default function Settings() {
 
     return (
         <div>
-            <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-8 transition-all duration-300">
+            <div className="w-full mx-auto px-4 md:px-8 py-4 space-y-8 transition-all duration-300">
                 <section className="flex justify-between items-center">
                     <div>
                         <Text align="right" variant="title1" weight="bold">

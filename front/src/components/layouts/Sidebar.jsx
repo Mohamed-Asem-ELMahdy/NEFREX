@@ -64,7 +64,7 @@ const SidebarItem = ({ item, collapsed, onClick, isDanger }) => {
     );
 };
 
-export default function Sidebar() {
+export default function Sidebar({ className }) {
     const { collapsed, isMobile, showMobileSidebar, setShowMobileSidebar } = useLayout();
     const { t: _ } = useTranslation();
     const isRtl = document.documentElement.dir === "rtl";
@@ -120,6 +120,7 @@ export default function Sidebar() {
 
     const sidebarClasses = cn(
         "fixed inset-y-0 start-0 z-40 flex flex-col bg-brand-sidebar border-e border-neutral-300 transition-[width,transform,margin,padding,opacity] duration-300 duration-300 ease-out shadow-[4px_0_24px_rgba(0,0,0,0.02)]",
+        className,
         isMobile
             ? showMobileSidebar
                 ? "translate-x-0 w-64"

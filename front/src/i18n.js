@@ -49,6 +49,7 @@ const resources = {
             delete: "Delete",
             active: "Active",
             inactive: "Inactive",
+            pending: "Pending",
             loading_data: "Loading data...",
             error_loading: "Error loading data",
             retry: "Retry",
@@ -61,10 +62,12 @@ const resources = {
 
             // Forms
             code_opt: "Code (Optional)",
-            name: "Name",
+            name_en: "Name - English",
+            name_ar: "Name - Arabic",
             weight_def: "Priority (Default: 0)",
-            maturity_def: "Execution Level (Default: Low)",
-            desc_opt: "Description (Optional)",
+            status_def: "Status (Default: Active)",
+            desc_en: "Description - English (Optional)",
+            desc_ar: "Description - Arabic (Optional)",
 
             // Dashboard
             criteria_performance: "Criteria Performance",
@@ -134,17 +137,16 @@ const resources = {
             standard_verified: "Criterion verified",
             weight_default_msg: "Priority will be saved as '0' automatically",
             weight_verified: "Priority verified",
-            maturity_default_msg: "Execution level will be saved as 'Low' automatically",
-            maturity_verified: "Execution level verified",
+            status_default_msg: "Status will be saved as 'Active' automatically",
+            status_verified: "Status verified",
             desc_verified: "Description verified",
 
             crit_code_format_error: "Code must be in format CRIT-0001",
             crit_name_required: "Sorry, criterion name is required",
-            crit_name_exists: "This name is already in use for another criterion",
+            crit_en_name_exists: "This English name is already in use for another criterion",
+            crit_ar_name_exists: "This Arabic name is already in use for another criterion",
             crit_weight_default_msg: "Priority will be saved as '0' automatically",
             crit_weight_verified: "Priority verified",
-            crit_maturity_default_msg: "Execution level will be saved as 'Low' automatically",
-            crit_maturity_verified: "Execution level verified",
 
             // Measurements Page
             measurements_title: "Measurements",
@@ -214,6 +216,7 @@ const resources = {
             delete: "حذف",
             active: "نشط",
             inactive: "غير نشط",
+            pending: "قيد الانتظار",
             loading_data: "جاري تحميل البيانات...",
             error_loading: "حدث خطأ أثناء تحميل البيانات",
             retry: "إعادة المحاولة",
@@ -226,10 +229,12 @@ const resources = {
 
             // Forms
             code_opt: "الكود (اختياري)",
-            name: "الاسم",
+            name_en: "الاسم - إنجليزي",
+            name_ar: "الاسم - عربي",
             weight_def: "الأهمية (تلقائي: 0)",
-            maturity_def: "مستوى التنفيذ (تلقائي: منخفض)",
-            desc_opt: "الوصف (اختياري)",
+            status_def: "الحالة (تلقائي: نشط)",
+            desc_en: "الوصف - إنجليزي (اختياري)",
+            desc_ar: "الوصف - عربي (اختياري)",
 
             // Dashboard
             criteria_performance: "أداء المعايير",
@@ -258,8 +263,8 @@ const resources = {
 
             // Standard Card
             edit: "تعديل",
-            activate_standard: "تنشيط المعيار",
-            deactivate_standard: "تعطيل المعيار",
+            activate_standard: "تنشيط",
+            deactivate_standard: "تعطيل",
             delete_forever: "حذف نهائي",
             capabilities_count: "القدرات",
             indicators_count: "المؤشرات",
@@ -282,8 +287,8 @@ const resources = {
             capability_many: "{{count}} قدرات",
             capability_other: "{{count}} قدرة",
             no_capabilities_display: "لا توجد قدرات لمعايير نشطة للعرض حالياً.",
-            activate_capability: "تنشيط القدرة",
-            deactivate_capability: "تعطيل القدرة",
+            activate_capability: "تنشيط",
+            deactivate_capability: "تعطيل",
 
             // Validations
             will_generate_code_automatically: "سيتم انشاء الكود تلقائياً",
@@ -298,17 +303,16 @@ const resources = {
             standard_verified: "تم التحقق من المعيار",
             weight_default_msg: "سيتم حفظ الأهمية كـ '0' تلقائياً",
             weight_verified: "تم التحقق من الأهمية",
-            maturity_default_msg: "سيتم حفظ المستوى كـ 'منخفض' تلقائياً",
-            maturity_verified: "تم التحقق من مستوى التنفيذ",
+            status_default_msg: "سيتم حفظ الحالة كـ 'نشط' تلقائياً",
+            status_verified: "تم التحقق من الحالة",
             desc_verified: "تم التحقق من الوصف",
 
             crit_code_format_error: "يجب أن يكون الكود بالصيغة CRIT-0001",
             crit_name_required: "عذراً، يجب إدخال اسم المعيار",
-            crit_name_exists: "هذا الاسم مستخدم مسبقا في معيار آخر",
+            crit_en_name_exists: "هذا الاسم الإنجليزي مستخدم مسبقاً في معيار آخر",
+            crit_ar_name_exists: "هذا الاسم العربي مستخدم مسبقاً في معيار آخر",
             crit_weight_default_msg: "سيتم حفظ الأهمية كـ '0' تلقائياً",
             crit_weight_verified: "تم التحقق من الأهمية",
-            crit_maturity_default_msg: "سيتم حفظ المستوى كـ 'منخفض' تلقائياً",
-            crit_maturity_verified: "تم التحقق من مستوى التنفيذ",
 
             // Measurements Page
             measurements_title: "القياسات",

@@ -3,14 +3,14 @@ import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 
-// Validations & Hooks
+// Context & Validations & Hooks
+import { useLayout } from "../context/LayoutContext";
 import * as validators from "../validations/standardValidations";
 import { useStandards, useStandardMutations } from "../hooks/useStandards";
 
 // Components
 import Text from "../components/ui/Text";
 import Button from "../components/ui/Button";
-import Checkbox from "../components/ui/Checkbox";
 import TextInput from "../components/ui/TextInput";
 import NumberInput from "../components/ui/NumberInput";
 import SelectInput from "../components/ui/SelectInput";
@@ -21,22 +21,26 @@ import StandardGrid from "../components/domain/StandardGrid";
 const initialForm = {
     code: "",
     name: "",
+    name_ar: "",
     weight: "",
-    maturity: "",
-    desc: "",
-    active: true,
+    description: "",
+    description_ar: "",
+    status: "AC",
 };
 const initialFeedback = {
     code: { state: "default", msg: "" },
     name: { state: "default", msg: "" },
+    name_ar: { state: "default", msg: "" },
     weight: { state: "default", msg: "" },
-    maturity: { state: "default", msg: "" },
-    desc: { state: "default", msg: "" },
+    description: { state: "default", msg: "" },
+    description_ar: { state: "default", msg: "" },
+    status: { state: "default", msg: "" },
 };
 
 export default function Standards() {
     // --- 2. State Management ---
     const { t: _ } = useTranslation();
+    const { setIsBlurred } = useLayout();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
     const [formData, setFormData] = useState(initialForm);
@@ -44,20 +48,33 @@ export default function Standards() {
     const [exitDirection, setExitDirection] = useState("bottom");
 
     // --- 3. Data & Mutations ---
-    const maturityMap = [
-        { label: _("maturity_low"), value: "LOW" },
-        { label: _("maturity_medium"), value: "MEDIUM" },
-        { label: _("maturity_high"), value: "HIGH" },
+    const statusMap = [
+        { label: _("active"), value: "AC" },
+        { label: _("inactive"), value: "NA" },
+        { label: _("pending"), value: "PN" },
     ];
     const { data: standards = [], isLoading, error } = useStandards();
-    const { createMutation, updateMutation, toggleStatusMutation } = useStandardMutations(); //, deleteMutation
+    const { createMutation, updateMutation, toggleStatusMutation, deleteMutation } =
+        useStandardMutations();
 
     // --- 4. Derived State ---
     const isSaving = createMutation.isPending || updateMutation.isPending;
 
     // --- 5. LOOKUPS & MEMOS ---
-    const nameLookup = useMemo(() => {
-        return new Set(standards.map((item) => item.name.trim().toLowerCase()));
+    const lookupData = useMemo(() => {
+        const nameArLookup = new Set(); // To track Arabic names for uniqueness validation
+        const nameEnLookup = new Set(); // To track English names for uniqueness validation
+
+        // Pass 1: Process Standards
+        standards.forEach((item) => {
+            const nameAr = item.name_ar;
+            if (nameAr) nameArLookup.add(nameAr.trim().toLowerCase());
+
+            const nameEn = item.name;
+            if (nameEn) nameEnLookup.add(nameEn.trim().toLowerCase());
+        });
+
+        return { nameEnLookup, nameArLookup };
     }, [standards]);
 
     // --- 6. EFFECTS ---
@@ -70,13 +87,25 @@ export default function Standards() {
                 setFormFeedback(initialFeedback);
             }
         };
-        if (isModalOpen) window.addEventListener("keydown", handleEsc);
-        return () => window.removeEventListener("keydown", handleEsc);
-    }, [isModalOpen]);
+        if (isModalOpen) {
+            window.addEventListener("keydown", handleEsc);
+            setIsBlurred(true); // Turn on the blur
+            document.body.style.overflow = "hidden"; // Disable Scroll
+        } else {
+            setIsBlurred(false); // Turn off the blur
+            document.body.style.overflow = "unset"; // Enable Scroll
+        }
+        // Cleanup function: runs when the component unmounts
+        return () => {
+            window.removeEventListener("keydown", handleEsc);
+            setIsBlurred(false); // Turn off the blur
+            document.body.style.overflow = "unset"; // Enable Scroll
+        };
+    }, [isModalOpen, setIsBlurred]);
 
     // --- 7. VALIDATION LOGIC ---
     const runValidation = async (field, validator, ...args) => {
-        const result = await validator(_, ...args); // args here is [value, isFinal, extraParam1, ...]
+        const result = await validator(_, ...args); // args here is [value, isFinal, ...]
         setFormFeedback((prev) => ({
             ...prev,
             [field]: { state: result.state, msg: result.msg },
@@ -93,18 +122,62 @@ export default function Standards() {
             formData.name,
             isFinal,
             editingItem?.name,
-            nameLookup
+            lookupData.nameEnLookup
+        );
+    const checkNameAr = (isFinal) =>
+        runValidation(
+            "name_ar",
+            validators.validateNameAr,
+            formData.name_ar,
+            isFinal,
+            editingItem?.name_ar,
+            lookupData.nameArLookup
         );
     const checkWeight = (isFinal) =>
         runValidation("weight", validators.validateWeight, formData.weight, isFinal);
-    const checkMaturity = (isFinal) =>
-        runValidation("maturity", validators.validateMaturity, formData.maturity, isFinal);
-    const checkDesc = (isFinal) =>
-        runValidation("desc", validators.validateDesc, formData.desc, isFinal);
+    const checkDescription = (isFinal) =>
+        runValidation("description", validators.validateDescription, formData.description, isFinal);
+    const checkDescriptionAr = (isFinal) =>
+        runValidation(
+            "description_ar",
+            validators.validateDescriptionAr,
+            formData.description_ar,
+            isFinal
+        );
+    const checkStatus = (isFinal) =>
+        runValidation("status", validators.validateStatus, formData.status, isFinal);
 
     // --- 8. Handlers ---
     const handleChange = (field, value) => {
         setFormData((prev) => ({ ...prev, [field]: value }));
+    };
+
+    const handlePayload = () => {
+        const isEdit = Boolean(editingItem);
+
+        const base = {
+            name: formData.name.trim(),
+            name_ar: formData.name_ar.trim(),
+            weight: parseFloat(formData.weight) || 0,
+            description: formData.description.trim(),
+            description_ar: formData.description_ar.trim(),
+            status: formData.status,
+        };
+
+        if (!isEdit) {
+            base.maturity_level_ar = "منخفض";
+            base.maturity_level = "LOW";
+            if (formData.code.trim()) base.code = formData.code.trim();
+            return base;
+        }
+        base.code = formData.code.trim();
+        // Filter unchanged fields
+        return Object.fromEntries(
+            Object.entries(base).filter(([key, value]) => {
+                const originalValue = editingItem[key];
+                return value !== originalValue;
+            })
+        );
     };
 
     const handleSave = async (e, shouldClose = true) => {
@@ -113,44 +186,17 @@ export default function Standards() {
         const results = await Promise.all([
             checkCode(true),
             checkName(true),
+            checkNameAr(true),
             checkWeight(true),
-            checkMaturity(true),
-            checkDesc(true),
+            checkDescription(true),
+            checkDescriptionAr(true),
+            checkStatus(true),
         ]);
         if (!results.every(Boolean)) return;
 
         const isEdit = Boolean(editingItem);
 
-        const getPayload = () => {
-            const base = {
-                name: formData.name.trim(),
-                weight: parseFloat(formData.weight) || 0,
-                maturity_level: formData.maturity || "LOW",
-                description: formData.desc.trim(),
-                is_active: formData.active,
-            };
-
-            if (!isEdit) {
-                if (formData.code.trim()) base.code = formData.code.trim();
-                return base;
-            }
-            base.code = formData.code.trim();
-            // Filter unchanged fields
-            return Object.fromEntries(
-                Object.entries(base).filter(([key, value]) => {
-                    const originalValue =
-                        key === "maturity_level"
-                            ? editingItem.maturity
-                            : key === "is_active"
-                              ? editingItem.active
-                              : key === "description"
-                                ? editingItem.desc
-                                : editingItem[key];
-                    return value !== originalValue;
-                })
-            );
-        };
-        const payload = getPayload();
+        const payload = handlePayload();
 
         if (Object.keys(payload).length === 0) {
             setIsModalOpen(false);
@@ -172,7 +218,7 @@ export default function Standards() {
                     }, 500);
                 } else {
                     // Reset form but keep modal open for "Add Another"
-                    setFormData({ ...initialForm, standard: formData.standard });
+                    setFormData(initialForm);
                     setFormFeedback(initialFeedback);
                     setEditingItem(null);
                 }
@@ -184,7 +230,8 @@ export default function Standards() {
         else createMutation.mutate(payload, mutationOptions); // calling create
     };
 
-    const handleToggleStatus = (item) => toggleStatusMutation.mutate(item);
+    const handleToggleStatus = (code, nextStatus) =>
+        toggleStatusMutation.mutate({ code, nextStatus });
 
     const handleAddModal = () => {
         setExitDirection("bottom");
@@ -199,10 +246,11 @@ export default function Standards() {
         setFormData({
             code: item.code,
             name: item.name,
+            name_ar: item.name_ar,
             weight: item.weight.toString(),
-            maturity: item.maturity_level,
-            desc: item.description,
-            active: item.is_active,
+            description: item.description,
+            description_ar: item.description_ar,
+            status: item.status,
         });
         setIsModalOpen(true);
     };
@@ -210,14 +258,16 @@ export default function Standards() {
     const handleDismiss = () => {
         setExitDirection("bottom");
         setIsModalOpen(false);
-        setEditingItem(null);
-        setFormData(initialForm);
-        setFormFeedback(initialFeedback);
+
+        // Wait for the 500ms transition to finish before clearing data
+        setTimeout(() => {
+            setEditingItem(null);
+            setFormData(initialForm);
+            setFormFeedback(initialFeedback);
+        }, 500);
     };
 
-    const handleDelete = (code) => {
-        console.log(code); // temporary instead of deleteMutation.mutate(code);
-    };
+    const handleDelete = (code) => deleteMutation.mutate(code);
 
     // --- 9. ANIMATION HELPERS ---
     const backdropClasses = isModalOpen // We use these classes to control the entry and exit
@@ -233,7 +283,7 @@ export default function Standards() {
     return (
         <div>
             <div
-                className={`max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-8 transition-all duration-300 ${isModalOpen ? "blur-sm scale-[0.98] pointer-events-none" : "blur-0 scale-100"}`}
+                className={`w-full mx-auto px-4 md:px-8 py-4 space-y-8 transition-all duration-300 ease-out ${isModalOpen ? "blur-sm pointer-events-none" : "blur-0"}`}
             >
                 <section className="flex justify-between items-center">
                     <div>
@@ -259,7 +309,7 @@ export default function Standards() {
                         loading={isLoading}
                         error={error ? error.message : null}
                         onEdit={handleEditModal}
-                        onToggleStatus={handleToggleStatus}
+                        onUpdateStatus={handleToggleStatus}
                         onDelete={handleDelete}
                     />
                 </section>
@@ -299,13 +349,25 @@ export default function Standards() {
                             <TextInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("name")}
+                                placeholder={_("name_en")}
                                 maxLength={20}
                                 value={formData.name}
                                 state={formFeedback.name.state}
                                 message={formFeedback.name.msg}
                                 onChange={(e) => handleChange("name", e.target.value)}
                                 onBlur={() => checkName(false)}
+                            />
+
+                            <TextInput
+                                shape="circle"
+                                className="px-4 py-2"
+                                placeholder={_("name_ar")}
+                                maxLength={20}
+                                value={formData.name_ar}
+                                state={formFeedback.name_ar.state}
+                                message={formFeedback.name_ar.msg}
+                                onChange={(e) => handleChange("name_ar", e.target.value)}
+                                onBlur={() => checkNameAr(false)}
                             />
 
                             <NumberInput
@@ -326,36 +388,38 @@ export default function Standards() {
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("maturity_def")}
-                                value={formData.maturity}
-                                state={formFeedback.maturity.state}
-                                message={formFeedback.maturity.msg}
-                                onChange={(e) => handleChange("maturity", e.target.value)}
-                                options={maturityMap}
-                                onBlur={() => checkMaturity(false)}
+                                selectText={_("status_def")}
+                                value={formData.status}
+                                state={formFeedback.status.state}
+                                message={formFeedback.status.msg}
+                                onChange={(e) => handleChange("status", e.target.value)}
+                                options={statusMap}
+                                onBlur={() => checkStatus(false)}
                             />
 
                             <TextAreaInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("desc_opt")}
+                                placeholder={_("desc_en")}
                                 maxLength={50}
-                                value={formData.desc}
-                                state={formFeedback.desc.state}
-                                message={formFeedback.desc.msg}
-                                onChange={(e) => handleChange("desc", e.target.value)}
-                                onBlur={() => checkDesc(false)}
+                                value={formData.description}
+                                state={formFeedback.description.state}
+                                message={formFeedback.description.msg}
+                                onChange={(e) => handleChange("description", e.target.value)}
+                                onBlur={() => checkDescription(false)}
                             />
 
-                            <Checkbox
+                            <TextAreaInput
                                 shape="circle"
                                 className="px-4 py-2"
-                                value={true}
-                                selected={formData.active}
-                                onClick={() => handleChange("active", !formData.active)}
-                            >
-                                {formData.active ? _("active") : _("inactive")}
-                            </Checkbox>
+                                placeholder={_("desc_ar")}
+                                maxLength={50}
+                                value={formData.description_ar}
+                                state={formFeedback.description_ar.state}
+                                message={formFeedback.description_ar.msg}
+                                onChange={(e) => handleChange("description_ar", e.target.value)}
+                                onBlur={() => checkDescriptionAr(false)}
+                            />
                         </div>
                     </form>
 

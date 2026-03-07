@@ -13,6 +13,7 @@ export const LayoutProvider = ({ children }) => {
     const [collapsed, setCollapsed] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const [showMobileSidebar, setShowMobileSidebar] = useState(false);
+    const [isBlurred, setIsBlurred] = useState(false);
 
     // Handle Responsive Logic
     useEffect(() => {
@@ -30,6 +31,8 @@ export const LayoutProvider = ({ children }) => {
                 isMobile,
                 showMobileSidebar,
                 setShowMobileSidebar,
+                isBlurred,
+                setIsBlurred,
             }}
         >
             {children}

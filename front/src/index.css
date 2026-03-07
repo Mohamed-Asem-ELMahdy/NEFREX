@@ -389,6 +389,12 @@ body {
     @apply bg-brand-scroll-bar-hover;
 }
 
+.stay {
+    /* Forces GPU but also keeps it on top of the stack */
+    will-change: transform;
+    transform: translateZ(0);
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;

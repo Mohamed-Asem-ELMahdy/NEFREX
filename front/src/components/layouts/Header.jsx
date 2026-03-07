@@ -16,15 +16,26 @@ import { useLayout } from "../../context/LayoutContext";
 import { useAuth } from "../../context/AuthContext"; // 1. Import Auth Hook
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../domain/LanguageSwitcher";
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
 
-export default function Header() {
+function cn(...inputs) {
+    return twMerge(clsx(inputs));
+}
+
+export default function Header({ className }) {
     const navigate = useNavigate();
     const { collapsed, setCollapsed, setShowMobileSidebar } = useLayout();
     const { t: _, i18n } = useTranslation();
     const { user, logout } = useAuth(); // 2. Get user data
 
     return (
-        <header className="sticky top-0 z-30 h-16 px-6 flex items-center justify-between bg-brand-header border-b border-neutral-300 shadow-sm">
+        <header
+            className={cn(
+                "sticky top-0 z-30 h-16 px-6 flex items-center justify-between bg-brand-header border-b border-neutral-300 shadow-sm transition-[width,transform,margin,padding,opacity] duration-300 ease-out",
+                className
+            )}
+        >
             {/* RIGHT SIDE (Start in RTL) */}
             <div className="flex items-center gap-4">
                 <button
@@ -36,7 +47,7 @@ export default function Header() {
 
                 <button
                     onClick={() => setCollapsed(!collapsed)}
-                    className="hidden lg:flex p-2 text-slate-400 hover:text-brand-accent hover:bg-slate-100 rounded-lg transition-colors cursor-pointer outline-none"
+                    className="hidden lg:flex p-2 text-slate-400 hover:text-brand-accent hover:bg-slate-100 rounded-lg cursor-pointer outline-none"
                 >
                     {collapsed ? (
                         i18n.language === "ar" ? (
@@ -60,7 +71,7 @@ export default function Header() {
             <div className="flex items-center gap-2 sm:gap-4">
                 {/* User Profile Dropdown */}
                 {user ? (
-                    <button className="flex items-center gap-3 px-2 py-1 hover:bg-slate-100 rounded-lg transition-colors group">
+                    <button className="flex items-center gap-3 px-2 py-1 hover:bg-slate-100 rounded-lg group">
                         <div className="h-9 w-9 rounded-full bg-slate-100 border-2 border-white shadow-sm overflow-hidden flex items-center justify-center">
                             {/* 6. Check if avatar exists, otherwise show icon */}
                             {user.avatar ? (
@@ -72,13 +83,13 @@ export default function Header() {
                             ) : (
                                 <User
                                     size={20}
-                                    className="text-brand-text-muted group-hover:text-brand-text-main transition-colors"
+                                    className="text-brand-text-muted group-hover:text-brand-text-main"
                                 />
                             )}
                         </div>
                         <div className="hidden md:flex flex-col items-end">
                             {/* 4. Display Dynamic Name */}
-                            <span className="text-sm font-bold text-brand-text-muted group-hover:text-brand-text-main transition-colors">
+                            <span className="text-sm font-bold text-brand-text-muted group-hover:text-brand-text-main">
                                 {user.name}
                             </span>
                             {/* 5. Display Dynamic Role */}
@@ -100,7 +111,7 @@ export default function Header() {
                 <div className="flex items-center gap-1">
                     <button
                         title={_("notifications")}
-                        className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer"
+                        className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full relative cursor-pointer"
                         onClick={() => navigate("/notifications")}
                     >
                         <Bell size={20} />
@@ -109,7 +120,7 @@ export default function Header() {
                     <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
                     <button
                         title={_("settings")}
-                        className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
+                        className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full cursor-pointer"
                         onClick={() => navigate("/settings")}
                     >
                         <Settings size={20} />
@@ -117,7 +128,7 @@ export default function Header() {
                     <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
                     <button
                         onClick={logout} // 3. Wire up Logout
-                        className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full transition-colors relative cursor-pointer"
+                        className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full relative cursor-pointer"
                         title={_("logout")}
                     >
                         <LogOut size={20} className="text-brand-danger" />

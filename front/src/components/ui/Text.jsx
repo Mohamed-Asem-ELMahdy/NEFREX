@@ -1,14 +1,14 @@
 import React from "react";
 
 // 1. CONSTANTS & CONFIG (Static - Move outside component)
-const BASE_CLASSES = "font-sans tracking-[0px] transition-colors duration-200 text-brand-text-main";
+const BASE_CLASSES = "font-sans tracking-[0px] text-brand-text-main";
 const ALIGNS = {
     left: "text-end",
     center: "text-center",
     right: "text-start",
 };
 const VARIANTS = {
-    "larg-title": "text-[26px] leading-[32px]",
+    largtitle: "text-[26px] leading-[32px]",
     title1: "text-[22px] leading-[26px]",
     title2: "text-[17px] leading-[22px]",
     title3: "text-[15px] leading-[20px]",
@@ -23,7 +23,7 @@ const VARIANTS = {
 const WEIGHTS = {
     regular: "font-normal", // 400
     medium: "font-medium", // 500
-    "semi-bold": "font-semibold", // 600
+    semibold: "font-semibold", // 600
     bold: "font-bold", // 700
     heavy: "font-extrabold", // 800
 };

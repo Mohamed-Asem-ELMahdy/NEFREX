@@ -47,8 +47,8 @@ export const useStandardMutations = () => {
 
     // 3. Toggle Status
     const toggleStatusMutation = useMutation({
-        mutationFn: async (item) => {
-            const res = await standardService.update(item.code, { is_active: !item.is_active });
+        mutationFn: async ({ code, nextStatus }) => {
+            const res = await standardService.update(code, { status: nextStatus });
             if (!res.success) throw new Error(res.message || "حدث خطأ أثناء تحديث الحالة");
             return res.data;
         },

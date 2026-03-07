@@ -1,14 +1,22 @@
-import React from "react";
+import { useMemo } from "react";
 import StandardCard from "./StandardCard";
 import { useTranslation } from "react-i18next";
 import { Loader2, AlertCircle } from "lucide-react";
 
-export default function StandardGrid({ data, loading, error, onEdit, onToggleStatus, onDelete }) {
-    const { t: _ } = useTranslation();
+export default function StandardGrid({ data, loading, error, onEdit, onUpdateStatus, onDelete }) {
+    const { t: _, i18n } = useTranslation();
+    const isAr = i18n.language === "ar";
     // 1. DERIVED VALUES (Calculated every render)
-    const standards = (data || []).sort((a, b) =>
-        b.weight !== a.weight ? b.weight - a.weight : a.name.localeCompare(b.name, "ar")
-    );
+    const standards = useMemo(() => {
+        return (data || []).sort((a, b) => {
+            // First priority: Weight (Descending)
+            if (b.weight !== a.weight) return b.weight - a.weight;
+
+            // Second priority: Name (Alphabetical based on language)
+            if (isAr) return a.name_ar.localeCompare(b.name_ar, "ar");
+            return a.name.localeCompare(b.name, "en");
+        });
+    }, [data, isAr]);
 
     // Loading State UI
     if (loading)
@@ -45,28 +53,33 @@ export default function StandardGrid({ data, loading, error, onEdit, onToggleSta
 
     // Success State with data (The Grid)
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {standards.map((item, index) => (
-                <div
-                    key={`${item.code}-${item.name}-${item.weight}-${item.maturity_level}-${item.description}`}
-                    className="animate-card"
-                    style={{ "--card-idx": index }}
-                >
-                    <StandardCard
-                        code={item.code}
-                        name={item.name}
-                        weight={item.weight}
-                        maturity_level={item.maturity_level}
-                        description={item.description}
-                        isActive={item.is_active}
-                        number_of_capacities={item.capability_count}
-                        number_of_indicators={0}
-                        onEdit={() => onEdit(item)}
-                        onToggleStatus={() => onToggleStatus(item)}
-                        onDelete={() => onDelete(item.code)}
-                    />
-                </div>
-            ))}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(275px,1fr))] gap-6">
+            {standards.map((item, index) => {
+                const displayName = isAr ? item.name_ar : item.name;
+                const displayDescription = isAr ? item.description_ar : item.description;
+
+                return (
+                    <div
+                        key={`${item.code}-${displayName}-${item.weight}-${item.maturity_level}-${displayDescription}`}
+                        className="animate-card"
+                        style={{ "--card-idx": index }}
+                    >
+                        <StandardCard
+                            code={item.code}
+                            name={displayName}
+                            weight={item.weight}
+                            maturity_level={item.maturity_level}
+                            description={displayDescription}
+                            status={item.status}
+                            number_of_capacities={item.capability_count}
+                            number_of_indicators={0}
+                            onEdit={() => onEdit(item)}
+                            onToggleStatus={(nextStatus) => onUpdateStatus(item.code, nextStatus)}
+                            onDelete={() => onDelete(item.code)}
+                        />
+                    </div>
+                );
+            })}
         </div>
     );
 }
