@@ -165,6 +165,11 @@ const resources = {
             measurement_name_required: "Measurement name is required",
             measurement_type_required: "Measurement type is required",
             measurement_status_required: "Measurement status is required",
+            measurement_name_ar_required: "Measurment name in Arabic is required",
+            measurement_type_ar_required: "Measurment type in Arabic is required",
+            activate: "Activate",
+            deactivate: "Deactivate",
+            arabic: "Arabic",
 
             // Settings Page
             dark_mode: "Dark Mode",
@@ -331,6 +336,11 @@ const resources = {
             measurement_name_required: "عذراً، يجب إدخال اسم القياس",
             measurement_type_required: "عذراً، يجب إدخال نوع القياس",
             measurement_status_required: "عذراً، يجب إدخال حالة القياس",
+            measurement_name_ar_required: "عذراً، يجب إدخال اسم القياس بالعربية",
+            measurement_type_ar_required: "عذراً، يجب إدخال نوع القياس بالعربية",
+            deactivate: "تعطيل",
+            activate: "تنشيط",
+            arabic: "عربي",
 
             // Settings Page
             dark_mode: "المظهر الداكن",

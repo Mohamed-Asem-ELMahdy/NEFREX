@@ -1,8 +1,9 @@
-import { Measurement } from "@/types/Measurement";
+import { Measurement, MeasurementResponse } from "@/types/Measurement";
 import { MeasurementMock } from "@/services/mock/measurementMock";
 import { MeasurementApiClient } from "@/services/api/measurementApi";
 import { IMeasurementService } from "./interfaces/IMeasurementService";
 import { SelectOption } from "@/types/common";
+import { Status } from "@/types/enums";
 
 const USE_API_ENV = import.meta.env.VITE_USE_API;
 const FROM_SERVER = USE_API_ENV === "true";
@@ -16,27 +17,37 @@ const getMeasurementService = (): IMeasurementService => {
 };
 const measurementService = getMeasurementService();
 
-export const getMeasurements = async (): Promise<Measurement[]> => {
+export const getMeasurements = async (): Promise<MeasurementResponse[]> => {
     return await measurementService.getAll();
 };
 
-export const editMeasurement = async (updatedMeasurement: Partial<Measurement>): Promise<void> => {
-    await measurementService.update(updatedMeasurement.id!, updatedMeasurement);
+export const editMeasurement = async ({
+    id,
+    data,
+}: {
+    id: string;
+    data: Partial<Measurement>;
+}): Promise<void> => {
+    await measurementService.update(id, data);
 };
 
-export const activateMeasurement = async (measurement: Measurement): Promise<void> => {
-    const newMeasurement = { ...measurement, status: "active" as const };
-
-    await editMeasurement(newMeasurement);
+export const getMeasurementById = async (id: string): Promise<MeasurementResponse> => {
+    return await measurementService.getById(id);
+};
+export const activateMeasurement = async (id: string): Promise<void> => {
+    const measurement = await getMeasurementById(id);
+    const newMeasurement = { ...measurement, status: Status.ACTIVE };
+    await editMeasurement({ id, data: newMeasurement });
 };
 
-export const deactivateMeasurement = async (measurement: Measurement): Promise<void> => {
-    const newMeasurement = { ...measurement, status: "inactive" as const };
+export const deactivateMeasurement = async (id: string): Promise<void> => {
+    const measurement = await getMeasurementById(id);
+    const newMeasurement = { ...measurement, status: Status.INACTIVE };
 
-    await editMeasurement(newMeasurement);
+    await editMeasurement({ id, data: newMeasurement });
 };
-export const deleteMeasurement = async (measurement: Measurement): Promise<void> => {
-    await measurementService.delete(measurement.id);
+export const deleteMeasurement = async (id: string): Promise<void> => {
+    await measurementService.delete(id);
 };
 
 export const addMeasurement = async (measurement: Partial<Measurement>): Promise<void> => {

@@ -70,6 +70,7 @@ export default function KPICard({ kpi, commands }: { kpi: KPIResponse; commands:
                 status={kpi.status}
                 description={kpi.description}
                 menuItems={getValidMenuItems()}
+                className="h-full"
             />
         );
     }
@@ -112,6 +113,7 @@ export default function KPICard({ kpi, commands }: { kpi: KPIResponse; commands:
                 !isLoading && (isError || currentValue === undefined) ? kpi.description : undefined
             }
             menuItems={getValidMenuItems()}
+            className="h-full"
         >
             {renderGauge()}
         </BaseCard>

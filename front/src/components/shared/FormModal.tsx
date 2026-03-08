@@ -20,8 +20,11 @@ export interface FormModalProps<T> {
         ) => void,
         errors: Record<string, string>
     ) => React.ReactNode;
-    validateConfig: Record<keyof T, FieldConfig<unknown>>;
-    validate: (data: Partial<T>) => { isValid: boolean; errors: Record<string, string> };
+    validateConfig: Partial<Record<keyof T, FieldConfig<unknown>>>;
+    validate: (
+        data: Partial<T>,
+        _?: (key: string) => string
+    ) => { isValid: boolean; errors: Record<string, string> };
     saveLabel?: string;
 }
 
@@ -76,7 +79,6 @@ export function FormModal<T>({
     const [formData, setFormData] = useState<Partial<T>>(initialData ? initialData : defaultState);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [isSaving, setIsSaving] = useState(false);
-
     const { t: _ } = useTranslation();
 
     useEffect(() => {
@@ -100,9 +102,10 @@ export function FormModal<T>({
 
     // to handle form submission
     const handleSubmit = async (addAnother: boolean) => {
-        const { isValid, errors: newErrors } = validate(formData);
+        const { isValid, errors: newErrors } = validate(formData, _);
         setErrors({});
         if (!isValid) {
+            console.log("Invalid form data", newErrors);
             setErrors(newErrors);
             return;
         }
@@ -133,12 +136,12 @@ export function FormModal<T>({
             key: "save",
         },
         {
-            label: isSaving ? _("saving") : _("save_and_add_another"),
+            label: isSaving ? _("saving") : _("save_add_another"),
             onClick: () => handleSubmit(true),
             variant: "primary",
             shape: "radius",
             size: "md",
-            key: "save_and_add_another",
+            key: "save_add_another",
         },
         {
             label: _("cancel"),

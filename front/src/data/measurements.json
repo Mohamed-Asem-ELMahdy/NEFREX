@@ -1,14 +1,18 @@
 [
     {
-        "id": 1,
+        "id": "1",
         "name": "Student",
+        "name_ar": "طالب",
         "type": "Number",
-        "status": "active"
+        "type_ar": "عدد",
+        "status": "AC"
     },
     {
-        "id": 2,
+        "id": "2",
         "name": "Student per professor",
+        "name_ar": "طالب لكل مدرس",
         "type": "Percentage",
-        "status": "active"
+        "type_ar": "نسبة",
+        "status": "AC"
     }
 ]

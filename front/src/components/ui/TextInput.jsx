@@ -39,6 +39,7 @@ export default function TextInput({
     message, //{ message you want to display }
     onChange, //{ function to call when Input is Changed }
     onBlur, //{ function to call when the user leaves the input}
+    name = "", //{ name of the input field (optional) }
 }) {
     // 2. STATES & REFS
     const StateIcon = ICONS[state] || ICONS.default;
@@ -68,6 +69,7 @@ export default function TextInput({
                     onBlur={onBlur}
                     onChange={onChange}
                     maxLength={maxLength}
+                    name={name}
                 />
 
                 {/* Clear Icon: Shows on hover/focus when not empty */}

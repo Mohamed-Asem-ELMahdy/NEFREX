@@ -3,3 +3,9 @@ export enum Status {
     INACTIVE = "NA",
     PENDING = "PN",
 }
+
+export const StatusTranslationKey: Record<Status, string> = {
+    [Status.ACTIVE]: "active",
+    [Status.INACTIVE]: "inactive",
+    [Status.PENDING]: "pending",
+};

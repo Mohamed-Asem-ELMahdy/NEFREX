@@ -11,13 +11,34 @@ export const measurementConfig: Record<keyof Omit<Measurement, "id">, FieldConfi
     name: {
         label: "Name",
         validate: (value, _) => {
+            console.log(_);
             return value ? null : _ ? _("measurement_name_required") : "Name is required";
+        },
+    },
+    name_ar: {
+        label: "Name (Arabic)",
+        validate: (value, _) => {
+            return value
+                ? null
+                : _
+                  ? _("measurement_name_ar_required")
+                  : "Name (Arabic) is required";
         },
     },
     type: {
         label: "Type",
         validate: (value, _) => {
             return value ? null : _ ? _("measurement_type_required") : "Type is required";
+        },
+    },
+    type_ar: {
+        label: "Type (Arabic)",
+        validate: (value, _) => {
+            return value
+                ? null
+                : _
+                  ? _("measurement_type_ar_required")
+                  : "Type (Arabic) is required";
         },
     },
     status: {

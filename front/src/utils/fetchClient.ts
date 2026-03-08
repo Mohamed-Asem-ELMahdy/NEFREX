@@ -14,5 +14,10 @@ export const fetchClient = async (url: string, options: RequestInit = {}) => {
     if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
     }
-    return response.json();
+    try {
+        return await response.json();
+    } catch (error) {
+        console.error("Failed to parse response", error);
+        return null;
+    }
 };

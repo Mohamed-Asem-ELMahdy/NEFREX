@@ -1,9 +1,9 @@
-import { Measurement } from "@/types/Measurement";
+import { Measurement, MeasurementResponse } from "@/types/Measurement";
 
 export interface IMeasurementService {
-    getAll(): Promise<Measurement[]>;
-    getById(id: string): Promise<Measurement>;
-    create(data: Partial<Measurement>): Promise<Measurement>;
-    update(id: string, data: Partial<Measurement>): Promise<Measurement>;
+    getAll(): Promise<MeasurementResponse[]>;
+    getById(id: string): Promise<MeasurementResponse>;
+    create(data: Partial<Measurement>): Promise<MeasurementResponse>;
+    update(id: string, data: Partial<Measurement>): Promise<MeasurementResponse>;
     delete(id: string): Promise<void>;
 }
