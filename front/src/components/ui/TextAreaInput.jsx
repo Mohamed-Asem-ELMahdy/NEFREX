@@ -39,6 +39,7 @@ export default function TextAreaInput({
     message, //{ message you want to display }
     onChange, //{ function to call when Input is Changed }
     onBlur, //{ function to call when the user leaves the input}
+    name = "",
 }) {
     // 2. STATES & REFS
     const StateIcon = ICONS[state] || ICONS.default;
@@ -67,6 +68,7 @@ export default function TextAreaInput({
                     onBlur={onBlur}
                     onChange={onChange}
                     maxLength={maxLength}
+                    name={name}
                 />
 
                 {!disabled && value && (

@@ -35,8 +35,8 @@ export default function BaseModal({ isOpen, onClose, title, children, footer }: 
 
                 {/* Footer */}
                 {footer && (
-                    <div className="flex justify-center gap-3 py-4 border-t border-slate-100">
-                        {footer}
+                    <div className="p-6 pt-4 border-t border-gray-200 flex flex-col gap-2">
+                        <div className="flex items-center gap-2.5">{footer}</div>
                     </div>
                 )}
             </div>

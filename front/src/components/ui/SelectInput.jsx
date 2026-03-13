@@ -48,6 +48,7 @@ export default function SelectInput({
     message, //{ message you want to display }
     onChange, //{ function to call when Input is Changed }
     onBlur, //{ function to call when the user leaves the input }
+    name = "",
 }) {
     // 2. STATES & REFS
     const [open, setOpen] = useState(false);
@@ -92,7 +93,7 @@ export default function SelectInput({
         setOpen(false);
         setIsTyping(false);
         setSearch("");
-        if (onChange) onChange({ target: { value: option.value } });
+        if (onChange) onChange({ target: { name, value: option.value } });
     };
 
     const handleInputChange = (e) => {
@@ -104,7 +105,7 @@ export default function SelectInput({
         const exactMatch = labelsMap.get(inputValue.toLowerCase());
 
         if (exactMatch && onChange) {
-            onChange({ target: { value: exactMatch.value } });
+            onChange({ target: { name, value: exactMatch.value } });
         }
     };
 
@@ -147,6 +148,7 @@ export default function SelectInput({
                     onChange={handleInputChange}
                     onBlur={handleBlur}
                     maxLength={maxLength}
+                    name={name}
                 />
 
                 <ChevronDown

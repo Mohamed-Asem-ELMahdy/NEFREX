@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Status } from "@/types/enums";
 import { statusConfig } from "@/components/shared/StatusConfig";
 import { MoreVertical } from "lucide-react";
@@ -48,6 +49,7 @@ export default function BaseCard({
 }: BaseCardProps) {
     const menuRef = useRef<HTMLDivElement>(null);
     const editMenu = useToggle();
+    const { t: _ } = useTranslation();
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -61,7 +63,7 @@ export default function BaseCard({
     return (
         <div
             ref={menuRef}
-            className={`group bg-white rounded-2xl ring ring-brand-border p-6 flex flex-col transition-all duration-300 ease-out shadow-sm hover:shadow-xl hover:-translate-y-2 border-t-3 border-t-transparent hover:border-t-primary-500 dark:shadow-none ${className}`}
+            className={`group bg-white rounded-2xl ring ring-brand-border p-4 flex flex-col transition-all duration-300 ease-out shadow-sm hover:shadow-xl hover:-translate-y-2 border-t-3 border-t-transparent hover:border-t-primary-500 dark:shadow-none ${className}`}
         >
             <div className="flex justify-between items-start mb-2">
                 <div className="flex items-center gap-2">
@@ -123,7 +125,7 @@ export default function BaseCard({
                 )}
                 {!description && !children && (
                     <p className="text-xs leading-relaxed break-words overflow-hidden text-gray-600 group-hover:text-primary-600">
-                        No description available
+                        {_("no_description_available")}
                     </p>
                 )}
                 {children && (

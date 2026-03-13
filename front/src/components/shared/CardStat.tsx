@@ -5,14 +5,16 @@ import {
     SignalMedium,
     SignalLow,
     LucideIcon,
+    Clock,
 } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-export type StatType = "indicators" | "importance" | "maturity";
+export type StatType = "indicators" | "importance" | "maturity" | "frequency";
 export type StatConfigItem = {
     label: string;
     icon: LucideIcon | ((value: string | number) => LucideIcon);
+    className?: string | ((value: string | number) => string);
 };
 
 type CardStatProps = {
@@ -49,6 +51,18 @@ export default function CardStat({ type, value, className = "" }: CardStatProps)
                     if (val.includes(_("low").toLocaleLowerCase())) return SignalLow;
                     return SignalLow;
                 },
+                className: (value: string | number) => {
+                    const val = String(value).toLocaleLowerCase();
+                    if (val.includes(_("high").toLocaleLowerCase())) return "text-green-500";
+                    if (val.includes(_("medium").toLocaleLowerCase())) return "text-yellow-500";
+                    if (val.includes(_("low").toLocaleLowerCase())) return "text-red-500";
+                    return "text-gray-500";
+                },
+            },
+            frequency: {
+                label: _("frequency"),
+                icon: Clock,
+                className: "text-brand-accent",
             },
         }),
         [_]
@@ -57,11 +71,17 @@ export default function CardStat({ type, value, className = "" }: CardStatProps)
         typeof statConfig[type].icon === "function"
             ? (statConfig[type].icon(value) as LucideIcon)
             : (statConfig[type].icon as LucideIcon);
+    const rawClassName = statConfig[type].className;
+    const iconClassName =
+        typeof rawClassName === "function" ? rawClassName(value) : rawClassName || "";
     return (
-        <div className={`flex items-center gap-2 ${className}`}>
-            {Icon && <Icon size={16} />}
-            <span className="text-[11px] text-gray-600 flex items-center gap-1 whitespace-nowrap">
-                {statConfig[type].label} <strong className="text-gray-900">{value}</strong>
+        <div className={`flex items-center gap-1 min-w-0 overflow-hidden ${className}`}>
+            {Icon && <Icon size={16} className={`shrink-0 ${iconClassName}`} />}
+            <span
+                className={`text-[11px] flex items-center gap-1 whitespace-nowrap overflow-hidden text-ellipsis ${iconClassName}`}
+            >
+                {_(statConfig[type].label)}:
+                <strong>{typeof value == "string" ? _(value) : value}</strong>
             </span>
         </div>
     );

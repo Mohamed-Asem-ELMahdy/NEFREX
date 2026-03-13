@@ -83,13 +83,11 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={textInputClass}
                                 value={formData.code || ""}
-                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                    e.target.name = "code";
-                                    handleChange(e);
-                                }}
+                                name="code"
+                                onChange={handleChange}
                                 message={errors.code}
                                 onBlur={() => {}}
-                                placeholder={_("code") + `(${_("optional")})`}
+                                placeholder={_("code") + ` (${_("optional")})`}
                             />
                         </div>
                         <div className="space-y-2">
@@ -97,10 +95,8 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={textInputClass}
                                 value={formData.name || ""}
-                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                    e.target.name = "name";
-                                    handleChange(e);
-                                }}
+                                name="name"
+                                onChange={handleChange}
                                 message={errors.name}
                                 onBlur={() => {}}
                                 placeholder={`${_("name")} ${_("english")}`}
@@ -111,10 +107,8 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={textInputClass}
                                 value={formData.name_ar || ""}
-                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                    e.target.name = "name_ar";
-                                    handleChange(e);
-                                }}
+                                name="name_ar"
+                                onChange={handleChange}
                                 message={errors.name_ar}
                                 onBlur={() => {}}
                                 placeholder={`${_("name")} ${_("arabic")}`}
@@ -125,12 +119,8 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.description || ""}
-                                onChange={(
-                                    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-                                ) => {
-                                    e.target.name = "description";
-                                    handleChange(e);
-                                }}
+                                name="description"
+                                onChange={handleChange}
                                 message={errors.description}
                                 onBlur={() => {}}
                                 placeholder={`${_("description")} ${_("english")} (${_("optional")})`}
@@ -141,12 +131,8 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.description_ar || ""}
-                                onChange={(
-                                    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-                                ) => {
-                                    e.target.name = "description_ar";
-                                    handleChange(e);
-                                }}
+                                name="description_ar"
+                                onChange={handleChange}
                                 message={errors.description_ar}
                                 onBlur={() => {}}
                                 placeholder={`${_("description")} ${_("arabic")} (${_("optional")})`}
@@ -158,10 +144,8 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.formula || ""}
-                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                    e.target.name = "formula";
-                                    handleChange(e);
-                                }}
+                                name="formula"
+                                onChange={handleChange}
                                 message={errors.formula}
                                 onBlur={() => {}}
                                 placeholder={`${_("formula")} ${_("english")}`}
@@ -172,10 +156,8 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.formula_ar || ""}
-                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                    e.target.name = "formula_ar";
-                                    handleChange(e);
-                                }}
+                                name="formula_ar"
+                                onChange={handleChange}
                                 message={errors.formula_ar}
                                 onBlur={() => {}}
                                 placeholder={`${_("formula")} ${_("arabic")}`}
@@ -254,15 +236,8 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={selectInputClass}
                                 value={formData.frequency || Frequency.DAILY}
-                                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
-                                    e.target.name = "frequency";
-                                    handleChange({
-                                        target: {
-                                            name: "frequency",
-                                            value: e.target.value as Frequency,
-                                        },
-                                    });
-                                }}
+                                name="frequency"
+                                onChange={handleChange}
                                 message={errors.frequency}
                                 onBlur={() => {}}
                                 options={frequencyOptions}
@@ -273,10 +248,8 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 shape="circle"
                                 className={selectInputClass}
                                 value={formData.measurement_unit_id || ""}
-                                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
-                                    e.target.name = "measurement_unit_id";
-                                    handleChange(e);
-                                }}
+                                name="measurement_unit_id"
+                                onChange={handleChange}
                                 message={errors.measurement_unit_id}
                                 onBlur={() => {}}
                                 options={measurementUnitOptions}

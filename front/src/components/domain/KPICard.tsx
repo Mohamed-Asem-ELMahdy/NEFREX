@@ -7,7 +7,8 @@ import { KPICommandsMap } from "@/commands/kpiCommands";
 import { Command } from "@/commands/command";
 import { useKPIValue } from "@/hooks/useKPI";
 import KPIGauge from "@/components/shared/KPIGauge";
-
+import CardStat from "../shared/CardStat";
+import { localize } from "@/utils/localization";
 export default function KPICard({ kpi, commands }: { kpi: KPIResponse; commands: KPICommandsMap }) {
     const { t: _ } = useTranslation();
 
@@ -65,10 +66,10 @@ export default function KPICard({ kpi, commands }: { kpi: KPIResponse; commands:
     if (!kpiValue) {
         return (
             <BaseCard
-                title={kpi.name}
+                title={localize(kpi, "name") as string}
+                description={localize(kpi, "description") as string}
                 badgeText={kpi.code}
                 status={kpi.status}
-                description={kpi.description}
                 menuItems={getValidMenuItems()}
                 className="h-full"
             />
@@ -103,15 +104,32 @@ export default function KPICard({ kpi, commands }: { kpi: KPIResponse; commands:
             />
         );
     };
-
+    const getMaturity = (): string => {
+        if (!currentValue) return _("low");
+        const execution = currentValue / kpi.target.target_value;
+        if (execution <= 0.33) return _("low");
+        if (execution <= 0.66) return _("medium");
+        return _("high");
+    };
+    const footer = (
+        <>
+            <div className="grid grid-cols-2 gap-y-3 gap-x-3">
+                {kpi.frequency && <CardStat type="frequency" value={kpi.frequency} />}
+                <CardStat type="maturity" value={getMaturity()} />
+            </div>
+        </>
+    );
     return (
         <BaseCard
-            title={kpi.name}
+            title={localize(kpi, "name") as string}
             badgeText={kpi.code}
             status={kpi.status}
             description={
-                !isLoading && (isError || currentValue === undefined) ? kpi.description : undefined
+                !isLoading && (isError || currentValue === undefined)
+                    ? (localize(kpi, "description") as string)
+                    : undefined
             }
+            footer={footer}
             menuItems={getValidMenuItems()}
             className="h-full"
         >

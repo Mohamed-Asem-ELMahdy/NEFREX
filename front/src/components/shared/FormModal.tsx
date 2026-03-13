@@ -31,12 +31,14 @@ export interface FormModalProps<T> {
 type footerButton = {
     label: string;
     onClick: () => void | Promise<void>;
-    variant: "secondary" | "primary";
+    variant: "secondary" | "primary" | "tertiary2";
     shape: "radius" | "rectangle";
-    size: "md" | "lg" | "sm";
+    size: "l" | "m" | "s" | "xs";
     icon?: React.ReactNode;
     icon_pos?: "left" | "right" | "center";
     key: string;
+    type?: "button" | "submit";
+    className?: string;
 };
 /**
  * @description FormModal is a component that renders a modal with a form and a save button
@@ -132,24 +134,30 @@ export function FormModal<T>({
             onClick: () => handleSubmit(false),
             variant: "primary",
             shape: "radius",
-            size: "md",
+            size: "m",
             key: "save",
+            type: "button",
+            className: "flex-1",
         },
         {
             label: isSaving ? _("saving") : _("save_add_another"),
             onClick: () => handleSubmit(true),
             variant: "primary",
             shape: "radius",
-            size: "md",
+            size: "m",
             key: "save_add_another",
+            className: "flex-1 whitespace-nowrap",
+            type: "button",
         },
         {
             label: _("cancel"),
             onClick: onClose,
-            variant: "secondary",
+            variant: "tertiary2",
             shape: "radius",
-            size: "md",
+            size: "m",
             key: "cancel",
+            type: "button",
+            className: "flex-1",
         },
     ];
 
@@ -165,6 +173,8 @@ export function FormModal<T>({
                     icon={button.icon}
                     icon_pos={button.icon_pos}
                     disabled={isSaving}
+                    type={button.type}
+                    className={button.className}
                 >
                     {button.label}
                 </Button>

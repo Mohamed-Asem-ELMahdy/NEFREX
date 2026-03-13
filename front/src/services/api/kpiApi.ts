@@ -20,7 +20,7 @@ export class KPIApiClient implements IKPIService {
         return await this.client(API_ENDPOINT.GET_BY_ID.replace("{id}", id));
     }
     async create(data: Partial<KPIRequest>): Promise<KPIResponse> {
-        return await this.client(API_ENDPOINT.CREATE, {
+        return await this.client(API_ENDPOINT.CREATE + "/", {
             method: "POST",
             body: JSON.stringify(data),
         });
