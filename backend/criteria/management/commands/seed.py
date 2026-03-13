@@ -111,7 +111,7 @@ class Command(BaseCommand):
     def insert_data(self, entity, file_path):
         handler_obj = self.get_handler(entity)
         entity_type = handler_obj['model']
-        with open(file_path) as f:
+        with open(file_path, encoding='UTF-8') as f:
             data = json.load(f)
             try:
                 handler_obj['handler'](data=data, model=entity_type)
