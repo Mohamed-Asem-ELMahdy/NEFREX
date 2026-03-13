@@ -1,0 +1,302 @@
+[
+  {
+    "code": "SEC-01-A",
+    "name": "Database Encryption",
+    "name_ar": "تشفير قاعدة البيانات",
+    "criterion_code": "SEC-01",
+    "description": "All data at rest in the database must be encrypted.",
+    "description_ar": "يجب تشفير جميع البيانات في حالة الراحة في قاعدة البيانات.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "SEC-01-B",
+    "name": "Transport Encryption",
+    "name_ar": "تشفير النقل",
+    "criterion_code": "SEC-01",
+    "description": "Use TLS 1.3 for all communications.",
+    "description_ar": "استخدام بروتوكول TLS 1.3 لجميع الاتصالات.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "PERF-01-A",
+    "name": "Query Optimization",
+    "name_ar": "تحسين الاستعلامات",
+    "criterion_code": "PERF-01",
+    "description": "Database queries must not exceed 50ms.",
+    "description_ar": "يجب ألا تستغرق استعلامات قاعدة البيانات أكثر من ٥٠ مللي ثانية.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "PERF-01-B",
+    "name": "In-Memory Caching",
+    "name_ar": "التخزين المؤقت في الذاكرة",
+    "criterion_code": "PERF-01",
+    "description": "Implement Redis to cache frequent read operations.",
+    "description_ar": "تنفيذ Redis لتخزين عمليات القراءة المتكررة مؤقتًا.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "REL-01-A",
+    "name": "Automated Backups",
+    "name_ar": "النسخ الاحتياطي الآلي",
+    "criterion_code": "REL-01",
+    "description": "Perform full automated database backups daily.",
+    "description_ar": "إجراء نسخ احتياطي آلي كامل لقاعدة البيانات يوميًا.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "REL-01-B",
+    "name": "Disaster Failover",
+    "name_ar": "تجاوز فشل الكوارث",
+    "criterion_code": "REL-01",
+    "description": "Maintain hot-standby servers for instant failover.",
+    "description_ar": "الاحتفاظ بخوادم احتياطية جاهزة لتجاوز الفشل الفوري.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "USAB-01-A",
+    "name": "Responsive UI",
+    "name_ar": "واجهة مستخدم متجاوبة",
+    "criterion_code": "USAB-01",
+    "description": "Interface must adapt seamlessly to mobile and desktop displays.",
+    "description_ar": "يجب أن تتكيف الواجهة بسلاسة مع شاشات الهواتف المحمولة وأجهزة الكمبيوتر.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "USAB-01-B",
+    "name": "Intuitive Navigation",
+    "name_ar": "تنقل بديهي",
+    "criterion_code": "USAB-01",
+    "description": "Users should reach any core feature within 3 clicks.",
+    "description_ar": "يجب أن يصل المستخدمون إلى أي ميزة أساسية في غضون 3 نقرات.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "MAINT-01-A",
+    "name": "Automated Linting",
+    "name_ar": "فحص الكود الآلي",
+    "criterion_code": "MAINT-01",
+    "description": "Enforce strict code formatting standards via automated linters.",
+    "description_ar": "فرض معايير صارمة لتنسيق الكود عبر أدوات الفحص الآلية.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "MAINT-01-B",
+    "name": "CI/CD Pipelines",
+    "name_ar": "مسارات التكامل/النشر المستمر",
+    "criterion_code": "MAINT-01",
+    "description": "Automate all testing and deployment processes.",
+    "description_ar": "أتمتة جميع عمليات الاختبار والنشر.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "SCAL-01-A",
+    "name": "Auto-Scaling Groups",
+    "name_ar": "مجموعات التوسع التلقائي",
+    "criterion_code": "SCAL-01",
+    "description": "Automatically spin up new instances during high traffic.",
+    "description_ar": "تشغيل خوادم جديدة تلقائيًا أثناء ذروة حركة المرور.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "SCAL-01-B",
+    "name": "Database Sharding",
+    "name_ar": "تجزئة قاعدة البيانات",
+    "criterion_code": "SCAL-01",
+    "description": "Distribute large tables horizontally across multiple servers.",
+    "description_ar": "توزيع الجداول الكبيرة أفقيًا عبر خوادم متعددة.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "INTEG-01-A",
+    "name": "RESTful Endpoints",
+    "name_ar": "نقاط نهاية RESTful",
+    "criterion_code": "INTEG-01",
+    "description": "Provide a fully versioned REST API.",
+    "description_ar": "توفير واجهة برمجة تطبيقات REST كاملة الإصدارات.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "INTEG-01-B",
+    "name": "Webhook Support",
+    "name_ar": "دعم خطافات الويب",
+    "criterion_code": "INTEG-01",
+    "description": "Trigger real-time HTTP callbacks to third-party services.",
+    "description_ar": "إطلاق استدعاءات HTTP في الوقت الفعلي لخدمات الجهات الخارجية.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "DATA-01-A",
+    "name": "Automated Archiving",
+    "name_ar": "الأرشفة الآلية",
+    "criterion_code": "DATA-01",
+    "description": "Move data older than 5 years to cold storage.",
+    "description_ar": "نقل البيانات التي يزيد عمرها عن 5 سنوات إلى التخزين البارد.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "DATA-01-B",
+    "name": "Data Retention Policy",
+    "name_ar": "سياسة الاحتفاظ بالبيانات",
+    "criterion_code": "DATA-01",
+    "description": "Automatically purge user logs after 90 days to save space.",
+    "description_ar": "مسح سجلات المستخدمين تلقائيًا بعد 90 يومًا لتوفير المساحة.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "COMP-01-A",
+    "name": "Data Anonymization",
+    "name_ar": "إخفاء هوية البيانات",
+    "criterion_code": "COMP-01",
+    "description": "Mask personally identifiable info in staging environments.",
+    "description_ar": "إخفاء معلومات التعريف الشخصية في بيئات الاختبار.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "COMP-01-B",
+    "name": "Audit Logging",
+    "name_ar": "سجلات التدقيق",
+    "criterion_code": "COMP-01",
+    "description": "Keep immutable logs of all administrative actions.",
+    "description_ar": "الاحتفاظ بسجلات غير قابلة للتغيير لجميع الإجراءات الإدارية.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "PORT-01-A",
+    "name": "Docker Containerization",
+    "name_ar": "حاويات Docker",
+    "criterion_code": "PORT-01",
+    "description": "Package all backend services into Docker images.",
+    "description_ar": "تغليف جميع خدمات الواجهة الخلفية في صور Docker.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "PORT-01-B",
+    "name": "Cloud Agnosticism",
+    "name_ar": "استقلالية السحابة",
+    "criterion_code": "PORT-01",
+    "description": "Avoid vendor lock-in by using standardized cloud resources.",
+    "description_ar": "تجنب تقييد الموردين باستخدام موارد سحابية موحدة.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "DOC-01-A",
+    "name": "Swagger UI",
+    "name_ar": "واجهة Swagger",
+    "criterion_code": "DOC-01",
+    "description": "Expose live, interactive API documentation.",
+    "description_ar": "كشف توثيق تفاعلي وحي لواجهة برمجة التطبيقات.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "DOC-01-B",
+    "name": "Inline Code Comments",
+    "name_ar": "تعليقات الكود المضمنة",
+    "criterion_code": "DOC-01",
+    "description": "Ensure all complex logic blocks are heavily commented.",
+    "description_ar": "ضمان التعليق المكثف على جميع كتل المنطق المعقدة.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "TEST-01-A",
+    "name": "Unit Testing",
+    "name_ar": "اختبار الوحدة",
+    "criterion_code": "TEST-01",
+    "description": "Cover a minimum of 85% of backend models and views.",
+    "description_ar": "تغطية ما لا يقل عن 85٪ من النماذج وواجهات الواجهة الخلفية.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "TEST-01-B",
+    "name": "End-to-End Testing",
+    "name_ar": "اختبار شامل",
+    "criterion_code": "TEST-01",
+    "description": "Automate UI flows using Selenium or Cypress.",
+    "description_ar": "أتمتة تدفقات واجهة المستخدم باستخدام Selenium أو Cypress.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "COST-01-A",
+    "name": "Resource Optimization",
+    "name_ar": "تحسين الموارد",
+    "criterion_code": "COST-01",
+    "description": "Automatically shut down testing servers during off-hours.",
+    "description_ar": "إيقاف تشغيل خوادم الاختبار تلقائيًا خارج ساعات العمل.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "COST-01-B",
+    "name": "Open-Source Priority",
+    "name_ar": "أولوية المصادر المفتوحة",
+    "criterion_code": "COST-01",
+    "description": "Prioritize robust open-source libraries over paid licenses.",
+    "description_ar": "إعطاء الأولوية لمكتبات المصادر المفتوحة القوية على التراخيص المدفوعة.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "LOC-01-A",
+    "name": "RTL Layout Support",
+    "name_ar": "دعم تخطيط من اليمين لليسار",
+    "criterion_code": "LOC-01",
+    "description": "Ensure UI elements mirror correctly for Arabic users.",
+    "description_ar": "تأكد من انعكاس عناصر واجهة المستخدم بشكل صحيح للمستخدمين العرب.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "LOC-01-B",
+    "name": "Dynamic Timezones",
+    "name_ar": "مناطق زمنية ديناميكية",
+    "criterion_code": "LOC-01",
+    "description": "Save all times in UTC and render them locally for the user.",
+    "description_ar": "حفظ جميع الأوقات بالتوقيت العالمي المنسق وعرضها محليًا للمستخدم.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "ACCESS-01-A",
+    "name": "Screen Reader Support",
+    "name_ar": "دعم قارئ الشاشة",
+    "criterion_code": "ACCESS-01",
+    "description": "Add ARIA labels to all non-text UI elements.",
+    "description_ar": "إضافة تسميات ARIA لجميع عناصر واجهة المستخدم غير النصية.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "ACCESS-01-B",
+    "name": "Keyboard Navigation",
+    "name_ar": "التنقل باستخدام لوحة المفاتيح",
+    "criterion_code": "ACCESS-01",
+    "description": "Ensure the entire platform can be operated without a mouse.",
+    "description_ar": "التأكد من إمكانية تشغيل المنصة بأكملها بدون استخدام الماوس.",
+    "maturity_level": "high",
+    "status": "AC"
+  }
+]

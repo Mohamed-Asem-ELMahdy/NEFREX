@@ -1,0 +1,152 @@
+[
+  {
+    "code": "SEC-01",
+    "name": "Security & Privacy",
+    "name_ar": "الأمان والخصوصية",
+    "weight": 0.10,
+    "description": "Evaluates system defenses against unauthorized access and data breaches.",
+    "description_ar": "يقيم دفاعات النظام ضد الوصول غير المصرح به واختراق البيانات.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "PERF-01",
+    "name": "Performance & Efficiency",
+    "name_ar": "الأداء والكفاءة",
+    "weight": 0.10,
+    "description": "Assesses response times, resource utilization, and overall throughput.",
+    "description_ar": "يقيّم أوقات الاستجابة، واستخدام الموارد، والإنتاجية الإجمالية.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "REL-01",
+    "name": "Reliability & Availability",
+    "name_ar": "الموثوقية والتوافر",
+    "weight": 0.10,
+    "description": "Measures the system's ability to remain operational and resist faults.",
+    "description_ar": "يقيس قدرة النظام على البقاء قيد التشغيل ومقاومة الأخطاء.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "USAB-01",
+    "name": "Usability & Experience",
+    "name_ar": "سهولة الاستخدام والتجربة",
+    "weight": 0.08,
+    "description": "Evaluates the intuitiveness and overall user satisfaction of the interface.",
+    "description_ar": "يقيم سهولة الاستخدام والرضا العام للمستخدم عن الواجهة.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "MAINT-01",
+    "name": "Maintainability",
+    "name_ar": "قابلية الصيانة",
+    "weight": 0.08,
+    "description": "Assesses codebase modularity and the ease of implementing bug fixes.",
+    "description_ar": "يقيم نمطية قاعدة الكود وسهولة تنفيذ إصلاحات الأخطاء.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "SCAL-01",
+    "name": "Scalability",
+    "name_ar": "قابلية التوسع",
+    "weight": 0.08,
+    "description": "Evaluates how well the architecture handles increasing users and data.",
+    "description_ar": "يقيم مدى جودة تعامل البنية مع زيادة المستخدمين والبيانات.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "INTEG-01",
+    "name": "Integration & APIs",
+    "name_ar": "التكامل وواجهات برمجة التطبيقات",
+    "weight": 0.08,
+    "description": "Assesses the ability to seamlessly exchange data with external services.",
+    "description_ar": "يقيّم القدرة على تبادل البيانات بسلاسة مع الخدمات الخارجية.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "DATA-01",
+    "name": "Data Management",
+    "name_ar": "إدارة البيانات",
+    "weight": 0.08,
+    "description": "Evaluates data retention, archiving, and integrity protocols.",
+    "description_ar": "يقيم بروتوكولات الاحتفاظ بالبيانات وأرشفتها وسلامتها.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "COMP-01",
+    "name": "Regulatory Compliance",
+    "name_ar": "الامتثال التنظيمي",
+    "weight": 0.05,
+    "description": "Ensures the software adheres to legal and organizational standards.",
+    "description_ar": "يضمن التزام البرنامج بالمعايير القانونية والتنظيمية.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "PORT-01",
+    "name": "Portability & Deployment",
+    "name_ar": "قابلية النقل والنشر",
+    "weight": 0.05,
+    "description": "Measures the ease of deploying the software across different environments.",
+    "description_ar": "يقيس سهولة نشر البرنامج عبر بيئات مختلفة.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "DOC-01",
+    "name": "Documentation",
+    "name_ar": "التوثيق",
+    "weight": 0.05,
+    "description": "Evaluates the completeness of system documentation and user guides.",
+    "description_ar": "يقيم اكتمال وثائق النظام وأدلة المستخدمين.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "TEST-01",
+    "name": "Testability",
+    "name_ar": "قابلية الاختبار",
+    "weight": 0.05,
+    "description": "Measures how easily the system supports automated and manual testing.",
+    "description_ar": "يقيس مدى سهولة دعم النظام للاختبار الآلي واليدوي.",
+    "maturity_level": "medium",
+    "status": "AC"
+  },
+  {
+    "code": "COST-01",
+    "name": "Cost Efficiency",
+    "name_ar": "كفاءة التكلفة",
+    "weight": 0.05,
+    "description": "Evaluates the operational cost regarding server and licensing usage.",
+    "description_ar": "يقيم التكلفة التشغيلية فيما يتعلق باستخدام الخوادم والتراخيص.",
+    "maturity_level": "low",
+    "status": "AC"
+  },
+  {
+    "code": "LOC-01",
+    "name": "Localization",
+    "name_ar": "التعريب والترجمة",
+    "weight": 0.03,
+    "description": "Assesses support for multiple languages and regional formats.",
+    "description_ar": "يقيّم دعم اللغات المتعددة والتنسيقات الإقليمية.",
+    "maturity_level": "high",
+    "status": "AC"
+  },
+  {
+    "code": "ACCESS-01",
+    "name": "Accessibility",
+    "name_ar": "إمكانية الوصول",
+    "weight": 0.02,
+    "description": "Ensures the system is usable by people with various disabilities.",
+    "description_ar": "يضمن قابلية استخدام النظام من قبل الأشخاص ذوي الإعاقات المختلفة.",
+    "maturity_level": "medium",
+    "status": "AC"
+  }
+]

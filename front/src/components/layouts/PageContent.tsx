@@ -1,4 +1,4 @@
-const baseClasses = "max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-8 transition-all duration-300";
+const baseClasses = "w-full mx-auto px-4 md:px-8 py-6 space-y-8 transition-all duration-300";
 const dimmedClasses = "blur-sm scale-[0.98] pointer-events-none";
 const normalClasses = "blur-0 scale-100";
 

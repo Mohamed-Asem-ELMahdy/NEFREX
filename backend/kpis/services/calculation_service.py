@@ -124,7 +124,7 @@ class KPICalculator:
         return self._eval_node(tree.body, variables)
 
     def _eval_node(self, node: ast.AST, variables: dict[str, Any]) -> Any:
-        if isinstance(node, ast.Num):  # Python < 3.8
+        if hasattr(ast, 'Num') and isinstance(node, ast.Num):  # Python < 3.8
             return node.n
         elif isinstance(node, ast.Constant):  # Python >= 3.8
             return node.value

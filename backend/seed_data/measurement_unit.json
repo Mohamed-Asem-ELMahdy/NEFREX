@@ -1,0 +1,142 @@
+[
+    {
+        "name": "Percentage",
+        "name_ar": "نسبة مئوية",
+        "type": "Ratio",
+        "type_ar": "نسبة",
+        "status": "AC"
+    },
+    {
+        "name": "Years",
+        "name_ar": "سنوات",
+        "type": "Time",
+        "type_ar": "زمن",
+        "status": "AC"
+    },
+    {
+        "name": "Count",
+        "name_ar": "عدد",
+        "type": "Numeric",
+        "type_ar": "رقمي",
+        "status": "AC"
+    },
+    {
+        "name": "Ratio (1:X)",
+        "name_ar": "معدل (1:X)",
+        "type": "Proportion",
+        "type_ar": "تناسب",
+        "status": "PN"
+    }
+    ,{
+        "name": "Months",
+        "name_ar": "أشهر",
+        "type": "Time",
+        "type_ar": "زمن",
+        "status": "AC"
+    },
+    {
+        "name": "Days",
+        "name_ar": "أيام",
+        "type": "Time",
+        "type_ar": "زمن",
+        "status": "AC"
+    },
+    {
+        "name": "Hours",
+        "name_ar": "ساعات",
+        "type": "Time",
+        "type_ar": "زمن",
+        "status": "AC"
+    },
+    {
+        "name": "Minutes",
+        "name_ar": "دقائق",
+        "type": "Time",
+        "type_ar": "زمن",
+        "status": "AC"
+    },
+    {
+        "name": "Egyptian Pound (EGP)",
+        "name_ar": "جنيه مصري",
+        "type": "Financial",
+        "type_ar": "مالي",
+        "status": "AC"
+    },
+    {
+        "name": "US Dollar (USD)",
+        "name_ar": "دولار أمريكي",
+        "type": "Financial",
+        "type_ar": "مالي",
+        "status": "AC"
+    },
+    {
+        "name": "Credit Hours",
+        "name_ar": "ساعات معتمدة",
+        "type": "Academic",
+        "type_ar": "أكاديمي",
+        "status": "AC"
+    },
+    {
+        "name": "Semesters",
+        "name_ar": "فصول دراسية",
+        "type": "Academic",
+        "type_ar": "أكاديمي",
+        "status": "AC"
+    },
+    {
+        "name": "Courses",
+        "name_ar": "مقررات دراسية",
+        "type": "Academic",
+        "type_ar": "أكاديمي",
+        "status": "AC"
+    },
+    {
+        "name": "Points",
+        "name_ar": "نقاط",
+        "type": "Numeric",
+        "type_ar": "رقمي",
+        "status": "AC"
+    },
+    {
+        "name": "Score",
+        "name_ar": "درجة تقييم",
+        "type": "Numeric",
+        "type_ar": "رقمي",
+        "status": "AC"
+    },
+    {
+        "name": "Transactions",
+        "name_ar": "معاملات",
+        "type": "Numeric",
+        "type_ar": "رقمي",
+        "status": "AC"
+    },
+    {
+        "name": "Megabytes (MB)",
+        "name_ar": "ميجابايت",
+        "type": "Data Storage",
+        "type_ar": "تخزين بيانات",
+        "status": "AC"
+    },
+    {
+        "name": "Gigabytes (GB)",
+        "name_ar": "جيجابايت",
+        "type": "Data Storage",
+        "type_ar": "تخزين بيانات",
+        "status": "AC"
+    },
+    {
+        "name": "Scale (1-5)",
+        "name_ar": "مقياس (1-5)",
+        "type": "Scale",
+        "type_ar": "مقياس",
+        "status": "PN"
+    },
+    {
+        "name": "Scale (1-10)",
+        "name_ar": "مقياس (1-10)",
+        "type": "Scale",
+        "type_ar": "مقياس",
+        "status": "PN"
+    }
+]

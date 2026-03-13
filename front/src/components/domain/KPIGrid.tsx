@@ -29,7 +29,7 @@ export default function KPIGrid({ data, loading, error, commands }: KPIGridProps
         return <div>No KPIs found</div>;
     }
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(275px,1fr))] gap-6">
             {data.map((kpi) => (
                 <div key={kpi.code}>
                     <KPICard kpi={kpi} commands={commands} />

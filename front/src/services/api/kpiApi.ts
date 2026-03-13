@@ -38,10 +38,8 @@ export class KPIApiClient implements IKPIService {
     }
 
     async getKpiValue(code: string): Promise<KPIValueResponse[]> {
-        // this logic is incorrect, for now i will use it until backend implement it
-        // TODO: implement the correct logic
+        // FIXME: Temporary workaround. Refactor to use the proper endpoint when available.
 
-        // INCORRECT
         const getAllAcademicTerms = () => {
             return this.client(END_POINTS.ACADEMIC_TERMS.GET_ALL);
         };
@@ -53,7 +51,7 @@ export class KPIApiClient implements IKPIService {
         academicTerm.sort((a: AcademicTerm, b: AcademicTerm) => {
             return new Date(a.start_date).getTime() - new Date(b.start_date).getTime();
         });
-
+        const values: KPIValueResponse[] = [];
         for (const term of academicTerm) {
             try {
                 const kpiValue = await this.client(
@@ -62,11 +60,11 @@ export class KPIApiClient implements IKPIService {
                         method: "GET",
                     }
                 );
-                return [kpiValue];
+                values.push(kpiValue);
             } catch (error) {
                 console.error(error);
             }
         }
-        throw new Error("No kpi value found for term");
+        return values;
     }
 }

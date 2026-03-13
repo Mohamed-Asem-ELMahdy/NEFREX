@@ -1,0 +1,152 @@
+[
+  {
+    "variable": "NUMBER_OF_ATTENDING_STUDENTS",
+    "description": "Number of students who regularly attend classes.",
+    "description_ar": "عدد الطلاب الذين يحضرون الفصول الدراسية بانتظام.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_NUMBER_OF_STUDENTS",
+    "description": "Total number of enrolled students.",
+    "description_ar": "إجمالي عدد الطلاب المسجلين.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_DROPPED_OUT_STUDENTS",
+    "description": "Number of students who dropped out before graduating.",
+    "description_ar": "عدد الطلاب الذين تسربوا قبل التخرج.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_YEARS_SPENT_BY_GRADUATES",
+    "description": "Total cumulative years spent studying by all graduates.",
+    "description_ar": "إجمالي السنوات التراكمية التي قضاها جميع الخريجين في الدراسة.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_GRADUATES",
+    "description": "Total number of graduated students.",
+    "description_ar": "إجمالي عدد الطلاب الخريجين.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_STUDENTS",
+    "description": "Total number of enrolled students (used for ratios).",
+    "description_ar": "إجمالي عدد الطلاب المسجلين (يستخدم للنسب).",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_FACULTY_MEMBERS",
+    "description": "Total number of available academic staff.",
+    "description_ar": "إجمالي عدد أعضاء هيئة التدريس المتاحين.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_NUMBER_OF_PUBLICATIONS",
+    "description": "Total number of peer-reviewed research papers published.",
+    "description_ar": "إجمالي عدد الأبحاث العلمية المحكمة المنشورة.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_APPLICANTS",
+    "description": "Total number of students who applied for admission.",
+    "description_ar": "إجمالي عدد الطلاب الذين تقدموا للقبول.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_ACCEPTED_STUDENTS",
+    "description": "Number of students accepted into the academic programs.",
+    "description_ar": "عدد الطلاب المقبولين في البرامج الأكاديمية.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_INTERNATIONAL_STUDENTS",
+    "description": "Total number of enrolled students from foreign countries.",
+    "description_ar": "إجمالي عدد الطلاب المسجلين من دول أجنبية.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_SCHOLARSHIP_STUDENTS",
+    "description": "Total number of students receiving full or partial scholarships.",
+    "description_ar": "إجمالي عدد الطلاب الحاصلين على منح دراسية كاملة أو جزئية.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_CREDIT_HOURS_REGISTERED",
+    "description": "Total number of credit hours registered by all active students.",
+    "description_ar": "إجمالي عدد الساعات المعتمدة المسجلة من قبل جميع الطلاب النشطين.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_FAILED_COURSES",
+    "description": "Total number of course failures across all students.",
+    "description_ar": "إجمالي عدد حالات الرسوب في المقررات عبر جميع الطلاب.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_HONORS_STUDENTS",
+    "description": "Number of students graduating with honors.",
+    "description_ar": "عدد الطلاب الخريجين بمرتبة الشرف.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_TUITION_COLLECTED",
+    "description": "Total amount of tuition fees collected.",
+    "description_ar": "إجمالي مبلغ الرسوم الدراسية المحصلة.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_OPERATING_COSTS",
+    "description": "Total costs incurred for university operations.",
+    "description_ar": "إجمالي التكاليف المتكبدة لعمليات الجامعة.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_CLASSROOMS",
+    "description": "Total number of available classrooms and lecture halls.",
+    "description_ar": "إجمالي عدد الفصول الدراسية وقاعات المحاضرات المتاحة.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_LIBRARY_BOOKS",
+    "description": "Total number of physical and digital books in the library.",
+    "description_ar": "إجمالي عدد الكتب الورقية والرقمية في المكتبة.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_ACTIVE_COMPUTERS",
+    "description": "Number of functioning computers available for student use.",
+    "description_ar": "عدد أجهزة الكمبيوتر العاملة المتاحة لاستخدام الطلاب.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_ADMINISTRATIVE_STAFF",
+    "description": "Total number of non-academic administrative employees.",
+    "description_ar": "إجمالي عدد الموظفين الإداريين غير الأكاديميين.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_FACULTY_TRAINING_HOURS",
+    "description": "Total hours spent by faculty in professional development training.",
+    "description_ar": "إجمالي الساعات التي يقضيها أعضاء هيئة التدريس في تدريب التطوير المهني.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_ACTIVE_CLUBS",
+    "description": "Total number of active student clubs and organizations.",
+    "description_ar": "إجمالي عدد الأندية والمنظمات الطلابية النشطة.",
+    "status": "AC"
+  },
+  {
+    "variable": "NUMBER_OF_STUDENTS_IN_DORMS",
+    "description": "Total number of students residing in university dormitories.",
+    "description_ar": "إجمالي عدد الطلاب المقيمين في السكن الجامعي.",
+    "status": "AC"
+  },
+  {
+    "variable": "TOTAL_RESEARCH_GRANTS_VALUE",
+    "description": "Total financial value of acquired research grants.",
+    "description_ar": "القيمة المالية الإجمالية لمنح الأبحاث المكتسبة.",
+    "status": "AC"
+  }
+]

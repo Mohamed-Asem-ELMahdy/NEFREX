@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Fall 2024",
+    "name_ar": "خريف 2024",
+    "start_date": "2024-09-01",
+    "end_date": "2024-12-31",
+    "status": "AC"
+  },
+  {
+    "name": "Spring 2025",
+    "name_ar": "ربيع 2025",
+    "start_date": "2025-02-01",
+    "end_date": "2025-06-15",
+    "status": "AC"
+  },
+  {
+    "name": "Summer 2025",
+    "name_ar": "صيف 2025",
+    "start_date": "2025-07-01",
+    "end_date": "2025-08-20",
+    "status": "AC"
+  },
+  {
+    "name": "Fall 2025",
+    "name_ar": "خريف 2025",
+    "start_date": "2025-09-01",
+    "end_date": "2025-12-31",
+    "status": "AC"
+  },
+  {
+    "name": "Spring 2026",
+    "name_ar": "ربيع 2026",
+    "start_date": "2026-02-01",
+    "end_date": "2026-06-15",
+    "status": "AC"
+  },
+  {
+    "name": "Summer 2026",
+    "name_ar": "صيف 2026",
+    "start_date": "2026-07-01",
+    "end_date": "2026-08-20",
+    "status": "AC"
+  },
+  {
+    "name": "Fall 2026",
+    "name_ar": "خريف 2026",
+    "start_date": "2026-09-01",
+    "end_date": "2026-12-31",
+    "status": "AC"
+  },
+  {
+    "name": "Spring 2027",
+    "name_ar": "ربيع 2027",
+    "start_date": "2027-02-01",
+    "end_date": "2027-06-15",
+    "status": "AC"
+  },
+  {
+    "name": "Summer 2027",
+    "name_ar": "صيف 2027",
+    "start_date": "2027-07-01",
+    "end_date": "2027-08-20",
+    "status": "AC"
+  }
+]
