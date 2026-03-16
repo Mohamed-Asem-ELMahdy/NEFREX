@@ -13,6 +13,7 @@ class OrganizationUnitModel(models.Model):
         KPI,
         related_name='organization_units',
         blank=True,
+        null=True,
     )
 
     status = models.CharField(max_length=20, default='active')
@@ -35,4 +36,6 @@ class OrganizationUnitModel(models.Model):
         ]
 
     def __str__(self):
+        self.name = self.name.lower().strip()
+        self.name_ar = self.name_ar.strip()
         return f'{self.name} - {self.name_ar}'

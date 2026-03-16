@@ -85,7 +85,7 @@ Content-Type: application/json
 {
   "variable": "num_students",
   "value": 120.0,
-  "academic_term": "{{ACTIVE_TERM_ID}}"
+  "academic_term": "9f23f3ec-c046-4315-969e-819b77771d0a"
 }
 
 ###
@@ -98,7 +98,7 @@ Content-Type: application/json
 {
   "variable": "pass_count",
   "value": 98.5,
-  "academic_term": "{{ACTIVE_TERM_ID}}",
+  "academic_term": "9f23f3ec-c046-4315-969e-819b77771d0a",
   "description_ar": "عدد الطلاب الناجحين",
   "description": "Number of students who passed"
 }

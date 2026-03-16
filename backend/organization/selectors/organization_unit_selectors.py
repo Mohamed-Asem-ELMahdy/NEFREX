@@ -1,6 +1,6 @@
 from django.db.models import QuerySet
 
-from authentication.models.organization_unit_model import OrganizationUnitModel
+from organization.models.organization_unit_model import OrganizationUnitModel
 
 
 def organization_unit_list() -> QuerySet[OrganizationUnitModel]:

@@ -1,4 +1,4 @@
-from authentication.serializers.organization_unit_serializer import (
+from organization.serializers.organization_unit_serializer import (
     OrganizationUnitInputSerializer,
     OrganizationUnitOutputSerializer,
     OrganizationUnitUpdateSerializer,

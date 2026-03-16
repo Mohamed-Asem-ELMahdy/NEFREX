@@ -3,7 +3,7 @@ from kpis.selectors.kpi_selectors import kpi_list
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
 
-from authentication.models.organization_unit_model import OrganizationUnitModel
+from organization.models.organization_unit_model import OrganizationUnitModel
 
 
 class OrganizationUnitInputSerializer(serializers.Serializer):

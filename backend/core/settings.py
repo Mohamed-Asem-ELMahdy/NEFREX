@@ -1,26 +1,24 @@
 import os
+from datetime import timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 load_dotenv()
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
+######################################
 # SECURITY WARNING: keep the secret key used in production secret!
+######################################
 SECRET_KEY = 'django-insecure-bct+fn-n*29_a(hlg^)e6p)s2y-eyesxgch_#11fj$3afndahu'
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+#############################
 
 
+#############################
 # Application definition
-
+#############################
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -33,9 +31,14 @@ INSTALLED_APPS = [
     'corsheaders',
     'criteria',
     'kpis',
-    'authentication',
+    'organization',
+    'users',
+    'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
 ]
+#############################
 
+#############################
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -46,9 +49,10 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+#############################
 
 CORS_ORIGIN_ALLOW_ALL = True
-
+AUTH_USER_MODEL = 'users.CustomUser'
 ROOT_URLCONF = 'core.urls'
 
 TEMPLATES = [
@@ -126,6 +130,21 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+    'DEFAULT_PARSER_CLASSES': [
+        'rest_framework.parsers.JSONParser',
+    ],
+}
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'UPDATE_LAST_LOGIN': True,
+    'ALGORITHM': 'HS256',  # default BTW
+    'SIGNING_KEY': SECRET_KEY,
+    'TOKEN_OBTAIN_SERIALIZER': 'users.serializers.custom_token_serializer.CustomTokenSerializer',
 }
 
 SPECTACULAR_SETTINGS = {

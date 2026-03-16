@@ -24,7 +24,7 @@
 ###    - Delete is HARD delete
 ### ============================================================
 
-@baseUrl = http://localhost:8000/api/kpis
+@baseUrl = http://localhost:8000/api/v1/kpis
 
 # ── Replace these with real values before running ──
 @MEASUREMENT_UNIT_ID = 00000000-0000-0000-0000-000000000001

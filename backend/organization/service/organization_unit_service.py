@@ -1,5 +1,5 @@
-from authentication.models import OrganizationUnitModel
 from django.db import transaction
+from organization.models import OrganizationUnitModel
 
 
 @transaction.atomic

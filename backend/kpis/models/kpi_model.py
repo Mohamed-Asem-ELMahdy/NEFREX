@@ -49,7 +49,7 @@ class KPI(models.Model):
     status = models.CharField(max_length=10, default=ObjectStatus.ACTIVE, choices=ObjectStatus)
 
     class Meta:
-        db_table = 'kpis'
+        db_table = 'kpi'
         verbose_name = 'KPI'
         verbose_name_plural = 'KPIs'
         indexes = [
