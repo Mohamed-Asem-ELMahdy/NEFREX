@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS organization_unit (
     name TEXT NOT NULL,
     name_ar TEXT,
     parent_unit_id UUID,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_organization_unit PRIMARY KEY (id),
     CONSTRAINT fk_org_unit_parent FOREIGN KEY (parent_unit_id)
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS "user" (
     password TEXT NOT NULL,
     other_permissions UUID[],
     can_write BOOLEAN DEFAULT FALSE,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_user PRIMARY KEY (id),
     CONSTRAINT uq_user_username UNIQUE (user_name),
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS criterion (
     description TEXT,
     description_ar TEXT,
     maturity_level TEXT,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_criterion PRIMARY KEY (id),
     CONSTRAINT uq_criterion_code UNIQUE (code)
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS capability (
     description TEXT,
     description_ar TEXT,
     maturity_level TEXT,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_capability PRIMARY KEY (id),
     CONSTRAINT uq_capability_code UNIQUE (code),
@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS measurement_unit (
     name_ar TEXT,
     type TEXT,
     type_ar TEXT,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_measurement_unit PRIMARY KEY (id)
 );
@@ -89,14 +89,14 @@ CREATE TABLE IF NOT EXISTS kpi (
     name_ar VARCHAR(255),
     description TEXT,
     description_ar TEXT,
-    frequency NUMERIC,
+    frequency TEXT,
     preferred_trend NUMERIC,
     measurement_unit_id UUID,
     formula TEXT NOT NULL,
     formula_ar TEXT,
     created_at DATE DEFAULT CURRENT_DATE,
     valid_to DATE,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_kpi PRIMARY KEY (id),
     CONSTRAINT uq_kpi_code UNIQUE (code),
@@ -133,7 +133,7 @@ CREATE TABLE IF NOT EXISTS target (
     target_value NUMERIC,
     tolerance_low NUMERIC,
     tolerance_high NUMERIC,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_target PRIMARY KEY (id),
     CONSTRAINT fk_target_kpi FOREIGN KEY (kpi_id)
@@ -146,7 +146,7 @@ CREATE TABLE IF NOT EXISTS academic_term (
     name_ar TEXT,
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
-    status VARCHAR(50) DEFAULT 'active',
+    status VARCHAR(50) DEFAULT 'AC',
 
     CONSTRAINT pk_academic_term PRIMARY KEY (id)
 );
@@ -158,7 +158,7 @@ CREATE TABLE IF NOT EXISTS data_source (
     responsible_user UUID,
     type VARCHAR(50),
     type_ar VARCHAR(50),
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_data_source PRIMARY KEY (id),
     CONSTRAINT fk_data_source_user FOREIGN KEY (responsible_user)
@@ -177,7 +177,7 @@ CREATE TABLE IF NOT EXISTS observation (
     approved_by UUID,
     academic_term_id UUID,
     approved_at TIMESTAMP,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_observation PRIMARY KEY (id),
     CONSTRAINT fk_observation_data_source FOREIGN KEY (data_source)
@@ -198,7 +198,7 @@ CREATE TABLE IF NOT EXISTS evidence (
     description TEXT,
     description_ar TEXT,
     uploaded_at TIMESTAMP,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_evidence PRIMARY KEY (id),
     CONSTRAINT fk_evidence_observation FOREIGN KEY (observation_id)
@@ -214,7 +214,7 @@ CREATE TABLE IF NOT EXISTS evidence_object (
     description_ar TEXT,
     uploaded_by UUID,
     uploaded_at TIMESTAMP,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_evidence_object PRIMARY KEY (id),
     CONSTRAINT fk_evidence_obj_evidence FOREIGN KEY (evidence_id)
@@ -233,10 +233,9 @@ CREATE TABLE IF NOT EXISTS workflow (
     updated_at TIMESTAMP,
     approved_by UUID,
     created_at TIMESTAMP,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_workflow PRIMARY KEY (id),
-    CONSTRAINT uq_workflow_observation UNIQUE (observation_id),
     CONSTRAINT fk_workflow_observation FOREIGN KEY (observation_id)
         REFERENCES observation(id),
     CONSTRAINT fk_workflow_approver FOREIGN KEY (approved_by)
@@ -245,16 +244,16 @@ CREATE TABLE IF NOT EXISTS workflow (
 
 CREATE TABLE IF NOT EXISTS task (
     id UUID DEFAULT gen_random_uuid(),
-    status_ar TEXT,
     assigned_to UUID,
     assigned_by UUID,
     related_module TEXT,
+    object_id UUID,
     description TEXT,
     description_ar TEXT,
     assigned_at DATE,
     deadline DATE,
     priority TEXT,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'PE',
 
     CONSTRAINT pk_task PRIMARY KEY (id),
     CONSTRAINT fk_task_assigned_to FOREIGN KEY (assigned_to)
@@ -263,12 +262,28 @@ CREATE TABLE IF NOT EXISTS task (
         REFERENCES "user"(id)
 );
 
+CREATE TABLE IF NOT EXISTS task_trace (
+    id UUID DEFAULT gen_random_uuid(),
+    task_id UUID,
+    updated_by UUID,
+    description TEXT,
+    description_ar TEXT,
+    updated_at TIMESTAMP,
+    status TEXT DEFAULT 'PE',
+    old_status TEXT,
+    CONSTRAINT pk_task_trace PRIMARY KEY (id),
+    CONSTRAINT fk_task_trace_task FOREIGN KEY (task_id)
+        REFERENCES task(id),
+    CONSTRAINT fk_task_trace_user FOREIGN KEY (updated_by)
+        REFERENCES "user"(id)
+)
+
 CREATE TABLE IF NOT EXISTS object_permission (
     id UUID DEFAULT gen_random_uuid(),
     object_id UUID NOT NULL,
     object_type VARCHAR(50) NOT NULL,
     permission_id UUID,
-    status TEXT DEFAULT 'active',
+    status TEXT DEFAULT 'AC',
 
     CONSTRAINT pk_object_permission PRIMARY KEY (id),
     CONSTRAINT fk_object_permission_permission FOREIGN KEY (permission_id)

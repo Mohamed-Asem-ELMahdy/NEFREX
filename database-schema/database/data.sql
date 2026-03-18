@@ -37,17 +37,17 @@ INSERT INTO permission (name, name_ar, related_module) VALUES
 
 -- Dean User
 INSERT INTO "user" (user_name, email, password, org_unit, can_write, status)
-SELECT 'deang', 'dean@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'active'
+SELECT 'deang', 'dean@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'AC'
 FROM organization_unit WHERE name = 'Faculty of Engineering';
 
 -- Quality Manager
 INSERT INTO "user" (user_name, email, password, org_unit, can_write, status)
-SELECT 'quality_manager', 'qa@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'active'
+SELECT 'quality_manager', 'qa@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'AC'
 FROM organization_unit WHERE name = 'Quality Assurance Unit';
 
 -- IT Manager (Data Entry for E-Services)
 INSERT INTO "user" (user_name, email, password, org_unit, can_write, status)
-SELECT 'it_manager', 'it@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'active'
+SELECT 'it_manager', 'it@eng.edu.eg', 'hashed_pass_123', id, TRUE, 'AC'
 FROM organization_unit WHERE name = 'Information Technology Unit';
 
 -- ======================================
@@ -59,8 +59,8 @@ INSERT INTO measurement_unit (name, name_ar, type, type_ar) VALUES
 ('Ratio', 'معدل', 'Ratio', 'معدل');
 
 INSERT INTO academic_term (name, name_ar, start_date, end_date, status) VALUES
-('Fall 2025', 'خريف ٢٠٢٥', '2025-09-01', '2026-01-31', 'inactive'),
-('Spring 2026', 'ربيع ٢٠٢٦', '2026-02-01', '2026-06-30', 'active');
+('Fall 2025', 'خريف ٢٠٢٥', '2025-09-01', '2026-01-31', 'NA'),
+('Spring 2026', 'ربيع ٢٠٢٦', '2026-02-01', '2026-06-30', 'AC');
 
 -- ======================================
 -- 4. Criteria & Capabilities
@@ -109,7 +109,7 @@ SELECT
     12, 1, mu.id,
     '(@listed_programs / @total_programs) * 100',
     '(@listed_programs / @total_programs) * 100',
-    'active'
+    'AC'
 FROM measurement_unit mu WHERE mu.name = 'Percentage';
 
 -- KPI 2: E-Services Percentage
@@ -125,7 +125,7 @@ SELECT
     12, 1, mu.id,
     '(@electronic_services / @total_services) * 100',
     '(@electronic_services / @total_services) * 100',
-    'active'
+    'AC'
 FROM measurement_unit mu WHERE mu.name = 'Percentage';
 
 -- KPI 3: Research Output per Faculty Member
@@ -141,7 +141,7 @@ SELECT
     12, 1, mu.id,
     '@published_papers / @faculty_count',
     '@published_papers / @faculty_count',
-    'active'
+    'AC'
 FROM measurement_unit mu WHERE mu.name = 'Ratio';
 
 -- ======================================

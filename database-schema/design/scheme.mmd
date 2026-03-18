@@ -167,9 +167,9 @@ erDiagram
     task {
         uuid id PK
         text status
-        text status_ar
         uuid assigned_to FK
         uuid assigned_by FK
+        uuid object_id
         text related_module
         text description
         text description_ar
@@ -177,6 +177,17 @@ erDiagram
         date deadline
         text priority
         enum status
+    }
+
+    task_trace {
+        uuid id PK
+        uuid task_id FK
+        uuid updated_by FK
+        text description
+        text description_ar
+        date updated_at
+        text status
+        text old_status
     }
 
     object_permission {
@@ -231,3 +242,7 @@ erDiagram
     permission ||--|{ object_permission : "granted on"
 
     academic_term ||--o{ observation : "groups data for"
+
+    task_trace }|--|| task : "tracks changes to"
+
+    task_trace }o--|| user : "updated by"
