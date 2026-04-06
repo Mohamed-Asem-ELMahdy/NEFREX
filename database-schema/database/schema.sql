@@ -266,11 +266,9 @@ CREATE TABLE IF NOT EXISTS task_trace (
     id UUID DEFAULT gen_random_uuid(),
     task_id UUID,
     updated_by UUID,
-    description TEXT,
-    description_ar TEXT,
+    content TEXT,
     updated_at TIMESTAMP,
-    status TEXT DEFAULT 'PE',
-    old_status TEXT,
+
     CONSTRAINT pk_task_trace PRIMARY KEY (id),
     CONSTRAINT fk_task_trace_task FOREIGN KEY (task_id)
         REFERENCES task(id),

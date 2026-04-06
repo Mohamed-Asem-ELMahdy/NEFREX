@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'kpis',
     'organization',
     'users',
+    'tasks',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
 ]
@@ -330,3 +331,6 @@ LOGGING = {
         },
     },
 }
+
+# Tasks Settings
+TASKS_PUBLISHER = 'tasks.publishers.in_memory_publisher.publisher'

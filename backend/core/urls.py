@@ -7,6 +7,7 @@ api_v1_patterns = [
     path('kpis/', include('kpis.urls')),
     path('accounts/', include('organization.urls')),
     path('users/', include('users.urls')),
+    path('tasks/', include('tasks.urls')),
 ]
 
 
