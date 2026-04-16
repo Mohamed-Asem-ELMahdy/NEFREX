@@ -6,19 +6,10 @@ from django.db import models
 from django.utils import timezone
 
 from kpis.models.academic_term_model import AcademicTerm
-from kpis.models.kpi_model import KPI
 
 
 class Observation(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-
-    # Many-to-many KPIs, optional
-    kpis = models.ManyToManyField(
-        KPI,
-        related_name='observation',
-        blank=True,
-        db_table='observation_kpis',
-    )
 
     academic_term = models.ForeignKey(
         AcademicTerm,

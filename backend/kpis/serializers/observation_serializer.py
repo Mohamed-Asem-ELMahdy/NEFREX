@@ -2,12 +2,10 @@ from core.enums import ObjectStatus
 from rest_framework import serializers
 
 from kpis.models.academic_term_model import AcademicTerm
-from kpis.models.kpi_model import KPI
 from kpis.models.observation_model import Observation
 
 
 class ObservationOutputSerializer(serializers.ModelSerializer):
-    kpis = serializers.SerializerMethodField()
     academic_term = serializers.SlugRelatedField(read_only=True, slug_field='name')
 
     class Meta:
@@ -18,14 +16,10 @@ class ObservationOutputSerializer(serializers.ModelSerializer):
             'value',
             'description_ar',
             'description',
-            'kpis',
             'academic_term',
             'created_at',
             'status',
         )
-
-    def get_kpis(self, obj):
-        return [kpi.code for kpi in obj.kpis.all()]
 
 
 class ObservationInputSerializer(serializers.Serializer):
@@ -78,12 +72,3 @@ class ObservationInputSerializer(serializers.Serializer):
                 )
 
         return data
-
-
-class ObservationKPIUpdateSerializer(serializers.Serializer):
-    kpi_codes = serializers.SlugRelatedField(
-        slug_field='code',
-        queryset=KPI.objects.all(),
-        many=True,
-        required=True,
-    )

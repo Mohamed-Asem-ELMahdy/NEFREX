@@ -2,7 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from kpis.views.academic_term_view import AcademicTermDetailAPI, AcademicTermListCreateAPI
-from kpis.views.calculation_view import KPICalculationView
+from kpis.views.calculation_view import CalculateKPIValueAPIView as KPICalculationView
 from kpis.views.kpi_views import (
     KPICapabilityAddAPIView,
     KPICapabilityRemoveAPIView,
@@ -13,8 +13,6 @@ from kpis.views.measurement_unit_view import MeasurementUnitViewSet
 from kpis.views.observation_view import (
     ObservationCreateListView,
     ObservationDetailView,
-    ObservationKPIAddView,
-    ObservationKPIRemoveView,
 )
 
 router = DefaultRouter()
@@ -32,13 +30,6 @@ urlpatterns = [
     path('kpis/<str:code>/', KPIDetailAPIView.as_view(), name='kpi-detail'),
     # Observations
     path('observations/', ObservationCreateListView.as_view(), name='observation-list'),
-    # Sub-resource KPI routes must come before <uuid:observation_id>/ to avoid URL conflicts
-    path('observations/<uuid:observation_id>/kpis/add/', ObservationKPIAddView.as_view(), name='observation-kpis-add'),
-    path(
-        'observations/<uuid:observation_id>/kpis/remove/',
-        ObservationKPIRemoveView.as_view(),
-        name='observation-kpis-remove',
-    ),
     path('observations/<uuid:observation_id>/', ObservationDetailView.as_view(), name='observation-detail'),
     # KPI Calculation
     path('kpis/calculate/<str:kpi_code>/', KPICalculationView.as_view(), name='kpi-calculate'),
