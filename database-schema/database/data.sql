@@ -32,8 +32,7 @@ END $$;
 -- Permissions
 INSERT INTO permission (name, name_ar, related_module) VALUES
 ('View KPI', 'عرض المؤشرات', 'KPI'),
-('Enter Data', 'إدخال البيانات', 'OBSERVATION'),
-('Approve Data', 'اعتماد البيانات', 'WORKFLOW');
+('Enter Data', 'إدخال البيانات', 'OBSERVATION');
 
 -- Dean User
 INSERT INTO "user" (user_name, email, password, org_unit, can_write, status)

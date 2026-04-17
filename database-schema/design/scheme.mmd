@@ -115,19 +115,6 @@ erDiagram
         enum status
     }
 
-    workflow {
-        uuid id PK
-        uuid observation_id FK
-        text description
-        text description_ar
-        text state
-        text state_ar
-        uuid approved_by FK
-        date created_at
-        date updated_at
-        enum status
-    }
-
     organization_unit {
         uuid id PK
         text name
@@ -179,12 +166,13 @@ erDiagram
         enum status
     }
 
-    task_trace {
+    trace {
         uuid id PK
-        uuid task_id FK
-        uuid updated_by FK
+        uuid object_id FK
+        text object_type
         text content
-        date updated_at
+        uuid committed_by FK
+        date committed_at
     }
 
     object_permission {
@@ -220,7 +208,6 @@ erDiagram
     kpi }o--|{ organization_unit : "responsible for"
     observation ||--o{ evidence : "supported by"
 
-    observation ||--|{ workflow : "has workflow"
 
     user ||--o{ data_source : "responsible for"
     user ||--o{ observation : "entered"
@@ -228,11 +215,10 @@ erDiagram
 
     user ||--o{ task : "assigned to"
     user ||--o{ task : "assigned by"
+    user }|--|| organization_unit : "belongs to" 
 
     user ||--o{ system_output : "generates"
     user ||--o{ evidence_object : "uploads"
-
-    user ||--o{ workflow : "approves"
 
     evidence ||--|{ evidence_object : "contains"
 
@@ -240,6 +226,4 @@ erDiagram
 
     academic_term ||--o{ observation : "groups data for"
 
-    task_trace }|--|| task : "tracks changes to"
-
-    task_trace }o--|| user : "updated by"
+    trace }o--|| user : "committed by"

@@ -223,25 +223,6 @@ CREATE TABLE IF NOT EXISTS evidence_object (
         REFERENCES "user"(id)
 );
 
-CREATE TABLE IF NOT EXISTS workflow (
-    id UUID DEFAULT gen_random_uuid(),
-    observation_id UUID,
-    description TEXT,
-    description_ar TEXT,
-    state TEXT,
-    state_ar TEXT,
-    updated_at TIMESTAMP,
-    approved_by UUID,
-    created_at TIMESTAMP,
-    status TEXT DEFAULT 'AC',
-
-    CONSTRAINT pk_workflow PRIMARY KEY (id),
-    CONSTRAINT fk_workflow_observation FOREIGN KEY (observation_id)
-        REFERENCES observation(id),
-    CONSTRAINT fk_workflow_approver FOREIGN KEY (approved_by)
-        REFERENCES "user"(id)
-);
-
 CREATE TABLE IF NOT EXISTS task (
     id UUID DEFAULT gen_random_uuid(),
     assigned_to UUID,
@@ -262,17 +243,16 @@ CREATE TABLE IF NOT EXISTS task (
         REFERENCES "user"(id)
 );
 
-CREATE TABLE IF NOT EXISTS task_trace (
+CREATE TABLE IF NOT EXISTS trace (
     id UUID DEFAULT gen_random_uuid(),
-    task_id UUID,
-    updated_by UUID,
+    object_id UUID,
+    object_type TEXT,
     content TEXT,
-    updated_at TIMESTAMP,
+    committed_at TIMESTAMP,
+    committed_by UUID,
 
-    CONSTRAINT pk_task_trace PRIMARY KEY (id),
-    CONSTRAINT fk_task_trace_task FOREIGN KEY (task_id)
-        REFERENCES task(id),
-    CONSTRAINT fk_task_trace_user FOREIGN KEY (updated_by)
+    CONSTRAINT pk_trace PRIMARY KEY (id),
+    CONSTRAINT fk_trace_user FOREIGN KEY (committed_by)
         REFERENCES "user"(id)
 )
 
