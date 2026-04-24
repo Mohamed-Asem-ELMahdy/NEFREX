@@ -1,5 +1,6 @@
+from core.enums import TaskStatus
 from django.core.exceptions import ImproperlyConfigured
-from django.db import transaction
+from django.db.models import Count, Q
 from django.urls import reverse
 from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework.response import Response
@@ -50,10 +51,28 @@ class TasksView(TaskFilterMixin, APIView):
     )
     def get(self, request):
         filter_dto = self.get_filter_dto(request)
-        tasks_list = get_tasks_list(filter=filter_dto)
+        tasks_qs = get_tasks_list(filter=filter_dto)
+
+        status_counts = tasks_qs.aggregate(
+            **{status.label.lower(): Count('id', filter=Q(status=status.value)) for status in TaskStatus}
+        )
+
+        if filter_dto.include_traces:
+            from tracing.selectors.trace import prefetch_traces_for_objects
+
+            tasks_iterable = prefetch_traces_for_objects(tasks_qs, object_type_name='task')
+        else:
+            tasks_iterable = tasks_qs
+
         serializer_class = self.get_serializer_class('get')
-        serializer = serializer_class(tasks_list, context={'include_traces': filter_dto.include_traces}, many=True)
-        return Response(serializer.data)
+        serializer = serializer_class(tasks_iterable, context={'include_traces': filter_dto.include_traces}, many=True)
+
+        return Response(
+            {
+                'results': serializer.data,
+                'status_counts': status_counts,
+            }
+        )
 
     @extend_schema(
         tags=['Tasks'],
@@ -67,7 +86,6 @@ class TasksView(TaskFilterMixin, APIView):
             400: OpenApiResponse(description='Invalid data provided'),
         },
     )
-    @transaction.atomic
     def post(self, request):
         if not request.data:
             return Response({'error': 'No data provided'}, status=400)
@@ -117,7 +135,7 @@ class TaskDetailView(TaskFilterMixin, APIView):
 
         serializer = self.get_serializer_class('get')(task, context={'include_traces': filter_dto.include_traces})
 
-        return Response(serializer.data, status=200)
+        return Response({'data': serializer.data}, status=200)
 
     @extend_schema(
         tags=['Tasks'],
@@ -130,14 +148,13 @@ class TaskDetailView(TaskFilterMixin, APIView):
             404: OpenApiResponse(description='Task not found'),
         },
     )
-    @transaction.atomic
     def patch(self, request, pk):
         serializer = self.get_serializer_class('patch')(data=request.data, partial=True)
 
         if not serializer.is_valid():
             return Response({'error': 'Invalid data', 'details': serializer.errors}, status=400)
         try:
-            updated_task = update_task(task_id=pk, data=serializer.validated_data)
+            updated_task, is_updated = update_task(task_id=pk, data=serializer.validated_data)
         except Task.DoesNotExist:
             return Response({'error': f'Task with id {pk} does not exist'}, status=404)
 
@@ -153,7 +170,6 @@ class TaskDetailView(TaskFilterMixin, APIView):
             404: OpenApiResponse(description='Task not found'),
         },
     )
-    @transaction.atomic
     def delete(self, request, pk):
         try:
             delete_task(task_id=pk)

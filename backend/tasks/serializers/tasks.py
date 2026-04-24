@@ -1,11 +1,21 @@
+from criteria.models import Capability, Criterion
 from django.contrib.auth import get_user_model
+from kpis.models import KPI, AcademicTerm, MeasurementUnit, Observation
 from rest_framework import serializers
+from tracing.serializers import TraceSerializer
 
-from tasks.models.tasks import Task
-
-from .task_trace import TaskTraceSerializer
+from tasks.models.tasks import ModulesChoices, Task
 
 User = get_user_model()
+
+MODULE_MODEL_MAP = {
+    ModulesChoices.CRITERIA: Criterion,
+    ModulesChoices.CAPABILITY: Capability,
+    ModulesChoices.KPI: KPI,
+    ModulesChoices.OBSERVATION: Observation,
+    ModulesChoices.ACADEMIC_TERM: AcademicTerm,
+    ModulesChoices.MEASUREMENT: MeasurementUnit,
+}
 
 
 class TaskCreateSerializer(serializers.ModelSerializer):
@@ -39,14 +49,16 @@ class TaskCreateSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {'related_module': 'This field is required when object_id is provided.'}
                 )
-            model_class = self.get_model_class(related_module)
+            model_class = MODULE_MODEL_MAP.get(related_module)
+            if not model_class:
+                raise serializers.ValidationError({'related_module': f'Unknown module: {related_module}'})
             if not model_class.objects.filter(id=object_id).exists():
-                raise serializers.ValidationError(f'No model with id {object_id} found.')
+                raise serializers.ValidationError({'object_id': f'No object with id {object_id} found.'})
         return task
 
 
 class TaskDetailSerializer(serializers.ModelSerializer):
-    traces = TaskTraceSerializer(many=True, read_only=True)
+    traces = TraceSerializer(many=True, read_only=True)
 
     class Meta:
         model = Task

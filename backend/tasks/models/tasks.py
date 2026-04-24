@@ -3,6 +3,7 @@ import uuid
 from core.enums import PriorityStatus, TaskStatus
 from core.settings import AUTH_USER_MODEL
 from django.db import models
+from django.utils import timezone
 
 
 class ModulesChoices(models.TextChoices):
@@ -10,7 +11,7 @@ class ModulesChoices(models.TextChoices):
     CAPABILITY = 'capability', 'Capability'
     KPI = 'kpi', 'KPI'
     OBSERVATION = 'observation', 'Observation'
-    ACADEMIC_TEAM = 'academic_team', 'Academic Team'
+    ACADEMIC_TERM = 'academic_term', 'Academic Term'
     MEASUREMENT = 'measurement_unit', 'Measurement Unit'
 
 
@@ -38,6 +39,17 @@ class Task(models.Model):
         return f'Task: assigned to {str(self.assigned_to)} by {str(self.assigned_by)}'
 
     def save(self, *args, **kwargs):
-        if self.deadline and self.deadline < self.assigned_at:
+        ref_time = self.assigned_at or timezone.now()
+        if self.deadline and self.deadline < ref_time:
             raise ValueError('Deadline cannot be earlier than assigned_at')
         super().save(*args, **kwargs)
+
+    # We are using this property to be able to access traces using dot notation
+    # task.traces.all()
+    @property
+    def traces(self):
+        if hasattr(self, '_prefetched_traces'):
+            return self._prefetched_traces
+        from tracing.selectors.trace import get_all_for_object
+
+        return get_all_for_object(object_type=self.__class__.__name__, object_id=self.id)

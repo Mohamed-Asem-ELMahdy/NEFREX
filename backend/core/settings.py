@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'organization',
     'users',
     'tasks',
+    'tracing',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
 ]
@@ -334,3 +335,6 @@ LOGGING = {
 
 # Tasks Settings
 TASKS_PUBLISHER = 'tasks.publishers.in_memory_publisher.publisher'
+
+
+TRACE_REPOSITORY = 'tracing.repositories.database.DBTraceRepository'
