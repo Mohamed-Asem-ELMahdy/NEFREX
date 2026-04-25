@@ -38,9 +38,9 @@ class AcademicTermCreateSerializer(serializers.Serializer):
     start_date = serializers.DateField(required=True, allow_null=False)
     end_date = serializers.DateField(required=True, allow_null=False)
 
-    def validate(self, data):
-        start_date = data.get('start_date')
-        end_date = data.get('end_date')
+    def validate(self, attrs):
+        start_date = attrs.get('start_date')
+        end_date = attrs.get('end_date')
 
         if start_date >= end_date:
             raise serializers.ValidationError('start_date must be before end_date.')
@@ -48,10 +48,10 @@ class AcademicTermCreateSerializer(serializers.Serializer):
         if get_academic_term_by_date(start_date, end_date):
             raise serializers.ValidationError('An Academic Term with this date range already exists.')
 
-        data['name_ar'] = data['name_ar'].strip()
-        data['name'] = data['name'].strip().lower()
+        attrs['name_ar'] = attrs['name_ar'].strip()
+        attrs['name'] = attrs['name'].strip().lower()
 
-        return data
+        return attrs
 
 
 class AcademicTermUpdateSerializer(serializers.Serializer):
@@ -79,18 +79,18 @@ class AcademicTermUpdateSerializer(serializers.Serializer):
     end_date = serializers.DateField(required=False)
     status = serializers.CharField(max_length=10, default=ObjectStatus.ACTIVE)
 
-    def validate(self, data):
+    def validate(self, attrs):
         instance = getattr(self, 'instance', None)
 
-        start_date = data.get('start_date', instance.start_date if instance else None)
-        end_date = data.get('end_date', instance.end_date if instance else None)
+        start_date = attrs.get('start_date', instance.start_date if instance else None)
+        end_date = attrs.get('end_date', instance.end_date if instance else None)
 
         if start_date and end_date and start_date >= end_date:
             raise serializers.ValidationError('start_date must be before end_date.')
 
-        if 'name_ar' in data and isinstance('name_ar', str):
-            data['name_ar'] = data['name_ar'].strip()
-        if 'name' in data and isinstance('name', str):
-            data['name'] = data['name'].strip().lower()
+        if 'name_ar' in attrs and isinstance('name_ar', str):
+            attrs['name_ar'] = attrs['name_ar'].strip()
+        if 'name' in attrs and isinstance('name', str):
+            attrs['name'] = attrs['name'].strip().lower()
 
-        return data
+        return attrs

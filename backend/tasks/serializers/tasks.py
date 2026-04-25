@@ -41,9 +41,9 @@ class TaskCreateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(f'No user with id {assigned_by.pk} found.')
         return assigned_by
 
-    def validate(self, task):
-        related_module = task.get('related_module', None)
-        object_id = task.get('object_id', None)
+    def validate(self, attrs):
+        related_module = attrs.get('related_module', None)
+        object_id = attrs.get('object_id', None)
         if object_id:
             if not related_module:
                 raise serializers.ValidationError(
@@ -54,7 +54,7 @@ class TaskCreateSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError({'related_module': f'Unknown module: {related_module}'})
             if not model_class.objects.filter(id=object_id).exists():
                 raise serializers.ValidationError({'object_id': f'No object with id {object_id} found.'})
-        return task
+        return attrs
 
 
 class TaskDetailSerializer(serializers.ModelSerializer):

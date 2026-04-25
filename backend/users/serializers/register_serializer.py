@@ -28,11 +28,11 @@ class UserRegisterSerializer(serializers.Serializer):
 
     status = serializers.CharField(default='pending')
 
-    def validate(self, data):
+    def validate(self, attrs):
 
-        data['username'] = data['username'].lower()
-        data['email'] = data['email'].lower()
+        attrs['username'] = attrs['username'].lower()
+        attrs['email'] = attrs['email'].lower()
 
-        if data['password'] != data['password2']:
+        if attrs['password'] != attrs['password2']:
             raise serializers.ValidationError('Passwords are different.')
-        return data
+        return attrs

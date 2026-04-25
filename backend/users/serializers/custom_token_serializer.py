@@ -2,10 +2,11 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 
 class CustomTokenSerializer(TokenObtainPairSerializer):
-    def validate(self, data):
-        data['email'] = data['email'].lower()
-        return super().validate(data)
+    def validate(self, attrs):
+        attrs['email'] = attrs['email'].lower()
+        return super().validate(attrs)
 
+    @classmethod
     def get_token(cls, user):
 
         token = super().get_token(user)

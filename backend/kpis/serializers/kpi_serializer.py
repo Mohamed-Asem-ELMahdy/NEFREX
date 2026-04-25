@@ -101,11 +101,11 @@ class KPIInputSerializer(serializers.Serializer):
     def validate_formula(self, value):
         return value.strip().lower() if value else value
 
-    def validate(self, data):
+    def validate(self, attrs):
         instance = self.instance
 
-        name_ar = data.get('name_ar', getattr(instance, 'name_ar', None))
-        name = data.get('name', getattr(instance, 'name', None))
+        name_ar = attrs.get('name_ar', getattr(instance, 'name_ar', None))
+        name = attrs.get('name', getattr(instance, 'name', None))
 
         if name_ar:
             qs = KPI.objects.filter(name_ar=name_ar)
@@ -121,7 +121,7 @@ class KPIInputSerializer(serializers.Serializer):
             if qs.exists():
                 raise serializers.ValidationError({'name': 'KPI English name must be unique.'})
 
-        return data
+        return attrs
 
 
 class KPICapabilityUpdateSerializer(serializers.Serializer):

@@ -46,10 +46,10 @@ class ObservationInputSerializer(serializers.Serializer):
             )
         return term
 
-    def validate(self, data: dict) -> dict:
+    def validate(self, attrs: dict) -> dict:
 
-        variable = data.get('variable')
-        academic_term = data.get('academic_term')
+        variable = attrs.get('variable')
+        academic_term = attrs.get('academic_term')
         instance = self.context.get('instance')
 
         # Rule – unique (variable, academic_term)
@@ -71,4 +71,4 @@ class ObservationInputSerializer(serializers.Serializer):
                     }
                 )
 
-        return data
+        return attrs

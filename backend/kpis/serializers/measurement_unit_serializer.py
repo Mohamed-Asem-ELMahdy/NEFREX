@@ -29,13 +29,13 @@ class MeasurementUnitSerializer(serializers.ModelSerializer):
     def validate_type(self, value):
         return value.strip().lower()
 
-    def validate(self, data):
+    def validate(self, attrs):
         instance = self.instance
 
-        name_ar = data.get('name_ar', getattr(instance, 'name_ar', None))
-        type_ar = data.get('type_ar', getattr(instance, 'type_ar', None))
-        name = data.get('name', getattr(instance, 'name', None))
-        type = data.get('type', getattr(instance, 'type', None))
+        name_ar = attrs.get('name_ar', getattr(instance, 'name_ar', None))
+        type_ar = attrs.get('type_ar', getattr(instance, 'type_ar', None))
+        name = attrs.get('name', getattr(instance, 'name', None))
+        type = attrs.get('type', getattr(instance, 'type', None))
 
         arabic_qs = MeasurementUnit.objects.filter(
             name_ar=name_ar,
@@ -63,7 +63,7 @@ class MeasurementUnitSerializer(serializers.ModelSerializer):
                 }
             )
 
-        return data
+        return attrs
 
     def get_full_name(self, obj):
         return f'{obj.name}-{obj.type}'

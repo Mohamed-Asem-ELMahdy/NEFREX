@@ -17,15 +17,16 @@ class TaskFilterMixin:
     def get_filter_dto(self, request) -> TaskFilterDTO:
         filter_serializer = TaskQueryFilterSerializer(data=request.query_params)
         filter_serializer.is_valid(raise_exception=True)
-        return TaskFilterDTO(**filter_serializer.validated_data)
+        validated_data = filter_serializer.validated_data
+        assert isinstance(validated_data, dict)
+        return TaskFilterDTO(**validated_data)
 
 
 class TasksView(TaskFilterMixin, APIView):
-    allowed_methods = ['GET', 'POST']
-
     """
     View for handling tasks-related operations.
     """
+
     serializer_classes = {
         'get': TaskDetailSerializer,
         'post': TaskCreateSerializer,
@@ -103,8 +104,6 @@ class TasksView(TaskFilterMixin, APIView):
 
 
 class TaskDetailView(TaskFilterMixin, APIView):
-    allowed_methods = ['GET', 'PATCH', 'DELETE']
-
     serializer_classes = {
         'get': TaskDetailSerializer,
         'patch': TaskDetailSerializer,

@@ -74,10 +74,10 @@ class CapabilityInputSerializer(serializers.Serializer):
     maturity_level = serializers.CharField(allow_blank=True, required=False, default='low')
     status = serializers.CharField(max_length=10, default=ObjectStatus.ACTIVE)
 
-    def validate(self, data):
-        if 'name' in data and isinstance(data['name'], str):
-            data['name'] = data['name'].strip().lower()
-        if 'name_ar' in data and isinstance(data['name_ar'], str):
-            data['name_ar'] = data['name_ar'].strip()
+    def validate(self, attrs):
+        if 'name' in attrs and isinstance(attrs['name'], str):
+            attrs['name'] = attrs['name'].strip().lower()
+        if 'name_ar' in attrs and isinstance(attrs['name_ar'], str):
+            attrs['name_ar'] = attrs['name_ar'].strip()
 
-        return data
+        return attrs
