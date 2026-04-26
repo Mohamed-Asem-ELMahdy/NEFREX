@@ -21,6 +21,7 @@ class AcademicTermCreateSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=AcademicTerm.objects.all(),
+                lookup='iexact',
                 message='An Academic Term with this Arabic name already exists.',
             )
         ],
@@ -31,6 +32,7 @@ class AcademicTermCreateSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=AcademicTerm.objects.all(),
+                lookup='iexact',
                 message='An Academic Term with this English name already exists.',
             )
         ],
@@ -61,6 +63,7 @@ class AcademicTermUpdateSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=AcademicTerm.objects.all(),
+                lookup='iexact',
                 message='An Academic Term with this Arabic name already exists.',
             )
         ],
@@ -71,6 +74,7 @@ class AcademicTermUpdateSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=AcademicTerm.objects.all(),
+                lookup='iexact',
                 message='An Academic Term with this English name already exists.',
             )
         ],
@@ -88,9 +92,9 @@ class AcademicTermUpdateSerializer(serializers.Serializer):
         if start_date and end_date and start_date >= end_date:
             raise serializers.ValidationError('start_date must be before end_date.')
 
-        if 'name_ar' in attrs and isinstance('name_ar', str):
+        if 'name_ar' in attrs and isinstance(attrs['name_ar'], str):
             attrs['name_ar'] = attrs['name_ar'].strip()
-        if 'name' in attrs and isinstance('name', str):
+        if 'name' in attrs and isinstance(attrs['name'], str):
             attrs['name'] = attrs['name'].strip().lower()
 
         return attrs

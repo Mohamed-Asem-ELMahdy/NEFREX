@@ -12,7 +12,9 @@ class OrganizationUnitInputSerializer(serializers.Serializer):
         required=True,
         validators=[
             UniqueValidator(
-                queryset=OrganizationUnitModel.objects.all(), message='Organization unit Arabic name already exists'
+                queryset=OrganizationUnitModel.objects.all(),
+                lookup='iexact',
+                message='Organization unit Arabic name already exists',
             )
         ],
     )
@@ -22,7 +24,9 @@ class OrganizationUnitInputSerializer(serializers.Serializer):
         required=True,
         validators=[
             UniqueValidator(
-                queryset=OrganizationUnitModel.objects.all(), message='Organization unit English name already exists'
+                queryset=OrganizationUnitModel.objects.all(),
+                lookup='iexact',
+                message='Organization unit English name already exists',
             )
         ],
     )
@@ -57,7 +61,9 @@ class OrganizationUnitUpdateSerializer(serializers.Serializer):
         required=False,
         validators=[
             UniqueValidator(
-                queryset=OrganizationUnitModel.objects.all(), message='Organization unit Arabic name already exists'
+                queryset=OrganizationUnitModel.objects.all(),
+                lookup='iexact',
+                message='Organization unit Arabic name already exists',
             )
         ],
     )
@@ -67,7 +73,9 @@ class OrganizationUnitUpdateSerializer(serializers.Serializer):
         required=False,
         validators=[
             UniqueValidator(
-                queryset=OrganizationUnitModel.objects.all(), message='Organization unit English name already exists'
+                queryset=OrganizationUnitModel.objects.all(),
+                lookup='iexact',
+                message='Organization unit English name already exists',
             )
         ],
     )

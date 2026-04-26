@@ -61,7 +61,7 @@ class KPIInputSerializer(serializers.Serializer):
     name_ar = serializers.CharField(required=True, allow_blank=False, max_length=100)
     name = serializers.CharField(required=True, allow_blank=False, max_length=100)
     code = serializers.CharField(
-        validators=[UniqueValidator(queryset=KPI.objects.all(), message='KPI code must be unique.')],
+        validators=[UniqueValidator(queryset=KPI.objects.all(), lookup='iexact', message='KPI code must be unique.')],
         required=False,
         allow_blank=True,
         max_length=20,

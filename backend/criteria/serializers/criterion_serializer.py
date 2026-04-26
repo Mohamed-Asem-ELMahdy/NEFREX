@@ -11,7 +11,9 @@ class CriterionInputSerializer(serializers.Serializer):
     code = serializers.CharField(
         max_length=100,
         required=False,
-        validators=[UniqueValidator(queryset=criterion_list(), message='Criterion code must be unique.')],
+        validators=[
+            UniqueValidator(queryset=criterion_list(), lookup='iexact', message='Criterion code must be unique.')
+        ],
     )
 
     name_ar = serializers.CharField(
@@ -19,6 +21,7 @@ class CriterionInputSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=criterion_list(),
+                lookup='iexact',
                 message='A criterion with this Arabic name already exists.',
             )
         ],
@@ -28,6 +31,7 @@ class CriterionInputSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=criterion_list(),
+                lookup='iexact',
                 message='A criterion with this English name already exists.',
             )
         ],

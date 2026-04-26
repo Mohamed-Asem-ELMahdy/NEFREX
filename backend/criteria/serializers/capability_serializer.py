@@ -37,6 +37,7 @@ class CapabilityInputSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=Capability.objects.all(),
+                lookup='iexact',
                 message='Capability code must be unique.',
             )
         ],
@@ -46,6 +47,7 @@ class CapabilityInputSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=Capability.objects.all(),
+                lookup='iexact',
                 message='A capability with this Arabic name already exists.',
             )
         ],
@@ -55,6 +57,7 @@ class CapabilityInputSerializer(serializers.Serializer):
         validators=[
             UniqueValidator(
                 queryset=Capability.objects.all(),
+                lookup='iexact',
                 message='A capability with this English name already exists.',
             )
         ],

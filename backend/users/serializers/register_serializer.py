@@ -5,18 +5,22 @@ from users.models import CustomUser
 
 
 class UserRegisterSerializer(serializers.Serializer):
-    email = serializers.EmailField(
-        required=True,
-        validators=[
-            UniqueValidator(queryset=CustomUser.objects.all(), message='A user with this email already exists.')
-        ],
-    )
-
     username = serializers.CharField(
         max_length=50,
         required=True,
         validators=[
-            UniqueValidator(queryset=CustomUser.objects.all(), message='A user with this username already exists.')
+            UniqueValidator(
+                queryset=CustomUser.objects.all(), lookup='iexact', message='A user with this username already exists.'
+            )
+        ],
+    )
+
+    email = serializers.EmailField(
+        required=True,
+        validators=[
+            UniqueValidator(
+                queryset=CustomUser.objects.all(), lookup='iexact', message='A user with this email already exists.'
+            )
         ],
     )
 
