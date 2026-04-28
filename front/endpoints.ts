@@ -31,4 +31,10 @@ export const END_POINTS = {
         ACTIVATE: "api/v1/kpis/academic-terms/{id}/activate",
         DEACTIVATE: "api/v1/kpis/academic-terms/{id}/deactivate",
     },
+    AUTH: {
+        REGISTER: "api/v1/users/register/",
+        LOGIN: "api/v1/users/login/",
+        LOGOUT: "api/v1/users/logout/",
+        REFRESH: "api/v1/users/refresh/",
+    },
 };

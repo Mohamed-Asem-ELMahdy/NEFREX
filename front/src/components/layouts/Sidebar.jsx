@@ -19,6 +19,8 @@ import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import logo from "/Nefrex_Logo.png";
 import icon from "/icon.svg";
+import { useLogout } from "@/hooks/useAuth";
+import { useLogoutCommand } from "@/commands/authCommands";
 
 function cn(...inputs) {
     return twMerge(clsx(inputs));
@@ -67,6 +69,8 @@ const SidebarItem = ({ item, collapsed, onClick, isDanger }) => {
 export default function Sidebar({ className }) {
     const { collapsed, isMobile, showMobileSidebar, setShowMobileSidebar } = useLayout();
     const { t: _ } = useTranslation();
+    const logoutMutation = useLogout();
+    const { execute: handleLogout } = useLogoutCommand(logoutMutation);
     const isRtl = document.documentElement.dir === "rtl";
 
     const SIDEBAR_SECTIONS = [
@@ -151,7 +155,7 @@ export default function Sidebar({ className }) {
                                 : "opacity-100 translate-x-0 scale-100"
                         }`}
                     >
-                        <img src={logo} className="lg:w-40 xl:w-56 2xl:w-72" alt="Logo" />
+                        <img src={logo} className="lg:w-20 xl:w-35 2xl:w-46" alt="Logo" />
                     </div>
                     <div
                         className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ease-out ${
@@ -164,7 +168,7 @@ export default function Sidebar({ className }) {
                     </div>
                 </div>
 
-                <div className="flex-1 overflow-y-auto overflow-x-hidden py-1 px-3">
+                <div className="flex-1 overflow-y-auto overflow-x-hidden py-0.5 px-3">
                     {SIDEBAR_SECTIONS.map((section, idx) => (
                         <div key={idx} className="mb-1">
                             {/* 1. The Section Header Wrapper (Fixed Height to keep icons in place) */}
@@ -217,11 +221,12 @@ export default function Sidebar({ className }) {
                         />
 
                         <SidebarItem
-                            item={{ icon: LogOut, label: _("logout"), path: "/logout" }}
+                            item={{ icon: LogOut, label: _("logout"), path: "#", id: "logout" }}
                             collapsed={collapsed}
                             isDanger={true}
-                            onClick={() => {
-                                console.log("Logout Clicked");
+                            onClick={(e) => {
+                                e.preventDefault();
+                                handleLogout();
                             }}
                         />
                     </div>

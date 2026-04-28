@@ -13,11 +13,13 @@ import {
     User,
 } from "lucide-react";
 import { useLayout } from "../../context/LayoutContext";
-import { useAuth } from "../../context/AuthContext"; // 1. Import Auth Hook
+import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "../domain/LanguageSwitcher";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { useLogout } from "@/hooks/useAuth";
+import { useLogoutCommand } from "@/commands/authCommands";
 
 function cn(...inputs) {
     return twMerge(clsx(inputs));
@@ -27,7 +29,9 @@ export default function Header({ className }) {
     const navigate = useNavigate();
     const { collapsed, setCollapsed, setShowMobileSidebar } = useLayout();
     const { t: _, i18n } = useTranslation();
-    const { user, logout } = useAuth(); // 2. Get user data
+    const { user } = useAuth();
+    const logoutMutation = useLogout();
+    const { execute: handleLogout } = useLogoutCommand(logoutMutation);
 
     return (
         <header
@@ -77,7 +81,7 @@ export default function Header({ className }) {
                             {user.avatar ? (
                                 <img
                                     src={user.avatar}
-                                    alt={user.name}
+                                    alt={user.username}
                                     className="h-full w-full object-cover"
                                 />
                             ) : (
@@ -90,10 +94,10 @@ export default function Header({ className }) {
                         <div className="hidden md:flex flex-col items-end">
                             {/* 4. Display Dynamic Name */}
                             <span className="text-sm font-bold text-brand-text-muted group-hover:text-brand-text-main">
-                                {user.name}
+                                {user.username}
                             </span>
                             {/* 5. Display Dynamic Role */}
-                            <span className="text-[10px] text-slate-400">{user.role}</span>
+                            <span className="text-[10px] text-slate-400">admin</span>
                         </div>
                         <ChevronDown
                             size={14}
@@ -127,7 +131,7 @@ export default function Header({ className }) {
                     </button>
                     <div className="h-8 w-px bg-slate-200 mx-1 hidden sm:block"></div>
                     <button
-                        onClick={logout} // 3. Wire up Logout
+                        onClick={handleLogout} // 3. Wire up Logout
                         className="p-2 text-slate-500 hover:text-brand-text-main hover:bg-slate-100 rounded-full relative cursor-pointer"
                         title={_("logout")}
                     >

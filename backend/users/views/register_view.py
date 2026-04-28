@@ -15,7 +15,7 @@ class RegisterAPI(APIView):
         responses={201: 'User created successfully'},
     )
     def post(self, request):
-
+        # TODO: add registration failure handling and inform frontend team with the update
         serializer = UserRegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
