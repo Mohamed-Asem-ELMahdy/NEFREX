@@ -1,21 +1,9 @@
 import { Measurement, MeasurementResponse } from "@/types/Measurement";
-import { MeasurementMock } from "@/services/mock/measurementMock";
 import { MeasurementApiClient } from "@/services/api/measurementApi";
-import { IMeasurementService } from "./interfaces/IMeasurementService";
 import { SelectOption } from "@/types/common";
 import { Status } from "@/types/enums";
 
-const USE_API_ENV = import.meta.env.VITE_USE_API;
-const FROM_SERVER = USE_API_ENV === "true";
-
-const getMeasurementService = (): IMeasurementService => {
-    if (FROM_SERVER) {
-        return new MeasurementApiClient();
-    } else {
-        return new MeasurementMock();
-    }
-};
-const measurementService = getMeasurementService();
+const measurementService = new MeasurementApiClient();
 
 export const getMeasurements = async (): Promise<MeasurementResponse[]> => {
     return await measurementService.getAll();

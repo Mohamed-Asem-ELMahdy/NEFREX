@@ -1,19 +1,8 @@
-import { IKPIService } from "./interfaces/IKPIService";
 import { KPIApiClient } from "@/services/api/kpiApi";
-import { KPIMock } from "@/services/mock/kpiMock";
 import { Status } from "@/types/enums";
 import { KPIResponse, KPIRequest, KPIValueResponse } from "@/types/KPI";
-const USE_API_ENV = import.meta.env.VITE_USE_API;
-const FROM_SERVER = USE_API_ENV;
 
-const getKPIService = (): IKPIService => {
-    if (FROM_SERVER == "true") {
-        return new KPIApiClient();
-    } else {
-        return new KPIMock();
-    }
-};
-const kpiService = getKPIService();
+const kpiService = new KPIApiClient();
 
 export const getKPIs = async (): Promise<KPIResponse[]> => {
     return await kpiService.getAll();
