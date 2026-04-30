@@ -34,6 +34,7 @@ export type KPIRequest = Partial<KPI> & {
 };
 
 export type KPIValueResponse = {
+    academic_term_id: string;
+    academic_term: string;
     value: number;
-    period: string;
 };

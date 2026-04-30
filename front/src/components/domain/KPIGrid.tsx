@@ -37,6 +37,7 @@ export default function KPIGrid({ data, loading, error, commands }: KPIGridProps
             </div>
         );
     }
+    // TODO do bulk calculate for kpis instead of calculating each one individually
     return (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(275px,1fr))] gap-6">
             {data.map((kpi) => (

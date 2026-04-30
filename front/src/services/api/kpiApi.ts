@@ -2,8 +2,6 @@ import { KPIResponse, KPIRequest, KPIValueResponse } from "@/types/KPI";
 import { IKPIService } from "../interfaces/IKPIService";
 import { fetchClient } from "@/utils/fetchClient";
 import { END_POINTS } from "@/../endpoints";
-import { AcademicTerm } from "@/types/AcademicTerm";
-import { Status } from "@/types/enums";
 
 const API_ENDPOINT = END_POINTS.KPIS;
 
@@ -38,33 +36,6 @@ export class KPIApiClient implements IKPIService {
     }
 
     async getKpiValue(code: string): Promise<KPIValueResponse[]> {
-        // FIXME: Temporary workaround. Refactor to use the proper endpoint when available.
-
-        const getAllAcademicTerms = () => {
-            return this.client(END_POINTS.ACADEMIC_TERMS.GET_ALL);
-        };
-        const academicTerms = await getAllAcademicTerms();
-        const academicTerm = academicTerms.filter(
-            (term: AcademicTerm) => term.status === Status.ACTIVE
-        );
-        // sort them to by start date to get the newest kpi value
-        academicTerm.sort((a: AcademicTerm, b: AcademicTerm) => {
-            return new Date(a.start_date).getTime() - new Date(b.start_date).getTime();
-        });
-        const values: KPIValueResponse[] = [];
-        for (const term of academicTerm) {
-            try {
-                const kpiValue = await this.client(
-                    API_ENDPOINT.CALCULATE.replace("{code}", code) + `?academic-term-id=${term.id}`,
-                    {
-                        method: "GET",
-                    }
-                );
-                values.push(kpiValue);
-            } catch (error) {
-                console.error(error);
-            }
-        }
-        return values;
+        return await this.client(API_ENDPOINT.CALCULATE.replace("{code}", code));
     }
 }

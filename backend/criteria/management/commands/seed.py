@@ -68,7 +68,7 @@ class Command(BaseCommand):
                 target['kpi_id'] = kpi_id
                 targets.append(Target(**target))
         Target.objects.bulk_create(targets, ignore_conflicts=True)
-        self.link_kpi_observation()
+        # self.link_kpi_observation()
 
     def insert_capability(self, **kwargs):
         data = kwargs['data']
@@ -95,7 +95,7 @@ class Command(BaseCommand):
                 objects_observation.append(observation)
         Observation.objects.bulk_create(objects_observation, ignore_conflicts=True)
         # this will be removed once we remove the observation_kpi join table
-        self.link_kpi_observation()
+        # self.link_kpi_observation()
 
     def link_kpi_observation(self):
         observation_kpi = list(KPI.objects.all())
