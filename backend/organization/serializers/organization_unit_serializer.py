@@ -2,6 +2,7 @@ from kpis.models.kpi_model import KPI
 from kpis.selectors.kpi_selectors import kpi_list
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
+from users.models.custom_user_model import CustomUser
 
 from organization.models.organization_unit_model import OrganizationUnitModel
 
@@ -40,8 +41,15 @@ class KPIShortSerializer(serializers.ModelSerializer):
         fields = ['code', 'name_ar', 'name']
 
 
+class UserShortSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ['id', 'username', 'email', 'is_staff']
+
+
 class OrganizationUnitOutputSerializer(serializers.ModelSerializer):
     kpis = KPIShortSerializer(many=True, read_only=True)
+    users = UserShortSerializer(many=True, read_only=True)
 
     class Meta:
         model = OrganizationUnitModel
@@ -50,6 +58,7 @@ class OrganizationUnitOutputSerializer(serializers.ModelSerializer):
             'name_ar',
             'name',
             'kpis',
+            'users',
             'created_at',
             'updated_at',
         )
