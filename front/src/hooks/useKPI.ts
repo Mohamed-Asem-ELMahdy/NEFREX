@@ -24,10 +24,11 @@ export const useKPIs = () => {
     };
 };
 
-export const useKPIValue = (code: string) => {
+export const useKPIValue = (code: string, enabled: boolean = true) => {
     const { data, isLoading, isError, error } = useQuery({
         queryKey: ["kpi-value", code],
         queryFn: () => calcKPI(code),
+        enabled: enabled,
     });
     return {
         kpiValue: data,

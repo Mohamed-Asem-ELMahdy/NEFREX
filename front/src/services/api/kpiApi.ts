@@ -18,19 +18,19 @@ export class KPIApiClient implements IKPIService {
         return await this.client(API_ENDPOINT.GET_BY_ID.replace("{id}", id));
     }
     async create(data: Partial<KPIRequest>): Promise<KPIResponse> {
-        return await this.client(API_ENDPOINT.CREATE + "/", {
+        return await this.client(API_ENDPOINT.CREATE, {
             method: "POST",
             body: JSON.stringify(data),
         });
     }
     async update(code: string, data: Partial<KPIRequest>): Promise<KPIResponse> {
-        return await this.client(API_ENDPOINT.UPDATE.replace("{code}", code) + "/", {
+        return await this.client(API_ENDPOINT.UPDATE.replace("{code}", code), {
             method: "PATCH",
             body: JSON.stringify(data),
         });
     }
     async delete(code: string): Promise<void> {
-        return await this.client(API_ENDPOINT.DELETE.replace("{code}", code) + "/", {
+        return await this.client(API_ENDPOINT.DELETE.replace("{code}", code), {
             method: "DELETE",
         });
     }

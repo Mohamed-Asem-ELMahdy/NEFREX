@@ -1,274 +1,274 @@
 [
-    {
-        "code": "KPI-002",
-        "name": "Student Attendance Rate",
-        "name_ar": "معدل حضور الطلاب",
-        "description": "Percentage of students attending classes regularly across the semester.",
-        "description_ar": "نسبة الطلاب الذين يحضرون الفصول الدراسية بانتظام على مدار الفصل الدراسي.",
-        "frequency": "weekly",
-        "preferred_trend": "True",
-        "formula": "NUMBER_OF_ATTENDING_STUDENTS / TOTAL_NUMBER_OF_STUDENTS",
-        "measurement_unit_name": "Percentage",
-        "status": "AC",
-        "target": {
-            "target_value": 90,
-            "tolerance_low": 5,
-            "tolerance_high": 5
-        }
-    },
-    {
-        "code": "KPI-003",
-        "name": "Student Dropout Rate",
-        "name_ar": "معدل تسرب الطلاب",
-        "description": "The percentage of students who leave the academic program before graduating.",
-        "description_ar": "نسبة الطلاب الذين يتركون البرنامج الأكاديمي قبل التخرج.",
-        "frequency": "daily",
-        "preferred_trend": "False",
-        "formula": "NUMBER_OF_DROPPED_OUT_STUDENTS / TOTAL_NUMBER_OF_STUDENTS",
-        "measurement_unit_name": "Percentage",
-        "status": "AC",
-        "target": {
-            "target_value": 5,
-            "tolerance_low": 2,
-            "tolerance_high": 2
-        }
-    },
-    {
-        "code": "KPI-004",
-        "name": "Average Graduation Time",
-        "name_ar": "متوسط وقت التخرج",
-        "description": "The average number of years it takes for a student to complete their degree.",
-        "description_ar": "متوسط عدد السنوات التي يستغرقها الطالب لإكمال درجته العلمية.",
-        "frequency": "monthly",
-        "preferred_trend": "False",
-        "formula": "TOTAL_YEARS_SPENT_BY_GRADUATES / NUMBER_OF_GRADUATES",
-        "measurement_unit_name": "Years",
-        "status": "AC",
-        "target": {
-            "target_value": 4,
-            "tolerance_low": 0.5,
-            "tolerance_high": 1
-        }
-    },
-    {
-        "code": "KPI-005",
-        "name": "Faculty-to-Student Ratio",
-        "name_ar": "نسبة أعضاء هيئة التدريس إلى الطلاب",
-        "description": "The number of enrolled students compared to the number of available academic staff.",
-        "description_ar": "عدد الطلاب المسجلين مقارنة بعدد أعضاء هيئة التدريس المتاحين.",
-        "frequency": "daily",
-        "preferred_trend": "False",
-        "formula": "NUMBER_OF_STUDENTS / NUMBER_OF_FACULTY_MEMBERS",
-        "measurement_unit_name": "Ratio (1:X)",
-        "status": "AC",
-        "target": {
-            "target_value": 20,
-            "tolerance_low": 2,
-            "tolerance_high": 5
-        }
-    },
-    {
-        "code": "KPI-006",
-        "name": "Research Publication Output",
-        "name_ar": "معدل نشر الأبحاث",
-        "description": "The total number of peer-reviewed research papers published by the university faculty.",
-        "description_ar": "إجمالي عدد الأبحاث العلمية المحكمة المنشورة من قبل أعضاء هيئة التدريس بالجامعة.",
-        "frequency": "weekly",
-        "preferred_trend": "True",
-        "formula": "TOTAL_NUMBER_OF_PUBLICATIONS / NUMBER_OF_FACULTY_MEMBERS",
-        "measurement_unit_name": "Count",
-        "status": "AC",
-        "target": {
-            "target_value": 50,
-            "tolerance_low": 10,
-            "tolerance_high": 20
-        }
-    },
-    {
-        "code": "KPI-007",
-        "name": "Admissions Acceptance Rate",
-        "name_ar": "معدل القبول",
-        "description": "The percentage of applicants who are accepted into the university.",
-        "description_ar": "نسبة المتقدمين الذين تم قبولهم في الجامعة.",
-        "frequency": "yearly",
-        "preferred_trend": "False",
-        "formula": "NUMBER_OF_ACCEPTED_STUDENTS / NUMBER_OF_APPLICANTS",
-        "measurement_unit_name": "Percentage",
-        "status": "AC",
-        "target": {
-            "target_value": 30,
-            "tolerance_low": 5,
-            "tolerance_high": 10
-        }
-    },
-    {
-        "code": "KPI-008",
-        "name": "International Student Ratio",
-        "name_ar": "نسبة الطلاب الدوليين",
-        "description": "The percentage of the total student body that consists of international students.",
-        "description_ar": "نسبة إجمالي عدد الطلاب التي تتكون من طلاب دوليين.",
-        "frequency": "monthly",
-        "preferred_trend": "True",
-        "formula": "NUMBER_OF_INTERNATIONAL_STUDENTS / TOTAL_NUMBER_OF_STUDENTS",
-        "measurement_unit_name": "Percentage",
-        "status": "AC",
-        "target": {
-            "target_value": 15,
-            "tolerance_low": 2,
-            "tolerance_high": 5
-        }
-    },
-    {
-        "code": "KPI-009",
-        "name": "Scholarship Allocation Rate",
-        "name_ar": "معدل تخصيص المنح الدراسية",
-        "description": "Percentage of enrolled students receiving a scholarship.",
-        "description_ar": "نسبة الطلاب المسجلين الحاصلين على منحة دراسية.",
-        "frequency": "yearly",
-        "preferred_trend": "True",
-        "formula": "NUMBER_OF_SCHOLARSHIP_STUDENTS / TOTAL_NUMBER_OF_STUDENTS",
-        "measurement_unit_name": "Percentage",
-        "status": "AC",
-        "target": {
-            "target_value": 10,
-            "tolerance_low": 2,
-            "tolerance_high": 5
-        }
-    },
-    {
-        "code": "KPI-010",
-        "name": "Honors Graduation Rate",
-        "name_ar": "معدل التخرج بمرتبة الشرف",
-        "description": "Percentage of graduating students who achieve honors distinction.",
-        "description_ar": "نسبة الطلاب الخريجين الذين يحققون التميز بمرتبة الشرف.",
-        "frequency": "yearly",
-        "preferred_trend": "True",
-        "formula": "NUMBER_OF_HONORS_STUDENTS / NUMBER_OF_GRADUATES",
-        "measurement_unit_name": "Percentage",
-        "status": "AC",
-        "target": {
-            "target_value": 25,
-            "tolerance_low": 5,
-            "tolerance_high": 5
-        }
-    },
-    {
-        "code": "KPI-011",
-        "name": "Cost Per Student",
-        "name_ar": "التكلفة لكل طالب",
-        "description": "The average operating cost spent by the university per enrolled student.",
-        "description_ar": "متوسط تكلفة التشغيل التي تنفقها الجامعة لكل طالب مسجل.",
-        "frequency": "monthly",
-        "preferred_trend": "False",
-        "formula": "TOTAL_OPERATING_COSTS / TOTAL_NUMBER_OF_STUDENTS",
-        "measurement_unit_name": "US Dollar (USD)",
-        "status": "AC",
-        "target": {
-            "target_value": 15000,
-            "tolerance_low": 1000,
-            "tolerance_high": 2000
-        }
-    },
-    {
-        "code": "KPI-012",
-        "name": "Tuition Coverage Ratio",
-        "name_ar": "نسبة تغطية الرسوم الدراسية",
-        "description": "How much of the total operating costs are covered strictly by collected tuition.",
-        "description_ar": "مدى تغطية الرسوم الدراسية المحصلة لإجمالي تكاليف التشغيل.",
-        "frequency": "monthly",
-        "preferred_trend": "True",
-        "formula": "TOTAL_TUITION_COLLECTED / TOTAL_OPERATING_COSTS",
-        "measurement_unit_name": "Percentage",
-        "status": "AC",
-        "target": {
-            "target_value": 85,
-            "tolerance_low": 5,
-            "tolerance_high": 10
-        }
-    },
-    {
-        "code": "KPI-013",
-        "name": "Library Resources per Student",
-        "name_ar": "موارد المكتبة لكل طالب",
-        "description": "The ratio of available library books to the total number of enrolled students.",
-        "description_ar": "نسبة كتب المكتبة المتاحة إلى إجمالي عدد الطلاب المسجلين.",
-        "frequency": "monthly",
-        "preferred_trend": "True",
-        "formula": "TOTAL_LIBRARY_BOOKS / TOTAL_NUMBER_OF_STUDENTS",
-        "measurement_unit_name": "Ratio (1:X)",
-        "status": "AC",
-        "target": {
-            "target_value": 50,
-            "tolerance_low": 10,
-            "tolerance_high": 20
-        }
-    },
-    {
-        "code": "KPI-014",
-        "name": "Student-to-Computer Ratio",
-        "name_ar": "نسبة الطلاب إلى أجهزة الكمبيوتر",
-        "description": "The number of active campus computers available per student.",
-        "description_ar": "عدد أجهزة الكمبيوتر النشطة المتاحة في الحرم الجامعي لكل طالب.",
-        "frequency": "daily",
-        "preferred_trend": "False",
-        "formula": "TOTAL_NUMBER_OF_STUDENTS / NUMBER_OF_ACTIVE_COMPUTERS",
-        "measurement_unit_name": "Ratio (1:X)",
-        "status": "AC",
-        "target": {
-            "target_value": 5,
-            "tolerance_low": 1,
-            "tolerance_high": 2
-        }
-    },
-    {
-        "code": "KPI-015",
-        "name": "Average Faculty Training Time",
-        "name_ar": "متوسط وقت تدريب أعضاء هيئة التدريس",
-        "description": "The average number of professional development hours completed per faculty member.",
-        "description_ar": "متوسط عدد ساعات التطوير المهني المنجزة لكل عضو هيئة تدريس.",
-        "frequency": "monthly",
-        "preferred_trend": "True",
-        "formula": "TOTAL_FACULTY_TRAINING_HOURS / NUMBER_OF_FACULTY_MEMBERS",
-        "measurement_unit_name": "Hours",
-        "status": "AC",
-        "target": {
-            "target_value": 40,
-            "tolerance_low": 5,
-            "tolerance_high": 10
-        }
-    },
-    {
-        "code": "KPI-016",
-        "name": "Dormitory Occupancy Rate",
-        "name_ar": "معدل إشغال السكن الجامعي",
-        "description": "The percentage of the student body that lives in university-provided dormitories.",
-        "description_ar": "نسبة الطلاب الذين يعيشون في السكن الذي توفره الجامعة.",
-        "frequency": "monthly",
-        "preferred_trend": "True",
-        "formula": "NUMBER_OF_STUDENTS_IN_DORMS / TOTAL_NUMBER_OF_STUDENTS",
-        "measurement_unit_name": "Percentage",
-        "status": "AC",
-        "target": {
-            "target_value": 40,
-            "tolerance_low": 5,
-            "tolerance_high": 10
-        }
-    },
-    {
-        "code": "KPI-017",
-        "name": "Average Research Grant per Faculty",
-        "name_ar": "متوسط منح الأبحاث لكل عضو هيئة تدريس",
-        "description": "The average financial value of research grants awarded per faculty member.",
-        "description_ar": "متوسط القيمة المالية لمنح الأبحاث الممنوحة لكل عضو هيئة تدريس.",
-        "frequency": "yearly",
-        "preferred_trend": "True",
-        "formula": "TOTAL_RESEARCH_GRANTS_VALUE / NUMBER_OF_FACULTY_MEMBERS",
-        "measurement_unit_name": "US Dollar (USD)",
-        "status": "AC",
-        "target": {
-            "target_value": 25000,
-            "tolerance_low": 5000,
-            "tolerance_high": 10000
-        }
+  {
+    "code": "KPI-002",
+    "name": "Student Attendance Rate",
+    "name_ar": "معدل حضور الطلاب",
+    "description": "Percentage of students attending classes regularly across the semester.",
+    "description_ar": "نسبة الطلاب الذين يحضرون الفصول الدراسية بانتظام على مدار الفصل الدراسي.",
+    "frequency": "weekly",
+    "preferred_trend": "True",
+    "formula": "number_of_attending_students / total_number_of_students",
+    "measurement_unit_name": "Percentage",
+    "status": "AC",
+    "target": {
+      "target_value": 90,
+      "tolerance_low": 5,
+      "tolerance_high": 5
     }
+  },
+  {
+    "code": "KPI-003",
+    "name": "Student Dropout Rate",
+    "name_ar": "معدل تسرب الطلاب",
+    "description": "The percentage of students who leave the academic program before graduating.",
+    "description_ar": "نسبة الطلاب الذين يتركون البرنامج الأكاديمي قبل التخرج.",
+    "frequency": "daily",
+    "preferred_trend": "False",
+    "formula": "number_of_dropped_out_students / total_number_of_students",
+    "measurement_unit_name": "Percentage",
+    "status": "AC",
+    "target": {
+      "target_value": 5,
+      "tolerance_low": 2,
+      "tolerance_high": 2
+    }
+  },
+  {
+    "code": "KPI-004",
+    "name": "Average Graduation Time",
+    "name_ar": "متوسط وقت التخرج",
+    "description": "The average number of years it takes for a student to complete their degree.",
+    "description_ar": "متوسط عدد السنوات التي يستغرقها الطالب لإكمال درجته العلمية.",
+    "frequency": "monthly",
+    "preferred_trend": "False",
+    "formula": "total_years_spent_by_graduates / number_of_graduates",
+    "measurement_unit_name": "Years",
+    "status": "AC",
+    "target": {
+      "target_value": 4,
+      "tolerance_low": 0.5,
+      "tolerance_high": 1
+    }
+  },
+  {
+    "code": "KPI-005",
+    "name": "Faculty-to-Student Ratio",
+    "name_ar": "نسبة أعضاء هيئة التدريس إلى الطلاب",
+    "description": "The number of enrolled students compared to the number of available academic staff.",
+    "description_ar": "عدد الطلاب المسجلين مقارنة بعدد أعضاء هيئة التدريس المتاحين.",
+    "frequency": "daily",
+    "preferred_trend": "False",
+    "formula": "number_of_students / number_of_faculty_members",
+    "measurement_unit_name": "Ratio (1:X)",
+    "status": "AC",
+    "target": {
+      "target_value": 20,
+      "tolerance_low": 2,
+      "tolerance_high": 5
+    }
+  },
+  {
+    "code": "KPI-006",
+    "name": "Research Publication Output",
+    "name_ar": "معدل نشر الأبحاث",
+    "description": "The total number of peer-reviewed research papers published by the university faculty.",
+    "description_ar": "إجمالي عدد الأبحاث العلمية المحكمة المنشورة من قبل أعضاء هيئة التدريس بالجامعة.",
+    "frequency": "weekly",
+    "preferred_trend": "True",
+    "formula": "total_number_of_publications / number_of_faculty_members",
+    "measurement_unit_name": "Count",
+    "status": "AC",
+    "target": {
+      "target_value": 50,
+      "tolerance_low": 10,
+      "tolerance_high": 20
+    }
+  },
+  {
+    "code": "KPI-007",
+    "name": "Admissions Acceptance Rate",
+    "name_ar": "معدل القبول",
+    "description": "The percentage of applicants who are accepted into the university.",
+    "description_ar": "نسبة المتقدمين الذين تم قبولهم في الجامعة.",
+    "frequency": "yearly",
+    "preferred_trend": "False",
+    "formula": "number_of_accepted_students / number_of_applicants",
+    "measurement_unit_name": "Percentage",
+    "status": "AC",
+    "target": {
+      "target_value": 30,
+      "tolerance_low": 5,
+      "tolerance_high": 10
+    }
+  },
+  {
+    "code": "KPI-008",
+    "name": "International Student Ratio",
+    "name_ar": "نسبة الطلاب الدوليين",
+    "description": "The percentage of the total student body that consists of international students.",
+    "description_ar": "نسبة إجمالي عدد الطلاب التي تتكون من طلاب دوليين.",
+    "frequency": "monthly",
+    "preferred_trend": "True",
+    "formula": "number_of_international_students / total_number_of_students",
+    "measurement_unit_name": "Percentage",
+    "status": "AC",
+    "target": {
+      "target_value": 15,
+      "tolerance_low": 2,
+      "tolerance_high": 5
+    }
+  },
+  {
+    "code": "KPI-009",
+    "name": "Scholarship Allocation Rate",
+    "name_ar": "معدل تخصيص المنح الدراسية",
+    "description": "Percentage of enrolled students receiving a scholarship.",
+    "description_ar": "نسبة الطلاب المسجلين الحاصلين على منحة دراسية.",
+    "frequency": "yearly",
+    "preferred_trend": "True",
+    "formula": "number_of_scholarship_students / total_number_of_students",
+    "measurement_unit_name": "Percentage",
+    "status": "AC",
+    "target": {
+      "target_value": 10,
+      "tolerance_low": 2,
+      "tolerance_high": 5
+    }
+  },
+  {
+    "code": "KPI-010",
+    "name": "Honors Graduation Rate",
+    "name_ar": "معدل التخرج بمرتبة الشرف",
+    "description": "Percentage of graduating students who achieve honors distinction.",
+    "description_ar": "نسبة الطلاب الخريجين الذين يحققون التميز بمرتبة الشرف.",
+    "frequency": "yearly",
+    "preferred_trend": "True",
+    "formula": "number_of_honors_students / number_of_graduates",
+    "measurement_unit_name": "Percentage",
+    "status": "AC",
+    "target": {
+      "target_value": 25,
+      "tolerance_low": 5,
+      "tolerance_high": 5
+    }
+  },
+  {
+    "code": "KPI-011",
+    "name": "Cost Per Student",
+    "name_ar": "التكلفة لكل طالب",
+    "description": "The average operating cost spent by the university per enrolled student.",
+    "description_ar": "متوسط تكلفة التشغيل التي تنفقها الجامعة لكل طالب مسجل.",
+    "frequency": "monthly",
+    "preferred_trend": "False",
+    "formula": "total_operating_costs / total_number_of_students",
+    "measurement_unit_name": "US Dollar (USD)",
+    "status": "AC",
+    "target": {
+      "target_value": 15000,
+      "tolerance_low": 1000,
+      "tolerance_high": 2000
+    }
+  },
+  {
+    "code": "KPI-012",
+    "name": "Tuition Coverage Ratio",
+    "name_ar": "نسبة تغطية الرسوم الدراسية",
+    "description": "How much of the total operating costs are covered strictly by collected tuition.",
+    "description_ar": "مدى تغطية الرسوم الدراسية المحصلة لإجمالي تكاليف التشغيل.",
+    "frequency": "monthly",
+    "preferred_trend": "True",
+    "formula": "total_tuition_collected / total_operating_costs",
+    "measurement_unit_name": "Percentage",
+    "status": "AC",
+    "target": {
+      "target_value": 85,
+      "tolerance_low": 5,
+      "tolerance_high": 10
+    }
+  },
+  {
+    "code": "KPI-013",
+    "name": "Library Resources per Student",
+    "name_ar": "موارد المكتبة لكل طالب",
+    "description": "The ratio of available library books to the total number of enrolled students.",
+    "description_ar": "نسبة كتب المكتبة المتاحة إلى إجمالي عدد الطلاب المسجلين.",
+    "frequency": "monthly",
+    "preferred_trend": "True",
+    "formula": "total_library_books / total_number_of_students",
+    "measurement_unit_name": "Ratio (1:X)",
+    "status": "AC",
+    "target": {
+      "target_value": 50,
+      "tolerance_low": 10,
+      "tolerance_high": 20
+    }
+  },
+  {
+    "code": "KPI-014",
+    "name": "Student-to-Computer Ratio",
+    "name_ar": "نسبة الطلاب إلى أجهزة الكمبيوتر",
+    "description": "The number of active campus computers available per student.",
+    "description_ar": "عدد أجهزة الكمبيوتر النشطة المتاحة في الحرم الجامعي لكل طالب.",
+    "frequency": "daily",
+    "preferred_trend": "False",
+    "formula": "total_number_of_students / number_of_active_computers",
+    "measurement_unit_name": "Ratio (1:X)",
+    "status": "AC",
+    "target": {
+      "target_value": 5,
+      "tolerance_low": 1,
+      "tolerance_high": 2
+    }
+  },
+  {
+    "code": "KPI-015",
+    "name": "Average Faculty Training Time",
+    "name_ar": "متوسط وقت تدريب أعضاء هيئة التدريس",
+    "description": "The average number of professional development hours completed per faculty member.",
+    "description_ar": "متوسط عدد ساعات التطوير المهني المنجزة لكل عضو هيئة تدريس.",
+    "frequency": "monthly",
+    "preferred_trend": "True",
+    "formula": "total_faculty_training_hours / number_of_faculty_members",
+    "measurement_unit_name": "Hours",
+    "status": "AC",
+    "target": {
+      "target_value": 40,
+      "tolerance_low": 5,
+      "tolerance_high": 10
+    }
+  },
+  {
+    "code": "KPI-016",
+    "name": "Dormitory Occupancy Rate",
+    "name_ar": "معدل إشغال السكن الجامعي",
+    "description": "The percentage of the student body that lives in university-provided dormitories.",
+    "description_ar": "نسبة الطلاب الذين يعيشون في السكن الذي توفره الجامعة.",
+    "frequency": "monthly",
+    "preferred_trend": "True",
+    "formula": "number_of_students_in_dorms / total_number_of_students",
+    "measurement_unit_name": "Percentage",
+    "status": "AC",
+    "target": {
+      "target_value": 40,
+      "tolerance_low": 5,
+      "tolerance_high": 10
+    }
+  },
+  {
+    "code": "KPI-017",
+    "name": "Average Research Grant per Faculty",
+    "name_ar": "متوسط منح الأبحاث لكل عضو هيئة تدريس",
+    "description": "The average financial value of research grants awarded per faculty member.",
+    "description_ar": "متوسط القيمة المالية لمنح الأبحاث الممنوحة لكل عضو هيئة تدريس.",
+    "frequency": "yearly",
+    "preferred_trend": "True",
+    "formula": "total_research_grants_value / number_of_faculty_members",
+    "measurement_unit_name": "US Dollar (USD)",
+    "status": "AC",
+    "target": {
+      "target_value": 25000,
+      "tolerance_low": 5000,
+      "tolerance_high": 10000
+    }
+  }
 ]

@@ -62,7 +62,7 @@ export default function KPICard({ kpi, commands }: { kpi: KPIResponse; commands:
         }) as MenuItem[];
     };
 
-    const { kpiValue, isLoading, isError } = useKPIValue(kpi.code!);
+    const { kpiValue, isLoading, isError } = useKPIValue(kpi.code!, kpi.status === Status.ACTIVE);
     if (!kpiValue) {
         return (
             <BaseCard

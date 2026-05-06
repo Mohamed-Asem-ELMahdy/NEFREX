@@ -9,12 +9,12 @@ export class MeasurementApiClient implements IMeasurementService {
         return await fetchClient(API_ENDPOINT.GET_ALL);
     }
     async getById(id: string): Promise<MeasurementResponse> {
-        return await fetchClient(`${API_ENDPOINT.MAIN}/${id}/`);
+        return await fetchClient(API_ENDPOINT.GET_BY_ID.replace("{id}", id));
     }
 
     async create(data: Partial<Measurement>): Promise<MeasurementResponse> {
         console.log("Creating new measurement (client)");
-        return await fetchClient(API_ENDPOINT.CREATE + "/", {
+        return await fetchClient(API_ENDPOINT.CREATE, {
             method: "POST",
             body: JSON.stringify(data),
         });
@@ -22,7 +22,7 @@ export class MeasurementApiClient implements IMeasurementService {
 
     async update(id: string, data: Partial<Measurement>): Promise<MeasurementResponse> {
         console.log("Updating measurement (client)");
-        return await fetchClient(`${API_ENDPOINT.MAIN}/${id}/`, {
+        return await fetchClient(API_ENDPOINT.UPDATE.replace("{id}", id), {
             method: "PUT",
             body: JSON.stringify(data),
         });
@@ -30,7 +30,7 @@ export class MeasurementApiClient implements IMeasurementService {
 
     async delete(id: string): Promise<void> {
         console.log("Deleting measurement (client)");
-        return await fetchClient(`${API_ENDPOINT.MAIN}/${id}/`, {
+        return await fetchClient(API_ENDPOINT.DELETE.replace("{id}", id), {
             method: "DELETE",
         });
     }
