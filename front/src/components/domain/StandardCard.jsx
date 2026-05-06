@@ -219,7 +219,7 @@ export default function StandardCard({
                     value={number_of_indicators}
                 />
                 <StatItem
-                    theme={weight >= 0.5 ? THEME.EMERALD : THEME.ROSE}
+                    theme={weight >= 0.5 ? THEME.ROSE : THEME.EMERALD}
                     icon={weight >= 0.5 ? TrendingUp : TrendingDown}
                     label={_("priority")}
                     value={weight}
