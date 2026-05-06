@@ -120,9 +120,49 @@ export function FormModal<T>({
             } else {
                 onClose();
             }
-        } catch (error) {
+        } catch (error: unknown) {
             console.error(error);
-            throw error;
+            // Extract field-level errors from the backend response
+            if (error && typeof error === "object") {
+                const backendErrors: Record<string, string> = {};
+                const err = error as Record<string, unknown>;
+
+                for (const key of Object.keys(err)) {
+                    // Skip standard Error properties (not backend field errors)
+                    if (key === "stack" || key === "status") continue;
+                    // Error.name is a string like "Error" — backend 'name' errors are arrays
+                    if (key === "name" && typeof err[key] === "string" && !Array.isArray(err[key]))
+                        continue;
+                    // Error.message is a string — backend 'message' field would be an array
+                    if (
+                        key === "message" &&
+                        typeof err[key] === "string" &&
+                        !Array.isArray(err[key])
+                    )
+                        continue;
+
+                    const val = err[key];
+                    if (Array.isArray(val)) {
+                        // Field errors come as arrays: { name: ["already exists"] }
+                        backendErrors[key] = val.join(", ");
+                    } else if (typeof val === "string") {
+                        backendErrors[key] = val;
+                    }
+                }
+
+                // If we have field errors, show them inline
+                if (Object.keys(backendErrors).length > 0) {
+                    setErrors(backendErrors);
+                    return;
+                }
+
+                // Fallback: show detail/message as a general error
+                const detail = err.detail || err.message;
+                if (detail && typeof detail === "string") {
+                    setErrors({ _general: detail });
+                    return;
+                }
+            }
         } finally {
             setIsSaving(false);
         }
@@ -183,7 +223,14 @@ export function FormModal<T>({
     );
     return (
         <BaseModal isOpen={isOpen} onClose={onClose} title={title} footer={footer}>
-            <div className="space-y-4">{renderForm(formData, handleChange, errors)}</div>
+            <div className="space-y-4">
+                {errors._general && (
+                    <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
+                        {errors._general}
+                    </div>
+                )}
+                {renderForm(formData, handleChange, errors)}
+            </div>
         </BaseModal>
     );
 }

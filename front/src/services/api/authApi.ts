@@ -4,6 +4,7 @@ import {
     AuthResponse,
     RegisterResponse,
     RefreshResponse,
+    UserListItem,
 } from "@/types/Auth";
 import { IAuthService } from "../interfaces/IAuthService";
 import { fetchClient } from "@/utils/fetchClient";
@@ -40,3 +41,7 @@ export class AuthApiClient implements IAuthService {
         });
     }
 }
+
+export const getAllUsers = async (): Promise<UserListItem[]> => {
+    return (await fetchClient(END_POINTS.USERS.GET_ALL)) as UserListItem[];
+};

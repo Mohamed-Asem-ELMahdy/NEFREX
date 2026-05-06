@@ -52,7 +52,7 @@ export default function TextInput({
     // 4. HANDLERS
     const handleClear = (e) => {
         e.preventDefault();
-        if (onChange) onChange({ target: { value: "" } });
+        if (onChange) onChange({ target: { name, value: "" } });
         if (inputRef.current) inputRef.current.focus();
     };
 

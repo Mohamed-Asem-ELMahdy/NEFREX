@@ -9,6 +9,7 @@ const resources = {
             welcome: "Welcome",
             dynamic_message: "Hello {{name}}, you have {{count}} new messages.",
             language_switcher: "Switch Language",
+            qmark: "?",
 
             // Authentication
             please_sign_in_to_your_account: "Please sign in to your account",
@@ -58,7 +59,7 @@ const resources = {
             mechanisms: "Mechanisms",
             reports: "Reports",
             users: "Users",
-            org_units: "Organizational Units",
+            org_units: "Organization Units",
             settings: "Settings",
             logout: "Logout",
             version: "Version",
@@ -87,6 +88,7 @@ const resources = {
             error_loading: "Error loading data",
             retry: "Retry",
             success_add: "Added successfully!",
+            confirm_delete: "Are you sure you want to delete",
 
             // Maturity Levels
             maturity_low: "Low",
@@ -248,6 +250,14 @@ const resources = {
             // Settings Page
             dark_mode: "Dark Mode",
             language: "Language",
+
+            // Org Units Page
+            no_org_units_found: "No Organization Units found",
+            edit_org_unit: "Edit Organization Unit",
+            add_org_unit: "Add Organization Unit",
+            org_units_title: "Organization Units",
+            org_unit_name_required: "Organization unit name is required",
+            org_unit_name_ar_required: "Organization unit name (Arabic) is required",
         },
     },
     ar: {
@@ -255,6 +265,7 @@ const resources = {
             welcome: "مرحباً",
             dynamic_message: "مرحباً {{name}}، لديك {{count}} رسائل جديدة.",
             language_switcher: "تغيير اللغة",
+            qmark: "؟",
 
             // Authentication
             please_sign_in_to_your_account: "يرجى تسجيل الدخول إلى حسابك",
@@ -334,6 +345,7 @@ const resources = {
             error_loading: "حدث خطأ أثناء تحميل البيانات",
             retry: "إعادة المحاولة",
             success_add: "تمت الإضافة بنجاح!",
+            confirm_delete: "هل أنت متأكد من رغبتك في حذف",
 
             // Maturity Levels
             maturity_low: "منخفض",
@@ -494,6 +506,14 @@ const resources = {
             // Settings Page
             dark_mode: "المظهر الداكن",
             language: "اللغة",
+
+            // Org Units Page
+            no_org_units_found: "لا يوجد وحدات تنظيمية متاحة",
+            edit_org_unit: "تعديل الوحدة التنظيمية",
+            add_org_unit: "إضافة وحدة تنظيمية",
+            org_units_title: "الوحدات التنظيمية",
+            org_unit_name_required: "عذراً، يجب إدخال اسم الوحدة التنظيمية باللغة الانجليزية",
+            org_unit_name_ar_required: "عذراً، يجب إدخال اسم الوحدة التنظيمية",
         },
     },
 };

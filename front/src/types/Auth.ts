@@ -40,6 +40,13 @@ export interface UserInfo {
     org_unit?: string;
 }
 
+/** Shape returned by GET /api/v1/users/users/ (UserDataSerializer) */
+export interface UserListItem {
+    id: string;
+    username: string;
+    org_unit?: string;
+}
+
 export interface RefreshResponse {
     access: string;
 }

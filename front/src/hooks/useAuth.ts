@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { login, register, logout, refreshToken } from "@/services/AuthService";
 import {
     LoginCredentials,
@@ -10,6 +10,7 @@ import {
     RefreshResponse,
     ResponseError,
 } from "@/types/Auth";
+import { getAllUsers } from "@/services/api/authApi";
 import { useContext } from "react";
 import { AuthContext } from "@/context/authContext";
 
@@ -42,4 +43,18 @@ export const useRefreshToken = () => {
     return useMutation<RefreshResponse, ResponseError, string>({
         mutationFn: refreshToken,
     });
+};
+
+export const useUsers = () => {
+    const { data, isLoading, isError, error } = useQuery({
+        queryKey: ["users"],
+        queryFn: getAllUsers,
+    });
+
+    return {
+        users: data || [],
+        isLoading,
+        isError,
+        error,
+    };
 };

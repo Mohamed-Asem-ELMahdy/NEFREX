@@ -37,4 +37,20 @@ export const END_POINTS = {
         LOGOUT: "api/v1/users/logout/",
         REFRESH: "api/v1/users/refresh/",
     },
+    USERS: {
+        GET_ALL: "api/v1/users/users",
+        GET_BY_ID: "api/v1/users/getuser/{id}",
+    },
+    ORGANIZATION_UNITS: {
+        MAIN: "api/v1/accounts/organization-unit",
+        GET_ALL: "api/v1/accounts/organization-unit",
+        GET_BY_ID: "api/v1/accounts/organization-unit/{id}",
+        CREATE: "api/v1/accounts/organization-unit",
+        UPDATE: "api/v1/accounts/organization-unit/{id}",
+        DELETE: "api/v1/accounts/organization-unit/{id}",
+        ADD_KPIS: "api/v1/accounts/organization-unit/{id}/kpis/add",
+        REMOVE_KPIS: "api/v1/accounts/organization-unit/{id}/kpis/remove",
+        ADD_USERS: "api/v1/accounts/organization-unit/{id}/users/add",
+        REMOVE_USERS: "api/v1/accounts/organization-unit/{id}/users/remove",
+    },
 };

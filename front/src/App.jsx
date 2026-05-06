@@ -19,6 +19,7 @@ import Standards from "./pages/Standards";
 import Capabilities from "./pages/Capabilities";
 import Settings from "./pages/Settings";
 import KPIs from "./pages/KPIs";
+import OrganizationUnits from "./pages/OrganizationUnits";
 
 export default function App() {
     return (
@@ -93,10 +94,7 @@ export default function App() {
                                         path="/users"
                                         element={<div>صفحة المستخدمين (قريباً)</div>}
                                     />
-                                    <Route
-                                        path="/org-units"
-                                        element={<div>صفحة الوحدات التنظيمية (قريباً)</div>}
-                                    />
+                                    <Route path="/org-units" element={<OrganizationUnits />} />
 
                                     {/* Settings Page */}
                                     <Route path="/settings" element={<Settings />} />
