@@ -7,6 +7,9 @@ import {
     Ruler,
     FileText,
     ClipboardList,
+    FileBox,
+    FileCog,
+    FileChartColumn,
     Users,
     Database,
     Settings,
@@ -111,6 +114,14 @@ export default function Sidebar({ className }) {
                 },
                 { icon: FileText, label: _("evidence"), id: "evidence", path: "/evidence" },
                 { icon: ClipboardList, label: _("workflow"), id: "workflow", path: "/workflow" },
+            ],
+        },
+        {
+            title: _("intelligent_institutional_enablement"),
+            items: [
+                { icon: FileBox, label: _("request_hub"), id: "request_hub", path: "/request-hub" },
+                { icon: FileCog, label: _("mechanisms"), id: "mechanisms", path: "/mechanisms" },
+                { icon: FileChartColumn, label: _("reports"), id: "reports", path: "/reports" },
             ],
         },
         {

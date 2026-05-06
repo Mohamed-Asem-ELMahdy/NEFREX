@@ -74,6 +74,20 @@ export default function App() {
                                         element={<div>صفحة سير العمل (قريباً)</div>}
                                     />
 
+                                    {/* Intelligent Institutional Enablement Pages */}
+                                    <Route
+                                        path="/request-hub"
+                                        element={<div>صفحة مركز الطلبات تحت الإختبار (قريباً)</div>}
+                                    />
+                                    <Route
+                                        path="/mechanisms"
+                                        element={<div>صفحة الآليات (قريباً)</div>}
+                                    />
+                                    <Route
+                                        path="/reports"
+                                        element={<div>صفحة التقارير (قريباً)</div>}
+                                    />
+
                                     {/* Admin Pages */}
                                     <Route
                                         path="/users"

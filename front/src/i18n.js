@@ -43,8 +43,8 @@ const resources = {
             // Sidebar Sections
             structure: "Structure",
             operation: "Operation",
+            intelligent_institutional_enablement: "Intell. Inst. Enablement",
             administration: "Administration",
-
             // Sidebar Items
             home: "Home",
             notifications: "Notifications",
@@ -54,6 +54,9 @@ const resources = {
             measurements: "Measurements",
             evidence: "Evidence",
             workflow: "Workflow & Tasks",
+            request_hub: "Request Hub",
+            mechanisms: "Mechanisms",
+            reports: "Reports",
             users: "Users",
             org_units: "Organizational Units",
             settings: "Settings",
@@ -286,6 +289,7 @@ const resources = {
             // Sidebar Sections
             structure: "الهيكلية",
             operation: "التشغيل",
+            intelligent_institutional_enablement: "التمكين المؤسسي الذكي",
             administration: "الإدارة",
 
             // Sidebar Items
@@ -297,6 +301,9 @@ const resources = {
             measurements: "القياسات",
             evidence: "الأدلة",
             workflow: "المهام وسير العمل",
+            request_hub: "مركز الطلبات",
+            mechanisms: "الآليات",
+            reports: "التقارير",
             users: "المستخدمين",
             org_units: "الوحدات التنظيمية",
             settings: "الإعدادات",
