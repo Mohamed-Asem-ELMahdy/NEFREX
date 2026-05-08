@@ -11,6 +11,7 @@ import {
     FileCog,
     FileChartColumn,
     Users,
+    Info,
     Database,
     Settings,
     LogOut,
@@ -130,6 +131,10 @@ export default function Sidebar({ className }) {
                 { icon: Users, label: _("users"), id: "users", path: "/users" },
                 { icon: Database, label: _("org_units"), id: "org_units", path: "/org-units" },
             ],
+        },
+        {
+            title: _("support"),
+            items: [{ icon: Info, label: _("about"), id: "about", path: "/about" }],
         },
     ];
 

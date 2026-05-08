@@ -46,6 +46,8 @@ const resources = {
             operation: "Operation",
             intelligent_institutional_enablement: "Intell. Inst. Enablement",
             administration: "Administration",
+            support: "Support",
+
             // Sidebar Items
             home: "Home",
             notifications: "Notifications",
@@ -59,7 +61,8 @@ const resources = {
             mechanisms: "Mechanisms",
             reports: "Reports",
             users: "Users",
-            org_units: "Organization Units",
+            org_units: "Organizational Units",
+            about: "About",
             settings: "Settings",
             logout: "Logout",
             version: "Version",
@@ -258,6 +261,36 @@ const resources = {
             org_units_title: "Organization Units",
             org_unit_name_required: "Organization unit name is required",
             org_unit_name_ar_required: "Organization unit name (Arabic) is required",
+
+            // About Page
+            about_short_description:
+                "A unified framework for measuring, auditing, and verifying organizational quality.",
+            our_objective: "Our Objective",
+            our_objective_def:
+                "NEFREX is a system designed to transform broad, abstract concepts-such as excellence and quality-from general slogans into measurable, auditable, and verifiable frameworks.",
+            system_info: "System Information",
+            last_update: "Last Update",
+            localization: "Localization",
+            localization_value: "Arabic(RTL) / English(LTR)",
+            multi_language: "Multi-Language",
+            multi_language_description: "Full RTL/LTR support for Arabic/English.",
+            collaborative: "Collaborative",
+            collaborative_description:
+                "Facilitates teamwork with role-based access and real-time updates.",
+            admin_ready: "Admin-Ready",
+            admin_ready_description: "Granular control over organizational units.",
+            project_team: "Project Team",
+            name_of_professor: "Dr.Ahmed Mahmoud",
+            job_of_professor: "Interim Head of CSE Dept. Minia University.",
+            role_of_professor: "Project Manager",
+            name_of_grad_student: "Eng.Abdulrahman Eid",
+            job_of_grad_student: "SWE infrastructure at Microsoft.",
+            role_of_grad_student: "Supervisor",
+            name_of_student_1: "Eng.Mahmoud Saber",
+            name_of_student_2: "Eng.Mohamed Asem",
+            name_of_student_3: "Eng.Eslam Taha",
+            name_of_student_4: "Eng.Mohamed Atef",
+            job_of_student: "Senior CSE Student at Minia University Faculty of Engineering.",
         },
     },
     ar: {
@@ -302,6 +335,7 @@ const resources = {
             operation: "التشغيل",
             intelligent_institutional_enablement: "التمكين المؤسسي الذكي",
             administration: "الإدارة",
+            support: "الدعم",
 
             // Sidebar Items
             home: "الصفحة الرئيسية",
@@ -317,6 +351,7 @@ const resources = {
             reports: "التقارير",
             users: "المستخدمين",
             org_units: "الوحدات التنظيمية",
+            about: "حول",
             settings: "الإعدادات",
             logout: "تسجيل الخروج",
             version: "الإصدار",
@@ -514,6 +549,36 @@ const resources = {
             org_units_title: "الوحدات التنظيمية",
             org_unit_name_required: "عذراً، يجب إدخال اسم الوحدة التنظيمية باللغة الانجليزية",
             org_unit_name_ar_required: "عذراً، يجب إدخال اسم الوحدة التنظيمية",
+
+            // About Page
+            about_short_description: "إطار عمل موحد لقياس جودة المؤسسة ومراجعتها والتحقق منها.",
+            our_objective: "هدفنا",
+            our_objective_def:
+                "NEFREX هو نظام مصمم لتحويل المفاهيم الواسعة والمجردة - مثل التميز والجودة - من شعارات عامة إلى كلام قابل للقياس والتدقيق والتحقق.",
+            system_info: "معلومات النظام",
+            last_update: "آخر تحديث",
+            localization: "دعم اللغات",
+            localization_value: "العربية(RTL) / الإنجليزية(LTR)",
+            multi_language: "متعدد اللغات",
+            multi_language_description:
+                "دعم كامل للغات من اليمين إلى اليسار والعكس للعربية والإنجليزية.",
+            collaborative: "تعاوني",
+            collaborative_description:
+                "يسهل العمل الجماعي مع وصول قائم على الأدوار وتحديثات في الوقت الحقيقي.",
+            admin_ready: "جاهز للإدارة",
+            admin_ready_description: "تحكم دقيق في الوحدات التنظيمية.",
+            project_team: "فريق العمل",
+            name_of_professor: "د.أحمد محمود",
+            job_of_professor: "رئيس قسم هندسة الحاسبات والنظم بالإنابة - جامعة المنيا.",
+            role_of_professor: "مدير المشروع",
+            name_of_grad_student: "م.عبد الرحمن عيد",
+            job_of_grad_student: "مهندس بنية تحتية للبرمجيات في مايكروسوفت.",
+            role_of_grad_student: "مشرف",
+            name_of_student_1: "م.محمود صابر",
+            name_of_student_2: "م.محمد عاصم",
+            name_of_student_3: "م.إسلام طه",
+            name_of_student_4: "م.محمد عاطف",
+            job_of_student: "طالب هندسة الحاسبات والنظم في جامعة المنيا - كلية الهندسة.",
         },
     },
 };

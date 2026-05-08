@@ -20,6 +20,7 @@ import Capabilities from "./pages/Capabilities";
 import Settings from "./pages/Settings";
 import KPIs from "./pages/KPIs";
 import OrganizationUnits from "./pages/OrganizationUnits";
+import About from "./pages/About";
 
 export default function App() {
     return (
@@ -95,6 +96,9 @@ export default function App() {
                                         element={<div>صفحة المستخدمين (قريباً)</div>}
                                     />
                                     <Route path="/org-units" element={<OrganizationUnits />} />
+
+                                    {/* about Page */}
+                                    <Route path="/about" element={<About />} />
 
                                     {/* Settings Page */}
                                     <Route path="/settings" element={<Settings />} />
