@@ -94,7 +94,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
                             <img
                                 src="/dashboard_mockup.png"
                                 alt="CRM Dashboard"
-                                className="w-full h-auto object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.35)] rounded-xl"
+                                className="w-[600px] h-auto object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.35)] rounded-xl"
                             />
                         </div>
                     </div>
