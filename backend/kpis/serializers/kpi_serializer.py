@@ -131,3 +131,16 @@ class KPICapabilityUpdateSerializer(serializers.Serializer):
         many=True,
         required=True,
     )
+
+
+class KPIValueSerializer(serializers.Serializer):
+    academic_term_id = serializers.CharField()
+    academic_term = serializers.CharField(default=None, allow_null=True)
+    value = serializers.FloatField(allow_null=True)
+
+
+class KPICalculatedOutputSerializer(KPIOutputSerializer):
+    values = KPIValueSerializer(many=True)
+
+    class Meta(KPIOutputSerializer.Meta):
+        fields = KPIOutputSerializer.Meta.fields + ['values']

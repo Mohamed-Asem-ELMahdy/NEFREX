@@ -1,6 +1,7 @@
-from drf_spectacular.utils import OpenApiResponse, extend_schema
-from kpis.selectors.kpi_selectors import get_kpi_by_code, kpi_list
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
+from kpis.selectors.kpi_selectors import get_all_kpis_calculated, get_kpi_by_code, kpi_list
 from kpis.serializers.kpi_serializer import (
+    KPICalculatedOutputSerializer,
     KPICapabilityUpdateSerializer,
     KPIInputSerializer,
     KPIOutputSerializer,
@@ -193,3 +194,39 @@ class KPICapabilityRemoveAPIView(APIView):
             capabilities=serializer.validated_data['capability_codes'],
         )
         return Response(KPIOutputSerializer(kpi).data)
+
+
+class KPICalculatedListAPIView(APIView):
+    """
+    Return all KPIs with their calculated values per academic term.
+    Optional ?term_id query param narrows the calculation to a single term.
+    """
+
+    @extend_schema(
+        tags=['KPIs'],
+        summary='List all KPIs with calculated values',
+        description=(
+            'Returns every KPI\'s metadata together with a nested "values" list '
+            'computed by the formula engine. Pass ?term_id=<uuid> to restrict '
+            'results to a single academic term.'
+        ),
+        parameters=[
+            OpenApiParameter(
+                name='term_id',
+                type=str,
+                location=OpenApiParameter.QUERY,
+                required=False,
+                description='UUID of the academic term to filter calculations.',
+            )
+        ],
+    )
+    def get(self, request):
+        term_id = request.query_params.get('term_id')
+
+        calculated_kpis = get_all_kpis_calculated(term_id=term_id)
+
+        for item in calculated_kpis:
+            item.kpi.values = item.values
+
+        serializer = KPICalculatedOutputSerializer([item.kpi for item in calculated_kpis], many=True)
+        return Response(serializer.data)
