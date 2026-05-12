@@ -107,8 +107,6 @@ deploy-azure:
   stage: deploy
   image: node:20
   rules:
-    - if: $CI_COMMIT_BRANCH == "abdoeid/setupAzureDeployment"
-      when: on_success
     - if: $CI_COMMIT_BRANCH == "main"
       when: on_success
   before_script:
