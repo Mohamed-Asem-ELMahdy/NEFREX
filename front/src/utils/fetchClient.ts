@@ -1,4 +1,5 @@
-const baseURL = import.meta.env.VITE_API_URL;
+// Use VITE_API_URL if set, otherwise use current origin (same-domain deployment)
+const baseURL = import.meta.env.VITE_API_URL || window.location.origin;
 
 // Decode JWT payload without verification (for expiry check)
 const decodeToken = (token: string) => {
@@ -25,7 +26,7 @@ const refreshAccessToken = async (): Promise<string | null> => {
     if (!refreshToken) return null;
 
     try {
-        const response = await fetch(new URL("/api/users/token/refresh/", baseURL).href, {
+        const response = await fetch(new URL("api/v1/users/token/refresh/", baseURL).href, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ refresh: refreshToken }),

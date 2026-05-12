@@ -75,7 +75,7 @@ build-backend:
       echo "Starting Django build..."
       cd backend
       pip install --upgrade pip
-      pip install -r req.txt
+      pip install -r requirements.txt
       python manage.py check
       echo "Django build completed successfully."
 
@@ -100,6 +100,57 @@ lint-backend:
       ruff format . --check
       echo "Linting completed successfully."
 
+##############################################################
+########################## DEPLOY ############################
+##############################################################
+deploy-azure:
+  stage: deploy
+  image: node:20
+  rules:
+    - if: $CI_COMMIT_BRANCH == "abdoeid/setupAzureDeployment"
+      when: on_success
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: on_success
+  before_script:
+    - apt-get update && apt-get install -y python3 python3-pip zip curl
+  script:
+    - |
+      echo "=== Building Frontend ==="
+      cd front
+      npm ci --silent
+      npm run build
+      cd ..
+      
+      echo "=== Preparing deployment package ==="
+      # Copy frontend dist to backend staticfiles location
+      mkdir -p backend/staticfiles
+      cp -r front/dist/* backend/staticfiles/ || true
+      
+      # Create deployment package (backend + built frontend)
+      cd backend
+      zip -r ../deploy.zip . -x "*.pyc" -x "__pycache__/*" -x ".venv/*" -x "*.git*"
+      cd ..
+      
+      echo "=== Deploying to Azure ==="
+      # Debug: Check variables are set (without revealing password)
+      echo "PUBLISH_URL: ${AZURE_WEBAPP_PUBLISH_URL:-NOT SET}"
+      echo "USER: ${AZURE_WEBAPP_USER:-NOT SET}"
+      echo "PASSWORD is set: $([ -n "$AZURE_WEBAPP_PASSWORD" ] && echo 'yes' || echo 'NO')"
+      
+      # Deploy via ZIP deploy using separate credential variables
+      curl -X POST "https://${AZURE_WEBAPP_PUBLISH_URL}/api/zipdeploy" \
+        -u ''"${AZURE_WEBAPP_USER}"':'"${AZURE_WEBAPP_PASSWORD}"'' \
+        --data-binary @deploy.zip \
+        --header "Content-Type: application/zip" \
+        --fail-with-body \
+        -w "\nHTTP Status: %{http_code}\n"
+      
+      echo "=== Deployment Complete ==="
+  artifacts:
+    paths:
+      - deploy.zip
+    expire_in: 1 day
+
 # TODO: Enable this stage once we have backend tests
 .test-backend:
   rules:
@@ -118,7 +169,7 @@ lint-backend:
       echo "Installing dependencies..."
       cd backend
       pip install --upgrade pip
-      pip install -r req.txt
+      pip install -r requirements.txt
       pip install pytest pytest-django pytest-cov
       echo "Running migrations..."
       python manage.py migrate --noinput

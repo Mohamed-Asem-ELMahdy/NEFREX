@@ -111,16 +111,10 @@ media/
 *.db
 *.pid
 
-# Ignore Django Migrations in Development if you are working on team
-
-# Only for Development only
-**/migrations/**
-#!**/migrations
-#!**/migrations/__init__.py
-Beta
-0 / 0
-used queries
-1
+# Django Migrations - only commit __init__.py
+**/migrations/*.py
+!**/migrations/__init__.py
+**/migrations/__pycache__/
 
 .idea
 

@@ -95,7 +95,7 @@ if (Test-Path ".venv") {
     & $pythonCmd -m venv .venv
 
     Write-Host "  ! Installing Python dependencies..." -ForegroundColor Yellow
-    & ".venv\Scripts\pip.exe" install -r req.txt
+    & ".venv\Scripts\pip.exe" install -r requirements.txt
 }
 
 # Activate virtual environment for migrations

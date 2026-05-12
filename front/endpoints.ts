@@ -35,7 +35,7 @@ export const END_POINTS = {
         REGISTER: "api/v1/users/register/",
         LOGIN: "api/v1/users/login/",
         LOGOUT: "api/v1/users/logout/",
-        REFRESH: "api/v1/users/refresh/",
+        REFRESH: "api/v1/users/token/refresh/",
     },
     USERS: {
         GET_ALL: "api/v1/users/users",

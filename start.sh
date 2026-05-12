@@ -116,7 +116,7 @@ else
     fi
     
     echo -e "  ${YELLOW}!${NC} Installing Python dependencies..."
-    pip install -r req.txt
+    pip install -r requirements.txt
 fi
 
 # Check for new migrations
