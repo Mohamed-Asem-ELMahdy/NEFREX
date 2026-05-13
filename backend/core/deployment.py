@@ -20,6 +20,53 @@ if hostname:
 
 DEBUG = False
 
+# ============================================================================
+# SECURITY SETTINGS (Production)
+# ============================================================================
+# HTTPS/SSL
+SECURE_SSL_REDIRECT = True  # Redirect HTTP to HTTPS
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')  # Trust Azure's proxy
+
+# HSTS (HTTP Strict Transport Security)
+SECURE_HSTS_SECONDS = 31536000  # 1 year
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+
+# Cookie security
+SESSION_COOKIE_SECURE = True  # Only send over HTTPS
+CSRF_COOKIE_SECURE = True  # Only send over HTTPS
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = True
+
+# Content security
+SECURE_CONTENT_TYPE_NOSNIFF = True  # Prevent MIME sniffing
+X_FRAME_OPTIONS = 'DENY'  # Prevent clickjacking
+SECURE_BROWSER_XSS_FILTER = True  # XSS filter (legacy browsers)
+
+# ============================================================================
+# RATE LIMITING (Admin brute force protection via django-axes)
+# ============================================================================
+if 'axes' not in INSTALLED_APPS:
+    INSTALLED_APPS.append('axes')
+
+if 'axes.middleware.AxesMiddleware' not in MIDDLEWARE:
+    # Must be after AuthenticationMiddleware
+    MIDDLEWARE.append('axes.middleware.AxesMiddleware')
+
+# Axes configuration
+AXES_FAILURE_LIMIT = 5  # Lock after 5 failed attempts
+AXES_COOLOFF_TIME = 1  # Lock for 1 hour (in hours)
+AXES_LOCK_OUT_BY_COMBINATION_USER_AND_IP = True  # Lock by user+IP combo
+AXES_RESET_ON_SUCCESS = True  # Reset counter on successful login
+AXES_LOCKOUT_CALLABLE = None  # Use default lockout response
+AXES_ENABLED = True
+
+# Add axes backend to authentication backends
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',  # Axes first for rate limiting
+    'django.contrib.auth.backends.ModelBackend',
+]
+
 # Frontend dist is copied to staticfiles/ during CI deployment
 FRONTEND_DIST_DIR = Path(__file__).resolve().parent.parent / 'staticfiles'
 
