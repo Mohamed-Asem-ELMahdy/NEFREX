@@ -115,3 +115,10 @@ if connection_string:
             'ATOMIC_REQUESTS': True,
         }
     }
+
+# ============================================================================
+# AZURE STORAGE SETTINGS
+# ============================================================================
+DEFAULT_FILE_STORAGE = os.environ.get('DEFAULT_FILE_STORAGE', 'storages.backends.azure_storage.AzureStorage')
+AZURE_CONTAINER = os.environ.get('AZURE_CONTAINER', 'nefrex-storage')
+AZURE_CONNECTION_STRING = os.environ.get('AZURE_CONNECTION_STRING', '')

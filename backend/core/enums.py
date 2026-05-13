@@ -21,3 +21,15 @@ class PriorityStatus(models.TextChoices):
     LOW = 'L', 'Low'
     MEDIUM = 'M', 'Medium'
     HIGH = 'H', 'High'
+
+
+class AttachmentFileType(models.TextChoices):
+    PDF = 'PDF'
+    IMAGE = 'Image'
+    VIDEO = 'Video'
+    WORD = 'Word'
+    EXCEL = 'Excel'
+    OTHER = 'Other'
+
+
+EvidenceObjectType = AttachmentFileType

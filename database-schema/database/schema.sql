@@ -190,36 +190,61 @@ CREATE TABLE IF NOT EXISTS observation (
         REFERENCES academic_term(id)
 );
 
+-- ==========================================================================
+-- ATTACHMENTS (Abstract Base Pattern)
+-- ==========================================================================
+-- All attachment tables share a common set of "base" columns:
+--   id, file, file_type, display_name, file_size, file_hash,
+--   description, description_ar, uploaded_by, uploaded_at, status
+--
+-- Each concrete type adds its own type-specific columns
+-- (e.g., evidence adds observation_id, report_attachment adds report_title).
+-- This keeps each table lean with zero nullable type-specific columns.
+-- ==========================================================================
+
 CREATE TABLE IF NOT EXISTS evidence (
+    -- Base attachment columns
     id UUID DEFAULT gen_random_uuid(),
-    observation_id UUID,
-    title TEXT,
-    title_ar TEXT,
-    description TEXT,
-    description_ar TEXT,
-    uploaded_at TIMESTAMP,
+    file TEXT,
+    file_type TEXT DEFAULT 'Other',
+    display_name TEXT DEFAULT '',
+    file_size BIGINT,
+    file_hash TEXT DEFAULT '',
+    description TEXT DEFAULT '',
+    description_ar TEXT DEFAULT '',
+    uploaded_by UUID,
+    uploaded_at TIMESTAMP DEFAULT NOW(),
     status TEXT DEFAULT 'AC',
+
+    -- Evidence-specific columns
+    observation_id UUID,
 
     CONSTRAINT pk_evidence PRIMARY KEY (id),
     CONSTRAINT fk_evidence_observation FOREIGN KEY (observation_id)
-        REFERENCES observation(id)
+        REFERENCES observation(id),
+    CONSTRAINT fk_evidence_user FOREIGN KEY (uploaded_by)
+        REFERENCES "user"(id)
 );
 
-CREATE TABLE IF NOT EXISTS evidence_object (
+CREATE TABLE IF NOT EXISTS report (
+    -- Base attachment columns
     id UUID DEFAULT gen_random_uuid(),
-    evidence_id UUID,
-    object_type TEXT,
-    object_url TEXT,
-    description TEXT,
-    description_ar TEXT,
+    file TEXT,
+    file_type TEXT DEFAULT 'Other',
+    display_name TEXT DEFAULT '',
+    file_size BIGINT,
+    file_hash TEXT DEFAULT '',
+    description TEXT DEFAULT '',
+    description_ar TEXT DEFAULT '',
     uploaded_by UUID,
-    uploaded_at TIMESTAMP,
+    uploaded_at TIMESTAMP DEFAULT NOW(),
     status TEXT DEFAULT 'AC',
 
-    CONSTRAINT pk_evidence_object PRIMARY KEY (id),
-    CONSTRAINT fk_evidence_obj_evidence FOREIGN KEY (evidence_id)
-        REFERENCES evidence(id),
-    CONSTRAINT fk_evidence_obj_user FOREIGN KEY (uploaded_by)
+    -- Report-specific columns
+    report_date DATE,
+
+    CONSTRAINT pk_report_attachment PRIMARY KEY (id),
+    CONSTRAINT fk_report_attachment_user FOREIGN KEY (uploaded_by)
         REFERENCES "user"(id)
 );
 

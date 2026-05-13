@@ -1,8 +1,13 @@
 asgiref==3.11.0
 attrs==25.4.0
+azure-core==1.40.0
+azure-storage-blob==12.28.0
+bcrypt==5.0.0
 Django==5.2.9
+django-cleanup==9.0.0
 django-axes==7.0.1
 django-cors-headers==4.9.0
+django-storages==1.14.6
 djangorestframework==3.16.1
 whitenoise==6.8.2
 djangorestframework_simplejwt==5.5.1
@@ -12,6 +17,7 @@ inflection==0.5.1
 jsonschema==4.25.1
 jsonschema-specifications==2025.9.1
 mpmath==1.3.0
+paramiko==4.0.0
 psycopg2==2.9.11
 psycopg2-binary==2.9.11
 PyJWT==2.12.1

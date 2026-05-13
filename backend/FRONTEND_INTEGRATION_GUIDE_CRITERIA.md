@@ -1196,3 +1196,11 @@ graph TD
 
 **Last Updated**: 2026-02-23
 
+## Evidence
+An evidence is a file or a set of files that are uploaded to the system as a proof of an observation 
+
+An environment variable BACKEND_STORAGE should be set to the backend storage to be used 
+the default value is evidence.storage.local.LocalStorageBackend which is a local storage
+
+
+

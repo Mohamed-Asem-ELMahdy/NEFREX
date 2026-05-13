@@ -92,27 +92,39 @@ erDiagram
         enum status
     }
 
-    evidence {
-        uuid id PK
-        text title
-        text title_ar
-        uuid observation_id FK
-        text description
-        text description_ar
-        date updated_at
-        enum status
-    }
+    %% -- Attachment types (share base columns: id, file, file_type, display_name,
+    %%    file_size, file_hash, description, description_ar, uploaded_by,
+    %%    uploaded_at, status) --
 
-    evidence_object{
+    evidence{
         uuid id PK
-        uuid evidence_id FK
-        text object_type
-        text object_url
+        text file
+        text file_type
+        text display_name
+        bigint file_size
+        text file_hash
         text description
         text description_ar
         uuid uploaded_by FK
-        data uploaded_at
-        enum status
+        timestamp uploaded_at
+        text status
+        uuid observation_id FK "type-specific"
+    }
+
+    report{
+        uuid id PK
+        text file
+        text file_type
+        text display_name
+        bigint file_size
+        text file_hash
+        text description
+        text description_ar
+        uuid uploaded_by FK
+        timestamp uploaded_at
+        text status
+        varchar report_title "type-specific"
+        date report_date "type-specific"
     }
 
     organization_unit {
@@ -218,9 +230,8 @@ erDiagram
     user }|--|| organization_unit : "belongs to" 
 
     user ||--o{ system_output : "generates"
-    user ||--o{ evidence_object : "uploads"
-
-    evidence ||--|{ evidence_object : "contains"
+    evidence }o--|| user : "uploaded by"
+    report_attachment }o--|| user : "uploaded by"
 
     permission ||--|{ object_permission : "granted on"
 

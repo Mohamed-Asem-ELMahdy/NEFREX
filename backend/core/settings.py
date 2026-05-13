@@ -36,8 +36,11 @@ INSTALLED_APPS = [
     'users',
     'tasks',
     'tracing',
+    'attachments',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
+    'django_cleanup.apps.CleanupConfig',
+    'storages',
 ]
 #############################
 
@@ -128,6 +131,9 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Media files
+MEDIA_URL = 'media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
@@ -139,11 +145,13 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_PARSER_CLASSES': [
         'rest_framework.parsers.JSONParser',
+        'rest_framework.parsers.MultiPartParser',
+        'rest_framework.parsers.FormParser',
     ],
 }
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=int(os.getenv('ACCESS_TOKEN_LIFETIME', 5))),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
     'UPDATE_LAST_LOGIN': True,
     'ALGORITHM': 'HS256',  # default BTW
@@ -340,3 +348,15 @@ TASKS_PUBLISHER = 'tasks.publishers.in_memory_publisher.publisher'
 
 
 TRACE_REPOSITORY = 'tracing.repositories.database.DBTraceRepository'
+
+# Storage Settings
+# Set these environment variables in the .env file with your Azure Storage account credentials
+DEFAULT_FILE_STORAGE = os.getenv('DEFAULT_FILE_STORAGE', 'django.core.files.storage.FileSystemStorage')
+AZURE_CONTAINER = os.getenv('AZURE_CONTAINER', 'nefrex-storage')
+STORAGES = {
+    'default': {'BACKEND': DEFAULT_FILE_STORAGE},
+    'staticfiles': {
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+    },
+}
+AZURE_CONNECTION_STRING = os.getenv('AZURE_CONNECTION_STRING', '')
