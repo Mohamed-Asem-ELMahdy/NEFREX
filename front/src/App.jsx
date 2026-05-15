@@ -22,6 +22,7 @@ import KPIs from "./pages/KPIs";
 import OrganizationUnits from "./pages/OrganizationUnits";
 import About from "./pages/About";
 import Observations from "./pages/Observations";
+import Tasks from "./pages/Tasks";
 
 export default function App() {
     return (
@@ -73,10 +74,7 @@ export default function App() {
                                         path="/evidence"
                                         element={<div>صفحة الأدلة (قريباً)</div>}
                                     />
-                                    <Route
-                                        path="/workflow"
-                                        element={<div>صفحة سير العمل (قريباً)</div>}
-                                    />
+                                    <Route path="/tasks" element={<Tasks />} />
 
                                     {/* Intelligent Institutional Enablement Pages */}
                                     <Route

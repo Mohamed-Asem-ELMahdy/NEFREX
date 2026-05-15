@@ -57,14 +57,30 @@ export default function Capabilities() {
             value: value,
         }));
     }, [_]);
-    const { data: standards = [], isLoading: isStandardsLoading } = useStandards();
-    const { data: capabilities = [], isLoading: isCapabilitiesLoading, error } = useCapabilities();
+    const {
+        data: standards = [],
+        isLoading: isStandardsLoading,
+        refetch: refetchStandards,
+        isFetching: isRefetchingStandards,
+    } = useStandards();
+    const {
+        data: capabilities = [],
+        isLoading: isCapabilitiesLoading,
+        error,
+        refetch: refetchCapabilities,
+        isFetching: isRefetchingCapabilities,
+    } = useCapabilities();
     const { createMutation, updateMutation, toggleStatusMutation, deleteMutation } =
         useCapabilityMutations();
 
     // --- 4. Derived State ---
     const isSaving = createMutation.isPending || updateMutation.isPending;
     const isInitialLoading = isStandardsLoading || isCapabilitiesLoading;
+    const isFetching = isRefetchingStandards || isRefetchingCapabilities;
+    const handleRetryAll = async () => {
+        // This fires both at the same time and waits for both to settle
+        await Promise.all([refetchStandards(), refetchCapabilities()]);
+    };
 
     // --- 5. LOOKUPS & MEMOS ---
     const lookupData = useMemo(() => {
@@ -339,6 +355,8 @@ export default function Capabilities() {
                         data={capabilities}
                         loading={isInitialLoading}
                         error={error ? error.message : null}
+                        fetching={isFetching}
+                        retry={handleRetryAll}
                         onEdit={handleEditModal}
                         onUpdateStatus={handleToggleStatus}
                         onDelete={handleDelete}

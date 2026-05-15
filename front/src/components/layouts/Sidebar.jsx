@@ -121,7 +121,7 @@ export default function Sidebar({ className }) {
                     path: "/observations",
                 },
                 { icon: FileText, label: _("evidence"), id: "evidence", path: "/evidence" },
-                { icon: ClipboardList, label: _("workflow"), id: "workflow", path: "/workflow" },
+                { icon: ClipboardList, label: _("tasks"), id: "tasks", path: "/tasks" },
             ],
         },
         {

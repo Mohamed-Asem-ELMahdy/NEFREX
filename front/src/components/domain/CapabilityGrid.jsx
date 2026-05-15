@@ -8,6 +8,8 @@ export default function CapabilityGrid({
     data,
     loading,
     error,
+    fetching,
+    retry,
     onEdit,
     onUpdateStatus,
     activeStandards,
@@ -89,7 +91,8 @@ export default function CapabilityGrid({
                 <AlertCircle size={32} className="mb-2" />
                 <p>{error}</p>
                 <button
-                    onClick={() => window.location.reload()}
+                    onClick={retry}
+                    disabled={fetching}
                     className="mt-4 text-sm underline hover:text-red-700"
                 >
                     إعادة المحاولة

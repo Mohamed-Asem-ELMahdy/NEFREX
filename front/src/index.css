@@ -68,6 +68,7 @@
     --color-brand-input-placeholder: theme(colors.neutral.400); /* input-placeholder */
     --color-brand-bg-window: var(--color-sand); /* window-background */
     --color-brand-danger: theme(colors.red.600); /* Logout/Alerts */
+    --color-brand-table-header: oklch(0.82 0.03 260); /* table header */
 }
 
 /* ------------------------------------------------ DARK MODE VALUES (Default) ------------------------------------------------ */
@@ -124,6 +125,7 @@
     --color-brand-input-placeholder: theme(colors.neutral.500); /* input-placeholder */
     --color-brand-bg-window: theme(colors.neutral.700); /* window-background */
     --color-brand-danger: theme(colors.red.600); /* Logout/Alerts */
+    --color-brand-table-header: oklch(0.25 0.02 260); /* table header */
 
     /* ---------------- OTHER COLORS ---------------- */
     /* Red */
@@ -416,4 +418,183 @@ body {
     animation: fadeInUp 0.6s ease-out both;
 
     animation-delay: calc(var(--section-idx) * 200ms);
+}
+
+/* ----------------- flatpickr Custom Styles ---------------- */
+
+/* ++++++++++++++++++ light & dark mode ++++++++++++++++++ */
+
+/* Kill the selection highlight (the blue tint over the numbers) */
+.flatpickr-time input::selection,
+.flatpickr-current-month input.cur-year::selection {
+    background: transparent !important;
+}
+
+/* Disable all pointer events on the year and time text fields */
+.flatpickr-time input,
+.flatpickr-current-month input.cur-year {
+    cursor: default !important;
+    pointer-events: none;
+}
+
+/* Re-enable pointer events for the arrows so they stay clickable */
+.flatpickr-time .numInputWrapper span,
+.flatpickr-current-month .numInputWrapper span {
+    pointer-events: auto !important;
+}
+
+/* Change the font family for datepicker */
+.flatpickr-calendar,
+.flatpickr-month,
+.flatpickr-current-month,
+.flatpickr-current-month span.cur-month,
+.flatpickr-monthDropdown-months,
+.numInput.cur-year,
+.flatpickr-time input,
+.flatpickr-time .flatpickr-am-pm {
+    font-family: inherit !important;
+    font-weight: 500 !important;
+}
+
+/* If the language is Arabic (RTL), force text to the LEFT */
+[dir="rtl"] .flatpickr-calendar .flatpickr-monthDropdown-months {
+    text-align: right;
+}
+
+/* If the language is English (LTR), force text to the RIGHT */
+[dir="ltr"] .flatpickr-calendar .flatpickr-monthDropdown-months {
+    text-align: left;
+}
+
+/* Center the text inside the Dropdown */
+.flatpickr-calendar .flatpickr-monthDropdown-months {
+    text-align-last: center !important;
+}
+
+/* Change the color & background color of (Month - Year - The Weekday Labels - The Container for Weekdays) */
+.flatpickr-calendar .flatpickr-month,
+.flatpickr-calendar .flatpickr-weekday,
+.flatpickr-calendar .flatpickr-weekdays {
+    background: var(--color-brand-table-header);
+    color: var(--color-brand-text-main);
+}
+
+/* Change the color of up arrows for (hours - minuts - year) */
+.flatpickr-calendar .flatpickr-time .numInputWrapper .arrowUp::after,
+.flatpickr-calendar .numInputWrapper span.arrowUp::after {
+    border-bottom-color: var(--color-brand-text-main);
+}
+
+/* Change the color of down arrows for (hours - minuts - year) */
+.flatpickr-calendar .flatpickr-time .numInputWrapper .arrowDown::after,
+.flatpickr-calendar .numInputWrapper span.arrowDown:after {
+    border-top-color: var(--color-brand-text-main);
+}
+
+/* Change the color of the next and prev month arrow */
+.flatpickr-calendar .flatpickr-prev-month svg,
+.flatpickr-calendar .flatpickr-next-month svg {
+    fill: var(--color-brand-text-main);
+}
+
+/* Change the color of the next and prev month arrow when hover */
+.flatpickr-calendar .flatpickr-prev-month:hover svg,
+.flatpickr-calendar .flatpickr-next-month:hover svg {
+    fill: var(--color-primary-500);
+}
+
+/* Change the color of the selected day */
+.flatpickr-calendar .flatpickr-day.selected:hover,
+.flatpickr-calendar .flatpickr-day.selected {
+    background: var(--color-primary-500) !important;
+    border-color: var(--color-primary-500) !important;
+}
+
+/* Change the color of the time input when focus */
+.flatpickr-calendar .flatpickr-time input:focus,
+.flatpickr-calendar .flatpickr-time .flatpickr-am-pm:focus {
+    background: transparent;
+}
+
+/* Change the color of the input year when hover */
+.flatpickr-calendar .numInputWrapper:hover .cur-year {
+    background: var(--color-brand-table-header);
+}
+
+/* Change the background color of the option in month list when hover */
+.flatpickr-calendar .flatpickr-monthDropdown-months:hover {
+    background: transparent;
+}
+
+/* Change the border-color of today date */
+.flatpickr-calendar .flatpickr-day.today {
+    border-color: var(--color-slate-400);
+}
+
+/* Change the border-color of today date when hover */
+.flatpickr-calendar .flatpickr-day.today:hover {
+    background: var(--color-slate-400);
+    border-color: var(--color-slate-400);
+}
+
+/* +++++++++++++++++++ dark mode only ++++++++++++++++++++ */
+
+/* Change the Color of (days-colon-am/pm-hours-minuts) */
+.flatpickr-calendar.dark .flatpickr-day,
+.flatpickr-calendar.dark .flatpickr-time .flatpickr-time-separator,
+.flatpickr-calendar.dark .flatpickr-time .flatpickr-am-pm,
+.flatpickr-calendar.dark .flatpickr-time input {
+    color: var(--color-brand-text-main);
+}
+
+/* Change the color of The separator line between time and date */
+.flatpickr-calendar.dark .flatpickr-time {
+    border-color: var(--color-gray-400);
+}
+
+/* Change the color of background and shadow of date */
+.flatpickr-calendar.dark {
+    background: var(--color-white);
+    box-shadow: 0 0 0 1px var(--color-gray-400);
+}
+
+/* Change the color of the arrow that points up */
+.flatpickr-calendar.dark.arrowTop:before,
+.flatpickr-calendar.dark.arrowTop:after {
+    border-bottom-color: var(--color-gray-400);
+}
+
+/* Change the color of the arrow that points down */
+.flatpickr-calendar.dark.arrowBottom:before,
+.flatpickr-calendar.dark.arrowBottom:after {
+    border-top-color: var(--color-gray-400);
+}
+
+/* Change the color of the days in the next & prev month */
+.flatpickr-calendar.dark .flatpickr-day.prevMonthDay,
+.flatpickr-calendar.dark .flatpickr-day.nextMonthDay {
+    color: var(--color-neutral-500);
+}
+
+/* Change the background color of time input when hover */
+.flatpickr-calendar.dark .flatpickr-time .numInputWrapper:hover,
+.flatpickr-calendar.dark .flatpickr-time .flatpickr-am-pm:hover {
+    background: var(--color-neutral-300);
+}
+
+/* Chnage the background & border color of day when hover */
+.flatpickr-calendar.dark .flatpickr-day:hover {
+    background: var(--color-neutral-300);
+    border-color: var(--color-neutral-300);
+}
+
+/* Change the background color of the option in month list */
+.flatpickr-calendar.dark .flatpickr-monthDropdown-month {
+    background: var(--color-white);
+}
+
+/* Change the color of the selected day in prev & next month */
+.flatpickr-calendar.dark .flatpickr-day.prevMonthDay.selected,
+.flatpickr-calendar.dark .flatpickr-day.nextMonthDay.selected {
+    color: var(--color-brand-text-main);
 }

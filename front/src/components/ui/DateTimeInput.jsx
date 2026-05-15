@@ -1,5 +1,14 @@
-import React, { useRef } from "react";
-import { Info, CircleAlert, CheckCircle, TriangleAlert, Calendar } from "lucide-react";
+import { useRef } from "react";
+import {
+    Info,
+    CircleAlert,
+    CheckCircle,
+    TriangleAlert,
+    Calendar,
+    CalendarClock,
+    Clock,
+} from "lucide-react";
+import DateTimePicker from "./DateTimePicker";
 
 // 1. CONSTANTS & CONFIG (Static - Move outside component)
 const ICONS = { default: Info, error: CircleAlert, success: CheckCircle, warning: TriangleAlert };
@@ -21,7 +30,7 @@ const STATES = {
     success:
         "bg-transparent hover:bg-green-50  focus:bg-green-50  text-green-500   hover:text-neutral-900 focus:text-neutral-900 border border-green-500  ",
 };
-const INPUT_BASE_STYLE = `w-full transition-all duration-300 ease-out outline-none font-sans font-normal placeholder-brand-placeholder hover:cursor-pointer focus:cursor-text 
+const INPUT_BASE_STYLE = `w-full transition-all duration-300 ease-out outline-none font-sans font-normal placeholder-brand-placeholder hover:cursor-pointer focus:cursor-pointer 
                             disabled:placeholder-slate-500 disabled:bg-slate-200 disabled:text-slate-500 disabled:border-slate-200`;
 const ICON_COLORS = {
     default: "text-neutral-900",
@@ -37,11 +46,23 @@ const MSG_COLORS = {
     success: "text-green-600",
 };
 
-export default function DateInput({
+const getPlaceHolder = (is24Hour, dateOnly, timeOnly) => {
+    const timeFmt = is24Hour ? "HH:mm" : "HH:mm AM";
+
+    if (timeOnly) return timeFmt;
+    if (dateOnly) return "YYYY-MM-DD";
+
+    return `YYYY-MM-DD ${timeFmt}`; // Default: Date + Time
+};
+
+export default function DateTimeInput({
     size = "l", //{ l, m, s }
     shape = "rectangle", //{ rectangle, circle }
-    placeholder = "placeholder", //{ text displayed inside the input field }
+    placeholder, //{ text displayed inside the input field }
     disabled = false, //{ true, false }
+    dateOnly = false, //{ to display date only }
+    timeOnly = false, //{ to display time only }
+    is24Hour = false, //{ to make time 24 hours }
     min = "0000-01-01", //{ minimum date user can enter }
     max = "9999-01-01", //{ maximum date user can enter }
     state = "default", //{ default, error, warning, success }
@@ -53,43 +74,63 @@ export default function DateInput({
 }) {
     // 2. STATES & REFS
     const inputRef = useRef(null);
+    const pickerRef = useRef(null);
 
     // 3. DERIVED VALUES (Calculated every render)
     const StateIcon = ICONS[state] || ICONS.default;
     const iconColor = disabled ? ICON_COLORS.disabled : ICON_COLORS[state] || ICON_COLORS.default;
     const msgColors = MSG_COLORS[disabled ? "default" : state];
     const wrapperClasses = `relative w-full group ${className}`;
+    const activePlaceholder = placeholder ?? getPlaceHolder(is24Hour, dateOnly, timeOnly);
+    const ModeIcon = dateOnly ? Calendar : timeOnly ? Clock : CalendarClock;
 
     // 4. HANDLERS
     const openCalendar = (e) => {
         e.preventDefault();
+        e.stopPropagation();
+
         if (!inputRef.current || disabled) return;
-        inputRef.current.focus();
-        if (inputRef.current.showPicker) inputRef.current.showPicker();
+
+        if (pickerRef.current.isOpen()) {
+            pickerRef.current.close();
+        } else {
+            // Ensure input has focus when opening for accessibility
+            inputRef.current?.focus();
+            pickerRef.current.open();
+        }
     };
 
     return (
         <div className={wrapperClasses}>
             <div className="relative">
-                {/* CSS to hide native calendar indicator */}
-                <style>{`input[type="date"]::-webkit-calendar-picker-indicator { display: none; -webkit-appearance: none; }`}</style>
-
                 <input
-                    type="date"
-                    className={`${INPUT_BASE_STYLE} ${SIZES[size]} ${SHAPES[shape]} ${STATES[state]}`}
-                    placeholder={placeholder}
+                    type="text"
+                    className={`${INPUT_BASE_STYLE} ${SIZES[size]} ${SHAPES[shape]} ${STATES[state]} rtl:text-right ltr:text-left [unicode-bidi:plaintext]`}
+                    placeholder={activePlaceholder}
                     disabled={disabled}
                     value={value}
                     ref={inputRef}
-                    onBlur={onBlur}
-                    onChange={onChange}
-                    min={min}
-                    max={max}
+                    readOnly={true}
+                    onMouseDown={openCalendar}
                 />
 
-                <Calendar
+                <ModeIcon
                     className={`absolute end-2 top-1/2 -translate-y-1/2 w-4 h-4 cursor-pointer outline-none ${iconColor}`}
                     onMouseDown={openCalendar}
+                />
+
+                <DateTimePicker
+                    ref={pickerRef}
+                    inputRef={inputRef}
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                    dateOnly={dateOnly}
+                    timeOnly={timeOnly}
+                    is24Hour={is24Hour}
+                    min={min}
+                    max={max}
+                    isDateInput={true}
                 />
             </div>
             {message && (

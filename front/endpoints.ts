@@ -40,6 +40,9 @@ export const END_POINTS = {
     USERS: {
         GET_ALL: "api/v1/users/users",
         GET_BY_ID: "api/v1/users/getuser/{id}",
+        CREATE: "api/v1/users/users/register",
+        UPDATE: "api/v1/users/users/{id}",
+        DELETE: "api/v1/users/users/{id}",
     },
     ORGANIZATION_UNITS: {
         MAIN: "api/v1/accounts/organization-unit",
@@ -60,5 +63,29 @@ export const END_POINTS = {
         CREATE: "/api/v1/kpis/observations/",
         UPDATE: "/api/v1/kpis/observations/{id}/",
         DELETE: "/api/v1/kpis/observations/{id}/",
+    },
+    TASKS: {
+        MAIN: "api/v1/tasks/",
+        GET_ALL: "api/v1/tasks/",
+        GET_BY_ID: "api/v1/tasks/{id}/",
+        CREATE: "api/v1/tasks/",
+        UPDATE: "api/v1/tasks/{id}/",
+        DELETE: "api/v1/tasks/{id}/",
+    },
+    CRITERIA: {
+        MAIN: "api/v1/criteria/criterion/",
+        GET_ALL: "api/v1/criteria/criterion/",
+        GET_BY_CODE: "api/v1/criteria/criterion/{code}/",
+        CREATE: "api/v1/criteria/criterion/",
+        UPDATE: "api/v1/criteria/criterion/{code}/",
+        DELETE: "api/v1/criteria/criterion/{code}/",
+    },
+    CAPABILITIES: {
+        MAIN: "api/v1/criteria/capability/",
+        GET_ALL: "api/v1/criteria/capability/",
+        GET_BY_CODE: "api/v1/criteria/capability/{code}/",
+        CREATE: "api/v1/criteria/capability/",
+        UPDATE: "api/v1/criteria/capability/{code}/",
+        DELETE: "api/v1/criteria/capability/{code}/",
     },
 };

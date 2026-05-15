@@ -9,65 +9,87 @@ export const STANDARD_KEYS = {
 export const useStandards = () => {
     return useQuery({
         queryKey: STANDARD_KEYS.all,
-        queryFn: async () => {
-            const res = await standardService.getAll();
-            if (!res.success) throw new Error("حدث خطأ أثناء تحميل البيانات");
-            return res.data || [];
-        },
+        queryFn: () => standardService.getAll(),
     });
 };
 
 export const useStandardMutations = () => {
     const queryClient = useQueryClient();
 
-    // 1. Create Mutation
+    // Helper to handle rolling back the cache if an optimistic update fails
+    const rollback = (context) => {
+        if (context?.previousData) {
+            queryClient.setQueryData(STANDARD_KEYS.all, context.previousData);
+        }
+    };
+
+    // 1. Create
     const createMutation = useMutation({
-        mutationFn: async (payload) => {
-            const res = await standardService.create(payload);
-            if (!res.success) throw new Error(res.message || "حدث خطأ أثناء الإضافة");
-            return res.data;
-        },
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.all }); // Refresh the list
-        },
+        mutationFn: (payload) => standardService.create(payload),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.all }), // Refetch the list after creating a new standard
     });
 
-    // 2. Update Mutation
+    // 2. Update (OPTIMISTIC)
     const updateMutation = useMutation({
-        mutationFn: async ({ code, payload }) => {
-            const res = await standardService.update(code, payload);
-            if (!res.success) throw new Error(res.message || "حدث خطأ أثناء التعديل");
-            return res.data;
+        mutationFn: ({ code, payload }) => standardService.update(code, payload),
+        onMutate: async ({ code, payload }) => {
+            await queryClient.cancelQueries({ queryKey: STANDARD_KEYS.all });
+            const previousData = queryClient.getQueryData(STANDARD_KEYS.all);
+
+            queryClient.setQueryData(STANDARD_KEYS.all, (old) =>
+                old?.map((s) => (String(s.code) === String(code) ? { ...s, ...payload } : s))
+            );
+
+            return { previousData };
         },
-        onSuccess: (_, payload) => {
-            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.all }); // Refresh the list
-            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.detail(payload.code) }); // Refresh the specific detail cache
+        onError: (err, variables, context) => rollback(context),
+        onSettled: (data, error, variables) => {
+            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.all }); // Refetch the list to ensure we have the latest data
+            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.detail(variables.code) }); // Refetch the detail query for the updated standard
         },
     });
 
-    // 3. Toggle Status
+    // 3. Toggle Status (OPTIMISTIC)
     const toggleStatusMutation = useMutation({
-        mutationFn: async ({ code, nextStatus }) => {
-            const res = await standardService.update(code, { status: nextStatus });
-            if (!res.success) throw new Error(res.message || "حدث خطأ أثناء تحديث الحالة");
-            return res.data;
+        mutationFn: ({ code, nextStatus }) => standardService.update(code, { status: nextStatus }),
+        onMutate: async ({ code, nextStatus }) => {
+            await queryClient.cancelQueries({ queryKey: STANDARD_KEYS.all });
+            const previousData = queryClient.getQueryData(STANDARD_KEYS.all);
+
+            queryClient.setQueryData(STANDARD_KEYS.all, (old) =>
+                old?.map((s) =>
+                    String(s.code) === String(code) ? { ...s, status: nextStatus } : s
+                )
+            );
+
+            return { previousData };
         },
-        onSuccess: (_, item) => {
-            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.all }); // Refresh the list
-            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.detail(item.code) }); // Refresh the specific detail cache
+        onError: (err, variables, context) => rollback(context),
+        onSettled: (data, error, variables) => {
+            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.all }); // Refetch the list to ensure we have the latest data
+            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.detail(variables.code) }); // Refetch the detail query for the updated standard
         },
     });
 
-    // 4. Delete Mutation
+    // 4. Delete (OPTIMISTIC)
     const deleteMutation = useMutation({
-        mutationFn: async (code) => {
-            const res = await standardService.delete(code);
-            if (!res.success) throw new Error(res.message || "حدث خطأ أثناء الحذف");
-            return res.data;
+        mutationFn: (code) => standardService.delete(code),
+        onMutate: async (code) => {
+            await queryClient.cancelQueries({ queryKey: STANDARD_KEYS.all });
+            const previousData = queryClient.getQueryData(STANDARD_KEYS.all);
+
+            queryClient.setQueryData(STANDARD_KEYS.all, (old) =>
+                old?.filter((s) => String(s.code) !== String(code))
+            );
+
+            return { previousData };
         },
+        onError: (err, variables, context) => rollback(context),
         onSuccess: (_, code) => {
-            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.all }); // Refresh the list
-            queryClient.removeQueries({ queryKey: STANDARD_KEYS.detail(code) }); // delete the specific detail cache
+            queryClient.removeQueries({ queryKey: STANDARD_KEYS.detail(code) });
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({ queryKey: STANDARD_KEYS.all }); // Refetch the list to ensure we have the latest data
         },
     });
 

@@ -175,4 +175,4 @@ class TaskDetailView(TaskFilterMixin, APIView):
         except Task.DoesNotExist:
             return Response({'error': f'Task with id {pk} does not exist'}, status=404)
 
-        return Response({'message': 'Task deleted successfully'}, status=204)
+        return Response(status=204)

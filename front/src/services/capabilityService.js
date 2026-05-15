@@ -1,81 +1,37 @@
-const API_BASE_URL = "/api/v1/criteria/capability";
+import { fetchClient } from "@/utils/fetchClient";
+import { END_POINTS } from "@/../endpoints";
 
-// Helper to handle consistent returns
-const handleResponse = async (res) => {
-    // 1. For DELETE or empty responses
-    if (res.status === 204) return { success: true, data: null };
-
-    // 2. Handle 404
-    if (res.status === 404) return { success: false, status: 404, error: "Not Found" };
-
-    // 3. Try to get the text first to see if a body actually exists
-    const text = await res.text();
-    const data = text ? JSON.parse(text) : null;
-
-    // 4. Handle Errors (Non-2xx status codes)
-    if (!res.ok) {
-        return {
-            success: false,
-            status: res.status,
-            data: data?.detail || data?.details || "Request failed",
-        };
-    }
-
-    // 5. Success
-    return { success: true, data };
-};
+const API_ENDPOINT = END_POINTS.CAPABILITIES;
 
 export const capabilityService = {
     getAll: async () => {
-        try {
-            const res = await fetch(`${API_BASE_URL}/`);
-            return await handleResponse(res);
-        } catch (err) {
-            return { success: false, error: err.message };
-        }
+        return await fetchClient(API_ENDPOINT.GET_ALL);
     },
 
     getByCode: async (code) => {
-        try {
-            const res = await fetch(`${API_BASE_URL}/${code}/`);
-            return await handleResponse(res);
-        } catch (err) {
-            return { success: false, error: err.message };
-        }
+        const url = API_ENDPOINT.GET_BY_CODE.replace("{code}", code);
+        return await fetchClient(url);
     },
 
     create: async (payload) => {
-        try {
-            const res = await fetch(`${API_BASE_URL}/`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload),
-            });
-            return await handleResponse(res);
-        } catch (err) {
-            return { success: false, error: err.message };
-        }
+        return await fetchClient(API_ENDPOINT.CREATE, {
+            method: "POST",
+            body: JSON.stringify(payload),
+        });
     },
 
     update: async (code, payload) => {
-        try {
-            const res = await fetch(`${API_BASE_URL}/${code}/`, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload),
-            });
-            return await handleResponse(res);
-        } catch (err) {
-            return { success: false, error: err.message };
-        }
+        const url = API_ENDPOINT.UPDATE.replace("{code}", code);
+        return await fetchClient(url, {
+            method: "PATCH",
+            body: JSON.stringify(payload),
+        });
     },
 
     delete: async (code) => {
-        try {
-            const res = await fetch(`${API_BASE_URL}/${code}/`, { method: "DELETE" });
-            return await handleResponse(res);
-        } catch (err) {
-            return { success: false, error: err.message };
-        }
+        const url = API_ENDPOINT.DELETE.replace("{code}", code);
+        return await fetchClient(url, {
+            method: "DELETE",
+        });
     },
 };

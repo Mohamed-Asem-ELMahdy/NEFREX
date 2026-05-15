@@ -3,7 +3,16 @@ import StandardCard from "./StandardCard";
 import { useTranslation } from "react-i18next";
 import { Loader2, AlertCircle } from "lucide-react";
 
-export default function StandardGrid({ data, loading, error, onEdit, onUpdateStatus, onDelete }) {
+export default function StandardGrid({
+    data,
+    loading,
+    error,
+    fetching,
+    retry,
+    onEdit,
+    onUpdateStatus,
+    onDelete,
+}) {
     const { t: _, i18n } = useTranslation();
     const isAr = i18n.language === "ar";
     // 1. DERIVED VALUES (Calculated every render)
@@ -34,7 +43,8 @@ export default function StandardGrid({ data, loading, error, onEdit, onUpdateSta
                 <AlertCircle size={32} className="mb-2" />
                 <p>{_("error_loading")}</p>
                 <button
-                    onClick={() => window.location.reload()}
+                    onClick={retry}
+                    disabled={fetching}
                     className="mt-4 text-sm underline hover:text-red-700"
                 >
                     {_("retry")}

@@ -55,12 +55,23 @@ export default function Standards() {
             value: value,
         }));
     }, [_]);
-    const { data: standards = [], isLoading, error } = useStandards();
+    const {
+        data: standards = [],
+        isLoading,
+        error,
+        refetch: refetchStandards,
+        isFetching: isRefetchingStandards,
+    } = useStandards();
     const { createMutation, updateMutation, toggleStatusMutation, deleteMutation } =
         useStandardMutations();
 
     // --- 4. Derived State ---
     const isSaving = createMutation.isPending || updateMutation.isPending;
+    const isFetching = isRefetchingStandards;
+    const handleRetryAll = async () => {
+        // This fires both at the same time and waits for both to settle
+        await Promise.all([refetchStandards()]);
+    };
 
     // --- 5. LOOKUPS & MEMOS ---
     const lookupData = useMemo(() => {
@@ -310,6 +321,8 @@ export default function Standards() {
                         data={standards}
                         loading={isLoading}
                         error={error ? error.message : null}
+                        fetching={isFetching}
+                        retry={handleRetryAll}
                         onEdit={handleEditModal}
                         onUpdateStatus={handleToggleStatus}
                         onDelete={handleDelete}

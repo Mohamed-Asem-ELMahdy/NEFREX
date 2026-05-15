@@ -9,65 +9,88 @@ export const CAPABILITY_KEYS = {
 export const useCapabilities = () => {
     return useQuery({
         queryKey: CAPABILITY_KEYS.all,
-        queryFn: async () => {
-            const res = await capabilityService.getAll();
-            if (!res.success) throw new Error("حدث خطأ أثناء تحميل القدرات");
-            return res.data || [];
-        },
+        queryFn: () => capabilityService.getAll(),
     });
 };
 
 export const useCapabilityMutations = () => {
     const queryClient = useQueryClient();
 
-    // 1. Create Mutation
+    // Helper to handle rolling back the cache if an optimistic update fails
+    const rollback = (context) => {
+        if (context?.previousData) {
+            queryClient.setQueryData(CAPABILITY_KEYS.all, context.previousData);
+        }
+    };
+
+    // 1. Create
     const createMutation = useMutation({
-        mutationFn: async (payload) => {
-            const res = await capabilityService.create(payload);
-            if (!res.success) throw new Error(res.message || "حدث خطأ أثناء الإضافة");
-            return res.data;
-        },
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.all }); // Refresh the list
-        },
+        mutationFn: (payload) => capabilityService.create(payload),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.all }), // Refetch the list after creating a new capability
     });
 
-    // 2. Update Mutation
+    // 2. Update (OPTIMISTIC)
     const updateMutation = useMutation({
-        mutationFn: async ({ code, payload }) => {
-            const res = await capabilityService.update(code, payload);
-            if (!res.success) throw new Error(res.message || "حدث خطأ أثناء التعديل");
-            return res.data;
+        mutationFn: ({ code, payload }) => capabilityService.update(code, payload),
+        onMutate: async ({ code, payload }) => {
+            await queryClient.cancelQueries({ queryKey: CAPABILITY_KEYS.all });
+            const previousData = queryClient.getQueryData(CAPABILITY_KEYS.all);
+
+            queryClient.setQueryData(CAPABILITY_KEYS.all, (old) =>
+                old?.map((c) => (String(c.code) === String(code) ? { ...c, ...payload } : c))
+            );
+
+            return { previousData };
         },
-        onSuccess: (_, payload) => {
-            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.all }); // Refresh the list
-            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.detail(payload.code) }); // Refresh the specific detail cache
+        onError: (err, variables, context) => rollback(context),
+        onSettled: (data, error, variables) => {
+            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.all }); // Refetch the list to ensure we have the latest data
+            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.detail(variables.code) }); // Refetch the detail query for the updated capability
         },
     });
 
-    // 3. Toggle Status
+    // 3. Toggle Status (OPTIMISTIC)
     const toggleStatusMutation = useMutation({
-        mutationFn: async ({ code, nextStatus }) => {
-            const res = await capabilityService.update(code, { status: nextStatus });
-            if (!res.success) throw new Error(res.message || "حدث خطأ أثناء تحديث الحالة");
-            return res.data;
+        mutationFn: ({ code, nextStatus }) =>
+            capabilityService.update(code, { status: nextStatus }),
+        onMutate: async ({ code, nextStatus }) => {
+            await queryClient.cancelQueries({ queryKey: CAPABILITY_KEYS.all });
+            const previousData = queryClient.getQueryData(CAPABILITY_KEYS.all);
+
+            queryClient.setQueryData(CAPABILITY_KEYS.all, (old) =>
+                old?.map((c) =>
+                    String(c.code) === String(code) ? { ...c, status: nextStatus } : c
+                )
+            );
+
+            return { previousData };
         },
-        onSuccess: (_, item) => {
-            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.all }); // Refresh the list
-            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.detail(item.code) }); // Refresh the specific detail cache
+        onError: (err, variables, context) => rollback(context),
+        onSettled: (data, error, variables) => {
+            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.all }); // Refetch the list to ensure we have the latest data
+            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.detail(variables.code) }); // Refetch the detail query for the updated capability
         },
     });
 
-    // 4. Delete Mutation
+    // 4. Delete (OPTIMISTIC)
     const deleteMutation = useMutation({
-        mutationFn: async (code) => {
-            const res = await capabilityService.delete(code);
-            if (!res.success) throw new Error(res.message || "حدث خطأ أثناء الحذف");
-            return res.data;
+        mutationFn: (code) => capabilityService.delete(code),
+        onMutate: async (code) => {
+            await queryClient.cancelQueries({ queryKey: CAPABILITY_KEYS.all });
+            const previousData = queryClient.getQueryData(CAPABILITY_KEYS.all);
+
+            queryClient.setQueryData(CAPABILITY_KEYS.all, (old) =>
+                old?.filter((c) => String(c.code) !== String(code))
+            );
+
+            return { previousData };
         },
+        onError: (err, variables, context) => rollback(context),
         onSuccess: (_, code) => {
-            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.all }); // Refresh the list
-            queryClient.removeQueries({ queryKey: CAPABILITY_KEYS.detail(code) }); // Refresh the specific detail cache
+            queryClient.removeQueries({ queryKey: CAPABILITY_KEYS.detail(code) });
+        },
+        onSettled: () => {
+            queryClient.invalidateQueries({ queryKey: CAPABILITY_KEYS.all }); // Refetch the list to ensure we have the latest data
         },
     });
 
