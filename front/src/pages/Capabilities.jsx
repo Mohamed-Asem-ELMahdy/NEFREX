@@ -3,11 +3,12 @@ import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 
-// Context & Validations & Hooks
+// Context & Validations & Hooks & types
 import { useLayout } from "../context/LayoutContext";
 import * as validators from "../validations/capabilityValidations";
 import { useStandards } from "../hooks/useStandards";
 import { useCapabilities, useCapabilityMutations } from "../hooks/useCapabilities";
+import { Status, StatusTranslationKey } from "../types/enums";
 
 // Components
 import Text from "../components/ui/Text";
@@ -50,11 +51,12 @@ export default function Capabilities() {
     const [exitDirection, setExitDirection] = useState("bottom");
 
     // --- 3. Data & Mutations ---
-    const statusMap = [
-        { label: _("active"), value: "AC" },
-        { label: _("inactive"), value: "NA" },
-        { label: _("pending"), value: "PN" },
-    ];
+    const statusMap = useMemo(() => {
+        return Object.values(Status).map((value) => ({
+            label: _(StatusTranslationKey[value]),
+            value: value,
+        }));
+    }, [_]);
     const { data: standards = [], isLoading: isStandardsLoading } = useStandards();
     const { data: capabilities = [], isLoading: isCapabilitiesLoading, error } = useCapabilities();
     const { createMutation, updateMutation, toggleStatusMutation, deleteMutation } =

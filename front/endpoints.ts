@@ -53,4 +53,12 @@ export const END_POINTS = {
         ADD_USERS: "api/v1/accounts/organization-unit/{id}/users/add",
         REMOVE_USERS: "api/v1/accounts/organization-unit/{id}/users/remove",
     },
+    OBSERVATIONS: {
+        MAIN: "/api/v1/kpis/observations/",
+        GET_ALL: "/api/v1/kpis/observations/",
+        GET_BY_ID: "/api/v1/kpis/observations/{id}/",
+        CREATE: "/api/v1/kpis/observations/",
+        UPDATE: "/api/v1/kpis/observations/{id}/",
+        DELETE: "/api/v1/kpis/observations/{id}/",
+    },
 };
