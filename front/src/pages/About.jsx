@@ -25,10 +25,14 @@ const systemInfo = [
 const teamMembers = [
     { name: "name_of_professor", job: "job_of_professor", role: "role_of_professor" },
     { name: "name_of_grad_student", job: "job_of_grad_student", role: "role_of_grad_student" },
-    { name: "name_of_student_1", job: "job_of_student", role: "UI/UX Designer" },
+    {
+        name: "name_of_student_1",
+        job: "job_of_student",
+        role: "Front-end Developer & UI/UX Designer",
+    },
     { name: "name_of_student_2", job: "job_of_student", role: "Product Engineer" },
-    { name: "name_of_student_3", job: "job_of_student", role: "Full-Stack Developer" },
-    { name: "name_of_student_4", job: "job_of_student", role: "Frontend Developer" },
+    { name: "name_of_student_3", job: "job_of_student", role: "Software Engineer" },
+    { name: "name_of_student_4", job: "job_of_student", role: "Computer Systems Engineer" },
 ];
 
 const features = [
