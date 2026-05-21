@@ -43,11 +43,13 @@ const refreshAccessToken = async (): Promise<string | null> => {
 
     return null;
 };
-
+export interface FetchClientOptions extends RequestInit {
+    responseType?: "json" | "blob";
+}
 // TODO make fetch client class as we can implement multiple clients with different base URLs
 export const fetchClient = async (
     url: string,
-    options: RequestInit = {},
+    options: FetchClientOptions = {},
     retryCount = 0
 ): Promise<unknown> => {
     // Public endpoints that don't require authentication
@@ -73,9 +75,15 @@ export const fetchClient = async (
         }
     }
 
-    const headers: Record<string, string> = {
-        "Content-Type": "application/json",
-    };
+    const isFormData = options.body instanceof FormData;
+
+    const headers: Record<string, string> = {};
+
+    // Only set Content-Type for non-FormData requests;
+    // for FormData the browser auto-sets it with the multipart boundary
+    if (!isFormData) {
+        headers["Content-Type"] = "application/json";
+    }
 
     // Merge in any custom headers from options, excluding Authorization
     if (options.headers && typeof options.headers === "object") {
@@ -118,7 +126,15 @@ export const fetchClient = async (
     // Parse response body for both success and error responses
     let data: unknown;
     try {
-        data = await response.json();
+        if (!response.ok) {
+            const response_text = await response.text();
+            data = response_text ? JSON.parse(response_text) : null;
+        } else if (options.responseType === "blob") {
+            data = await response.blob();
+        } else {
+            const response_text = await response.text();
+            data = response_text ? JSON.parse(response_text) : null;
+        }
     } catch (error) {
         console.error("Failed to parse response", error);
         data = null;

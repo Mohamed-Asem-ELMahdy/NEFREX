@@ -1,5 +1,6 @@
 import logging
 
+from django.http import FileResponse
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -93,3 +94,29 @@ class AttachmentDetailView(APIView):
             return ErrorResponse.server_error('Delete failed')
 
         return Response(status=204)
+
+
+class AttachmentDownloadView(APIView):
+    permission_classes = [IsAuthenticated]
+    service = None
+
+    def get_object(self, file_id):
+        return self.service.model_class.objects.get(id=file_id)
+
+    def get(self, request, file_id):
+        try:
+            instance = self.get_object(file_id)
+        except self.service.model_class.DoesNotExist:
+            return ErrorResponse.not_found('Attachment')
+        try:
+            file_handle = instance.file.open('rb')
+            file_name = instance.display_name
+
+            return FileResponse(file_handle, as_attachment=True, filename=file_name)
+        except FileNotFoundError:
+            logger.exception(f'File not found: {instance.file.name}')
+            return ErrorResponse.not_found('File', 'Attachment might be deleted')
+
+        except Exception as e:
+            logger.exception(f'Download failed: {e}')
+            return ErrorResponse.server_error('Download failed')

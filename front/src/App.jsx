@@ -23,6 +23,7 @@ import OrganizationUnits from "./pages/OrganizationUnits";
 import About from "./pages/About";
 import Observations from "./pages/Observations";
 import Tasks from "./pages/Tasks";
+import Evidences from "./pages/Evidences";
 
 export default function App() {
     return (
@@ -70,10 +71,7 @@ export default function App() {
                                     {/* Operational Pages */}
                                     <Route path="/measurements" element={<Measurements />} />
                                     <Route path="/observations" element={<Observations />} />
-                                    <Route
-                                        path="/evidence"
-                                        element={<div>صفحة الأدلة (قريباً)</div>}
-                                    />
+                                    <Route path="/evidence" element={<Evidences />} />
                                     <Route path="/tasks" element={<Tasks />} />
 
                                     {/* Intelligent Institutional Enablement Pages */}

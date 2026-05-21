@@ -12,7 +12,7 @@ from attachments.serializers.evidence import (
 )
 from attachments.serializers.evidence_query_filter import EvidenceQueryFilterSerializer
 from attachments.services import evidence_service
-from attachments.views.attachment_views import AttachmentDetailView, AttachmentListView
+from attachments.views.attachment import AttachmentDetailView, AttachmentDownloadView, AttachmentListView
 
 logger = logging.getLogger(__name__)
 
@@ -105,3 +105,22 @@ class EvidenceDetailView(AttachmentDetailView):
     )
     def delete(self, request, file_id):
         return super().delete(request, file_id)
+
+
+class EvidenceDownloadView(AttachmentDownloadView):
+    service = evidence_service
+
+    def get_object(self, file_id):
+        return Evidence.objects.select_related('observation', 'uploaded_by').get(id=file_id)
+
+    @extend_schema(
+        tags=['Evidence'],
+        summary='Download evidence file',
+        responses={
+            200: OpenApiResponse(description='Evidence file downloaded successfully'),
+            404: OpenApiResponse(description='Evidence not found'),
+            401: OpenApiResponse(description='Unauthorized'),
+        },
+    )
+    def get(self, request, file_id):
+        return super().get(request, file_id)

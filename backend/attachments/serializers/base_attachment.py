@@ -1,4 +1,8 @@
+import os
+
+from django.urls import reverse
 from rest_framework import serializers
+from users.serializers.user_serializer import UserDataSerializer
 
 
 class BaseAttachmentUploadSerializer(serializers.ModelSerializer):
@@ -14,8 +18,24 @@ class BaseAttachmentUpdateSerializer(serializers.ModelSerializer):
 
 
 class BaseAttachmentDetailSerializer(serializers.ModelSerializer):
-    uploaded_by_id = serializers.ReadOnlyField()
-    file_url = serializers.FileField(source='file', read_only=True)
+    uploaded_by = UserDataSerializer(read_only=True)
+    file_url = serializers.SerializerMethodField()
+    file_extension = serializers.SerializerMethodField()
 
     class Meta:
-        exclude = ['uploaded_by', 'file']
+        exclude = ['file']
+
+    def get_file_url(self, obj):
+        if not obj:
+            return None
+        path = reverse(self.download_view_name, kwargs={'file_id': obj.id})
+        request = self.context.get('request')
+        if request:
+            return request.build_absolute_uri(path)
+        return path
+
+    def get_file_extension(self, obj):
+        if not obj.file:
+            return ''
+        _, extension = os.path.splitext(obj.file.name)
+        return extension.lower()

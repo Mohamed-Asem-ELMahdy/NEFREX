@@ -32,6 +32,7 @@ class EvidenceUpdateSerializer(BaseAttachmentUpdateSerializer):
 
 class EvidenceDetailSerializer(BaseAttachmentDetailSerializer):
     observation = ObservationOutputSerializer(read_only=True)
+    download_view_name = 'evidence-download'
 
     class Meta(BaseAttachmentDetailSerializer.Meta):
         model = Evidence

@@ -26,25 +26,30 @@ import { useState } from "react";
 
 export const useModal = <T>() => {
     const [isOpen, setIsOpen] = useState(false);
+    const [mode, setMode] = useState<"create" | "edit" | null>(null);
     const [editingItem, setEditingItem] = useState<T | null>(null);
 
-    const openForCreate = () => {
+    const openForCreate = (initialItem?: Partial<T>) => {
+        setMode("create");
         setIsOpen(true);
-        setEditingItem(null);
+        setEditingItem((initialItem as T) || null);
     };
 
     const openForEdit = (item: T) => {
+        setMode("edit");
         setIsOpen(true);
         setEditingItem(item);
     };
 
     const close = () => {
         setIsOpen(false);
+        setMode(null);
         setEditingItem(null);
     };
 
     return {
         isOpen,
+        mode,
         editingItem,
         openForCreate,
         openForEdit,
