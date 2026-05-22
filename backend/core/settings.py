@@ -352,11 +352,11 @@ TRACE_REPOSITORY = 'tracing.repositories.database.DBTraceRepository'
 # Storage Settings
 # Set these environment variables in the .env file with your Azure Storage account credentials
 DEFAULT_FILE_STORAGE = os.getenv('DEFAULT_FILE_STORAGE', 'django.core.files.storage.FileSystemStorage')
-AZURE_CONTAINER = os.getenv('AZURE_CONTAINER', 'nefrex-storage')
+AZURE_CONTAINER = os.getenv('AZURE_CONTAINER_NAME', 'nefrex-container')
 STORAGES = {
     'default': {'BACKEND': DEFAULT_FILE_STORAGE},
     'staticfiles': {
         'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
     },
 }
-AZURE_CONNECTION_STRING = os.getenv('AZURE_CONNECTION_STRING', '')
+AZURE_CONNECTION_STRING = os.getenv('AZURE_STORAGE_CONNECTIONSTRING', '')

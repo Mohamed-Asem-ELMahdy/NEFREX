@@ -20,8 +20,8 @@ In your backend `.env` file, add the following variables. To test locally withou
 DEFAULT_FILE_STORAGE=django.core.files.storage.FileSystemStorage
 
 # The name of your blob container in Azure
-AZURE_CONTAINER=nefrex-storage
+AZURE_CONTAINER_NAME=nefrex-storage
 
 # Your Azure Storage Account Connection String (Get this from Azure Portal)
-AZURE_CONNECTION_STRING=
+AZURE_STORAGE_CONNECTIONSTRING=
 ```

@@ -120,5 +120,5 @@ if connection_string:
 # AZURE STORAGE SETTINGS
 # ============================================================================
 DEFAULT_FILE_STORAGE = os.environ.get('DEFAULT_FILE_STORAGE', 'storages.backends.azure_storage.AzureStorage')
-AZURE_CONTAINER = os.environ.get('AZURE_CONTAINER', 'nefrex-storage')
-AZURE_CONNECTION_STRING = os.environ.get('AZURE_CONNECTION_STRING', '')
+AZURE_CONTAINER = os.environ.get('AZURE_CONTAINER_NAME', 'nefrex-container')
+AZURE_CONNECTION_STRING = os.environ.get('AZURE_STORAGE_CONNECTIONSTRING', '')
