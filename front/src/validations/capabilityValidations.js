@@ -12,7 +12,7 @@ export const validateCode = async (_, value, isFinal, editingItemCode) => {
     }
 
     if (!/^CAP-(?!0000)\d{4}$/.test(trimmed)) {
-        return { isValid: false, state: "error", msg: _("code_format_error") };
+        return { isValid: false, state: "error", msg: _("cap_code_format_error") };
     }
 
     if (editingItemCode && trimmed === editingItemCode) {
@@ -24,7 +24,7 @@ export const validateCode = async (_, value, isFinal, editingItemCode) => {
         return { isValid: false, state: "error", msg: _("code_already_exists") };
     }
 
-    return { isValid: true, state: "success", msg: "تم التحقق من الكود" };
+    return { isValid: true, state: "success", msg: _("code_verified") };
 };
 
 //to validate english name
@@ -36,7 +36,7 @@ export const validateName = (_, value, isFinal, editingItemName, nameLookup) => 
         return {
             isValid: false,
             state: isFinal ? "error" : "default",
-            msg: isFinal ? _("name_required") : "",
+            msg: isFinal ? _("cap_name_required") : "",
         };
     }
 
@@ -49,7 +49,7 @@ export const validateName = (_, value, isFinal, editingItemName, nameLookup) => 
     }
 
     if (nameLookup.has(trimmed) && trimmed !== editingItemName?.trim().toLowerCase()) {
-        return { isValid: false, state: "error", msg: _("crit_en_name_exists") };
+        return { isValid: false, state: "error", msg: _("cap_en_name_exists") };
     }
 
     return { isValid: true, state: "success", msg: _("name_verified") };
@@ -60,12 +60,11 @@ export const validateNameAr = (_, value, isFinal, editingItemNameAr, nameLookup)
     const trimmed = value.trim().toLowerCase();
     const alphanumeric = /^[\u0600-\u06FFa-zA-Z0-9\u0660-\u0669\s]+$/;
 
-    console.log("Validating Arabic Name:", { value, trimmed, isFinal, editingItemNameAr });
     if (!trimmed) {
         return {
             isValid: false,
             state: isFinal ? "error" : "default",
-            msg: isFinal ? _("crit_name_required") : "",
+            msg: isFinal ? _("cap_name_required") : "",
         };
     }
 
@@ -78,7 +77,7 @@ export const validateNameAr = (_, value, isFinal, editingItemNameAr, nameLookup)
     }
 
     if (nameLookup.has(trimmed) && trimmed !== editingItemNameAr?.trim().toLowerCase()) {
-        return { isValid: false, state: "error", msg: _("crit_ar_name_exists") };
+        return { isValid: false, state: "error", msg: _("cap_ar_name_exists") };
     }
 
     return { isValid: true, state: "success", msg: _("name_verified") };

@@ -60,7 +60,6 @@ export const validateNameAr = (_, value, isFinal, editingItemNameAr, nameLookup)
     const trimmed = value.trim().toLowerCase();
     const alphanumeric = /^[\u0600-\u06FFa-zA-Z0-9\u0660-\u0669\s]+$/;
 
-    console.log("Validating Arabic Name:", { value, trimmed, isFinal, editingItemNameAr });
     if (!trimmed) {
         return {
             isValid: false,

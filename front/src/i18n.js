@@ -183,19 +183,15 @@ const resources = {
             deactivate_capability: "Deactivate",
 
             // Validations
-            will_generate_code_automatically: "Code will be generated automatically",
-            code_format_error: "Code must be in format CAP-0001",
             code_already_exists: "This code is already in use",
-            code_verified: "Code verified",
-            name_required: "Sorry, capability name is required",
-            name_alphanumeric_error: "Name must contain only letters or numbers",
             name_already_exists: "This name is already in use",
-            name_verified: "Name verified",
-            standard_required: "Sorry, criterion is required",
-            standard_verified: "Criterion verified",
+            name_alphanumeric_error: "Name must contain only letters or numbers",
+            will_generate_code_automatically: "Code will be generated automatically",
             weight_default_msg: "Priority will be saved as '0' automatically",
-            weight_verified: "Priority verified",
             status_default_msg: "Status will be saved as 'Active' automatically",
+            code_verified: "Code verified",
+            name_verified: "Name verified",
+            weight_verified: "Priority verified",
             status_verified: "Status verified",
             desc_verified: "Description verified",
 
@@ -203,8 +199,13 @@ const resources = {
             crit_name_required: "Sorry, criterion name is required",
             crit_en_name_exists: "This English name is already in use for another criterion",
             crit_ar_name_exists: "This Arabic name is already in use for another criterion",
-            crit_weight_default_msg: "Priority will be saved as '0' automatically",
-            crit_weight_verified: "Priority verified",
+
+            cap_code_format_error: "Code must be in format CAP-0001",
+            cap_name_required: "Sorry, capability name is required",
+            cap_en_name_exists: "This English name is already in use for another capability",
+            cap_ar_name_exists: "This Arabic name is already in use for another capability",
+            standard_required: "Sorry, criterion is required",
+            standard_verified: "Criterion verified",
 
             // Measurements Page
             measurements_title: "Measurements units",
@@ -575,19 +576,15 @@ const resources = {
             deactivate_capability: "تعطيل",
 
             // Validations
-            will_generate_code_automatically: "سيتم انشاء الكود تلقائياً",
-            code_format_error: "يجب أن يكون الكود بالصيغة CAP-0001",
             code_already_exists: "هذا الكود مستخدم مسبقاً",
-            code_verified: "تم التحقق من الكود",
-            name_required: "عذراً، يجب إدخال اسم القدرة",
-            name_alphanumeric_error: "يجب أن يحتوي الاسم على حروف أو أرقام فقط",
             name_already_exists: "هذا الاسم مستخدم مسبقا",
-            name_verified: "تم التحقق من الاسم",
-            standard_required: "عذراً، يجب اختيار معيار",
-            standard_verified: "تم التحقق من المعيار",
+            name_alphanumeric_error: "يجب أن يحتوي الاسم على حروف ,أرقام فقط",
+            will_generate_code_automatically: "سيتم انشاء الكود تلقائياً",
             weight_default_msg: "سيتم حفظ الأهمية كـ '0' تلقائياً",
-            weight_verified: "تم التحقق من الأهمية",
             status_default_msg: "سيتم حفظ الحالة كـ 'نشط' تلقائياً",
+            code_verified: "تم التحقق من الكود",
+            name_verified: "تم التحقق من الاسم",
+            weight_verified: "تم التحقق من الأهمية",
             status_verified: "تم التحقق من الحالة",
             desc_verified: "تم التحقق من الوصف",
 
@@ -595,8 +592,13 @@ const resources = {
             crit_name_required: "عذراً، يجب إدخال اسم المعيار",
             crit_en_name_exists: "هذا الاسم الإنجليزي مستخدم مسبقاً في معيار آخر",
             crit_ar_name_exists: "هذا الاسم العربي مستخدم مسبقاً في معيار آخر",
-            crit_weight_default_msg: "سيتم حفظ الأهمية كـ '0' تلقائياً",
-            crit_weight_verified: "تم التحقق من الأهمية",
+
+            cap_code_format_error: "يجب أن يكون الكود بالصيغة CAP-0001",
+            cap_name_required: "عذراً، يجب إدخال اسم القدرة",
+            cap_en_name_exists: "هذا الاسم الإنجليزي مستخدم مسبقاً في قدرة أخرى",
+            cap_ar_name_exists: "هذا الاسم العربي مستخدم مسبقاً في قدرة أخرى",
+            standard_required: "عذراً، يجب اختيار معيار",
+            standard_verified: "تم التحقق من المعيار",
 
             // Measurements Page
             measurements_title: "وحدات القياس",
