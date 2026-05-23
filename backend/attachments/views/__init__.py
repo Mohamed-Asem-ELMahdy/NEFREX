@@ -1,5 +1,6 @@
 from .attachment import AttachmentDetailView, AttachmentDownloadView, AttachmentListView
 from .evidence import EvidenceDetailView, EvidenceDownloadView, EvidenceListView
+from .report import ReportDetailView, ReportDownloadView, ReportListView
 
 __all__ = [
     'AttachmentListView',
@@ -8,4 +9,7 @@ __all__ = [
     'EvidenceListView',
     'EvidenceDetailView',
     'EvidenceDownloadView',
+    'ReportListView',
+    'ReportDetailView',
+    'ReportDownloadView',
 ]

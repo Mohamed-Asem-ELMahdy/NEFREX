@@ -9,6 +9,12 @@ from .evidence import (
     EvidenceUploadSerializer,
 )
 from .evidence_query_filter import EvidenceQueryFilterSerializer
+from .report import (
+    ReportDetailSerializer,
+    ReportUpdateSerializer,
+    ReportUploadSerializer,
+)
+from .report_query_filter import ReportQueryFilterSerializer
 
 __all__ = [
     'BaseAttachmentUploadSerializer',
@@ -18,4 +24,8 @@ __all__ = [
     'EvidenceDetailSerializer',
     'EvidenceUpdateSerializer',
     'EvidenceQueryFilterSerializer',
+    'ReportUploadSerializer',
+    'ReportDetailSerializer',
+    'ReportUpdateSerializer',
+    'ReportQueryFilterSerializer',
 ]

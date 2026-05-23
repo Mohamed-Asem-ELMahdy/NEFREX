@@ -13,5 +13,5 @@ class Evidence(BaseAttachment):
         blank=True,
     )
 
-    class Meta:
+    class Meta(BaseAttachment.Meta):
         db_table = 'evidence'
