@@ -390,9 +390,10 @@ export default function Observations() {
                     >
                         <div className="space-y-3 pb-4">
                             <TextInput
+                                title={_("observation_variable_name")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("variable_name_def")}
+                                placeholder={"عدد طلاب الدراسات العليا"}
                                 maxLength={50}
                                 value={formData.variable}
                                 state={formFeedback.variable.state}
@@ -402,9 +403,10 @@ export default function Observations() {
                             />
 
                             <NumberInput
+                                title={_("observation_value")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("value_def")}
+                                placeholder={"30"}
                                 step={1}
                                 max={100000000}
                                 min={0}
@@ -416,10 +418,11 @@ export default function Observations() {
                             />
 
                             <SelectInput
+                                title={_("observation_academic_term")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("academic_term_def")}
+                                selectText={_("choose")}
                                 value={formData.academic_term}
                                 state={formFeedback.academic_term.state}
                                 message={formFeedback.academic_term.msg}
@@ -433,10 +436,11 @@ export default function Observations() {
                             />
 
                             <SelectInput
+                                title={_("observation_status")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("status_def")}
+                                selectText={_("choose")}
                                 value={formData.status}
                                 state={formFeedback.status.state}
                                 message={formFeedback.status.msg}
@@ -446,9 +450,10 @@ export default function Observations() {
                             />
 
                             <TextAreaInput
+                                title={_("observation_en_description")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("desc_en")}
+                                placeholder={""}
                                 value={formData.description}
                                 state={formFeedback.description.state}
                                 message={formFeedback.description.msg}
@@ -457,9 +462,10 @@ export default function Observations() {
                             />
 
                             <TextAreaInput
+                                title={_("observation_ar_description")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("desc_ar")}
+                                placeholder={""}
                                 value={formData.description_ar}
                                 state={formFeedback.description_ar.state}
                                 message={formFeedback.description_ar.msg}

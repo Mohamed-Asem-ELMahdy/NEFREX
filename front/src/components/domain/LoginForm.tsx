@@ -54,10 +54,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, error
     return (
         <form onSubmit={handleSubmit} className="w-full max-w-sm mt-8 flex flex-col gap-5">
             <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                    {_("email_label")}
-                </label>
                 <TextInput
+                    title={_("email_label")}
                     name="email"
                     placeholder="example@nefrex.com"
                     value={formData.email}
@@ -78,10 +76,8 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, error
             </div>
 
             <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                    {_("password_label")}
-                </label>
                 <PasswordInput
+                    title={_("password_label")}
                     placeholder="********"
                     value={formData.password}
                     message={formErrors.password}

@@ -23,7 +23,7 @@ const initialForm = {
     code: "",
     name: "",
     name_ar: "",
-    weight: "",
+    weight: 0.0,
     description: "",
     description_ar: "",
     status: "AC",
@@ -350,9 +350,10 @@ export default function Standards() {
                     >
                         <div className="space-y-3 pb-4">
                             <TextInput
+                                title={_("standard_code")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("code_opt")}
+                                placeholder={"CRIT-0001"}
                                 maxLength={9}
                                 value={formData.code}
                                 state={formFeedback.code.state}
@@ -362,9 +363,10 @@ export default function Standards() {
                             />
 
                             <TextInput
+                                title={_("standard_en_name")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("name_en")}
+                                placeholder={"Egypt Vision 2030"}
                                 maxLength={20}
                                 value={formData.name}
                                 state={formFeedback.name.state}
@@ -374,9 +376,10 @@ export default function Standards() {
                             />
 
                             <TextInput
+                                title={_("standard_ar_name")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("name_ar")}
+                                placeholder={"رؤية مصر 2030"}
                                 maxLength={20}
                                 value={formData.name_ar}
                                 state={formFeedback.name_ar.state}
@@ -386,9 +389,9 @@ export default function Standards() {
                             />
 
                             <NumberInput
+                                title={_("standard_weight")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("weight_def")}
                                 step={0.05}
                                 max={1.0}
                                 min={0.0}
@@ -400,10 +403,10 @@ export default function Standards() {
                             />
 
                             <SelectInput
+                                title={_("standard_status")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("status_def")}
                                 value={formData.status}
                                 state={formFeedback.status.state}
                                 message={formFeedback.status.msg}
@@ -413,9 +416,10 @@ export default function Standards() {
                             />
 
                             <TextAreaInput
+                                title={_("standard_en_description")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("desc_en")}
+                                placeholder={""}
                                 maxLength={50}
                                 value={formData.description}
                                 state={formFeedback.description.state}
@@ -425,9 +429,10 @@ export default function Standards() {
                             />
 
                             <TextAreaInput
+                                title={_("standard_ar_description")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("desc_ar")}
+                                placeholder={""}
                                 maxLength={50}
                                 value={formData.description_ar}
                                 state={formFeedback.description_ar.state}

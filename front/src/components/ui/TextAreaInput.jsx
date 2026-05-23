@@ -28,6 +28,7 @@ const MSG_COLORS = {
 };
 
 export default function TextAreaInput({
+    title = "Title", //{ label for the input field }
     size = "l", //{ l, m, s }
     shape = "rectangle", //{ rectangle, circle }
     placeholder = "placeholder", //{ text displayed inside the input field }
@@ -58,6 +59,7 @@ export default function TextAreaInput({
 
     return (
         <div className={wrapperClasses}>
+            <label className="block mb-1.5 text-sm font-medium text-brand-text-main">{title}</label>
             <div className={`relative overflow-hidden ${SHAPES[shape]} ${STATES[state]}`}>
                 <textarea
                     className={`${INPUT_BASE_STYLE} ${SIZES[size]} border-none bg-transparent`}

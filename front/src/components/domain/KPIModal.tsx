@@ -80,6 +80,7 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                     <>
                         <div className="space-y-2">
                             <TextInput
+                                title={_("kpi_code")}
                                 shape="circle"
                                 className={textInputClass}
                                 value={formData.code || ""}
@@ -87,11 +88,12 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 onChange={handleChange}
                                 message={errors.code}
                                 onBlur={() => {}}
-                                placeholder={_("code") + ` (${_("optional")})`}
+                                placeholder={"CRIT01k01"}
                             />
                         </div>
                         <div className="space-y-2">
                             <TextInput
+                                title={_("kpi_en_name")}
                                 shape="circle"
                                 className={textInputClass}
                                 value={formData.name || ""}
@@ -99,11 +101,12 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 onChange={handleChange}
                                 message={errors.name}
                                 onBlur={() => {}}
-                                placeholder={`${_("name")} ${_("english")}`}
+                                placeholder={"Student Attendance Rate"}
                             />
                         </div>
                         <div className="space-y-2">
                             <TextInput
+                                title={_("kpi_ar_name")}
                                 shape="circle"
                                 className={textInputClass}
                                 value={formData.name_ar || ""}
@@ -111,11 +114,12 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 onChange={handleChange}
                                 message={errors.name_ar}
                                 onBlur={() => {}}
-                                placeholder={`${_("name")} ${_("arabic")}`}
+                                placeholder={"معدل حضور الطلاب"}
                             />
                         </div>
                         <div className="space-y-2">
                             <TextAreaInput
+                                title={_("kpi_en_description")}
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.description || ""}
@@ -123,11 +127,12 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 onChange={handleChange}
                                 message={errors.description}
                                 onBlur={() => {}}
-                                placeholder={`${_("description")} ${_("english")} (${_("optional")})`}
+                                placeholder={""}
                             />
                         </div>
                         <div className="space-y-2">
                             <TextAreaInput
+                                title={_("kpi_ar_description")}
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.description_ar || ""}
@@ -135,12 +140,13 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 onChange={handleChange}
                                 message={errors.description_ar}
                                 onBlur={() => {}}
-                                placeholder={`${_("description")} ${_("arabic")} (${_("optional")})`}
+                                placeholder={""}
                             />
                         </div>
 
                         <div className="space-y-2">
                             <TextAreaInput
+                                title={_("kpi_en_formula")}
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.formula || ""}
@@ -148,11 +154,12 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 onChange={handleChange}
                                 message={errors.formula}
                                 onBlur={() => {}}
-                                placeholder={`${_("formula")} ${_("english")}`}
+                                placeholder={""}
                             />
                         </div>
                         <div className="space-y-2">
                             <TextAreaInput
+                                title={_("kpi_ar_formula")}
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.formula_ar || ""}
@@ -160,11 +167,12 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 onChange={handleChange}
                                 message={errors.formula_ar}
                                 onBlur={() => {}}
-                                placeholder={`${_("formula")} ${_("arabic")}`}
+                                placeholder={""}
                             />
                         </div>
                         <div className="space-y-2">
                             <NumberInput
+                                title={_("kpi_target")}
                                 shape="circle"
                                 className={"px-4 py-2"}
                                 value={formData.target?.target_value || ""}
@@ -184,9 +192,10 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 }}
                                 message={errors.target_value}
                                 onBlur={() => {}}
-                                placeholder={`${_("target")} ${_("value")}`}
+                                placeholder={_("kpi_target_placeholder")}
                             />
                             <NumberInput
+                                title={_("kpi_tolerance_high")}
                                 shape="circle"
                                 className={"px-4 py-2"}
                                 value={formData.target?.tolerance_high || ""}
@@ -206,9 +215,10 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 }}
                                 message={errors.tolerance_high}
                                 onBlur={() => {}}
-                                placeholder={`${_("tolerance")} ${_("high")}`}
+                                placeholder={_("kpi_tolerance_high_placeholder")}
                             />
                             <NumberInput
+                                title={_("kpi_tolerance_low")}
                                 shape="circle"
                                 className={"px-4 py-2"}
                                 value={formData.target?.tolerance_low || ""}
@@ -228,11 +238,12 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                                 }}
                                 message={errors.tolerance_low}
                                 onBlur={() => {}}
-                                placeholder={`${_("tolerance")} ${_("low")}`}
+                                placeholder={_("kpi_tolerance_low_placeholder")}
                             />
                         </div>
                         <div className="space-y-2">
                             <SelectInput
+                                title={_("kpi_interval")}
                                 shape="circle"
                                 className={selectInputClass}
                                 value={formData.frequency || Frequency.DAILY}
@@ -245,10 +256,13 @@ export default function KPIModal({ isOpen, onClose, onSave, initialData }: KPIMo
                         </div>
                         <div className="space-y-2">
                             <SelectInput
+                                title={_("kpi_measurement_unit")}
                                 shape="circle"
                                 className={selectInputClass}
                                 value={formData.measurement_unit_id || ""}
                                 name="measurement_unit_id"
+                                searchText={_("search")}
+                                selectText={_("choose")}
                                 onChange={handleChange}
                                 message={errors.measurement_unit_id}
                                 onBlur={() => {}}

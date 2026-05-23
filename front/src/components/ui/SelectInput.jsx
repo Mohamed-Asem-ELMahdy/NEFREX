@@ -35,6 +35,7 @@ const MSG_COLORS = {
 };
 
 export default function SelectInput({
+    title = "Title", //{ label for the input field }
     size = "l", //{ l, m, s }
     shape = "rectangle", //{ rectangle, circle }
     searchText = "Type to search...", //{ What they see when the dropdown is open }
@@ -136,6 +137,7 @@ export default function SelectInput({
 
     return (
         <div className={wrapperClasses}>
+            <label className="block mb-1.5 text-sm font-medium text-brand-text-main">{title}</label>
             <div className="relative">
                 <input
                     type="text"

@@ -87,10 +87,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, isLoading,
     return (
         <form onSubmit={handleSubmit} className="w-full max-w-sm mt-8 flex flex-col gap-5">
             <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                    {_("username_label")}
-                </label>
                 <TextInput
+                    title={_("username_label")}
                     name="username"
                     placeholder={_("username_placeholder")}
                     value={formData.username}
@@ -111,10 +109,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, isLoading,
             </div>
 
             <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                    {_("email_label")}
-                </label>
                 <TextInput
+                    title={_("email_label")}
                     name="email"
                     placeholder="example@nefrex.com"
                     value={formData.email}
@@ -135,10 +131,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, isLoading,
             </div>
 
             <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                    {_("password_label")}
-                </label>
                 <PasswordInput
+                    title={_("password_label")}
                     placeholder="********"
                     value={formData.password}
                     message={formErrors.password}
@@ -163,10 +157,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, isLoading,
             </div>
 
             <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                    {_("confirm_password_label")}
-                </label>
                 <PasswordInput
+                    title={_("confirm_password_label")}
                     placeholder="********"
                     value={formData.password2}
                     message={formErrors.password2}

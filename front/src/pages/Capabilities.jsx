@@ -386,9 +386,10 @@ export default function Capabilities() {
                     >
                         <div className="space-y-3 pb-4">
                             <TextInput
+                                title={_("capability_code")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("code_opt")}
+                                placeholder={"CAP-0001"}
                                 maxLength={8}
                                 value={formData.code}
                                 state={formFeedback.code.state}
@@ -398,9 +399,10 @@ export default function Capabilities() {
                             />
 
                             <TextInput
+                                title={_("capability_en_name")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("name_en")}
+                                placeholder={"Implementation of projects and initiatives"}
                                 maxLength={20}
                                 value={formData.name}
                                 state={formFeedback.name.state}
@@ -410,9 +412,10 @@ export default function Capabilities() {
                             />
 
                             <TextInput
+                                title={_("capability_ar_name")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("name_ar")}
+                                placeholder={"تنفيذ المشاريع والمبادرات"}
                                 maxLength={20}
                                 value={formData.name_ar}
                                 state={formFeedback.name_ar.state}
@@ -422,10 +425,11 @@ export default function Capabilities() {
                             />
 
                             <SelectInput
+                                title={_("capability_criterion")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("standard_label")}
+                                selectText={_("choose")}
                                 value={formData.criterion_code}
                                 state={formFeedback.criterion_code.state}
                                 message={formFeedback.criterion_code.msg}
@@ -436,10 +440,10 @@ export default function Capabilities() {
                             />
 
                             <SelectInput
+                                title={_("capability_status")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("status_def")}
                                 value={formData.status}
                                 state={formFeedback.status.state}
                                 message={formFeedback.status.msg}
@@ -449,9 +453,10 @@ export default function Capabilities() {
                             />
 
                             <TextAreaInput
+                                title={_("capability_en_description")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("desc_en")}
+                                placeholder={""}
                                 maxLength={50}
                                 value={formData.description}
                                 state={formFeedback.description.state}
@@ -461,9 +466,10 @@ export default function Capabilities() {
                             />
 
                             <TextAreaInput
+                                title={_("capability_ar_description")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("desc_ar")}
+                                placeholder={""}
                                 maxLength={50}
                                 value={formData.description_ar}
                                 state={formFeedback.description_ar.state}

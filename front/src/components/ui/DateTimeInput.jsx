@@ -56,6 +56,7 @@ const getPlaceHolder = (is24Hour, dateOnly, timeOnly) => {
 };
 
 export default function DateTimeInput({
+    title = "Title", //{ label for the input field }
     size = "l", //{ l, m, s }
     shape = "rectangle", //{ rectangle, circle }
     placeholder, //{ text displayed inside the input field }
@@ -102,6 +103,7 @@ export default function DateTimeInput({
 
     return (
         <div className={wrapperClasses}>
+            <label className="block mb-1.5 text-sm font-medium text-brand-text-main">{title}</label>
             <div className="relative">
                 <input
                     type="text"

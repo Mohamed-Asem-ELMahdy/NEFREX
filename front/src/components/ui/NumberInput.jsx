@@ -45,6 +45,7 @@ const MSG_COLORS = {
 };
 
 export default function NumberInput({
+    title = "Title", //{ label for the input field }
     size = "l", //{ l, m, s }
     shape = "rectangle", //{ rectangle, circle }
     placeholder = "placeholder", //{ text displayed inside the input field }
@@ -131,6 +132,7 @@ export default function NumberInput({
 
     return (
         <div className={wrapperClasses}>
+            <label className="block mb-1.5 text-sm font-medium text-brand-text-main">{title}</label>
             <div className="relative">
                 <input
                     type="text"

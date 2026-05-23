@@ -118,12 +118,13 @@ export default function OrgUnitModal({ isOpen, onClose, onSave, initialData }: O
                     <>
                         <div className="space-y-4">
                             <TextInput
+                                title={_("org_unit_en_name")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 value={formData.name || ""}
                                 name="name"
                                 onChange={handleChange}
-                                placeholder={_("name_en")}
+                                placeholder={"Quality Assurance Unit"}
                                 onBlur={() => {}}
                                 state={errors.name ? "error" : "default"}
                                 message={errors.name}
@@ -131,12 +132,13 @@ export default function OrgUnitModal({ isOpen, onClose, onSave, initialData }: O
                         </div>
                         <div className="space-y-2">
                             <TextInput
+                                title={_("org_unit_ar_name")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 value={formData.name_ar || ""}
                                 name="name_ar"
                                 onChange={handleChange}
-                                placeholder={_("name_ar")}
+                                placeholder={"وحدة ضمان الجودة"}
                                 onBlur={() => {}}
                                 state={errors.name_ar ? "error" : "default"}
                                 message={errors.name_ar}
@@ -145,10 +147,11 @@ export default function OrgUnitModal({ isOpen, onClose, onSave, initialData }: O
                         {/* KPIs Section */}
                         <div className="space-y-2">
                             <SelectInput
+                                title={_("org_unit_kpis")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("kpis")}
+                                selectText={_("choose")}
                                 value=""
                                 onChange={handleAddKpi}
                                 options={availableKpiOptions}
@@ -189,10 +192,11 @@ export default function OrgUnitModal({ isOpen, onClose, onSave, initialData }: O
                         {/* Users Section */}
                         <div className="space-y-2">
                             <SelectInput
+                                title={_("org_unit_users")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("users")}
+                                selectText={_("choose")}
                                 value=""
                                 onChange={handleAddUser}
                                 options={availableUserOptions}

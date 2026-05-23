@@ -29,48 +29,52 @@ export default function MeasurementModal({ isOpen, onClose, onSave, initialData 
                     <>
                         <div className="space-y-4">
                             <TextInput
+                                title={_("measurement_unit_en_name")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 value={formData.name || ""}
                                 name="name"
                                 onChange={handleChange}
-                                placeholder={_("measurement_name")}
+                                placeholder={"Student"}
                                 onBlur={() => {}}
                                 message={errors.name}
                             />
                         </div>
                         <div className="space-y-2">
                             <TextInput
+                                title={_("measurement_unit_ar_name")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 value={formData.name_ar || ""}
                                 name="name_ar"
                                 onChange={handleChange}
-                                placeholder={`${_("measurement_name")} (${_("arabic")})`}
+                                placeholder={"طالب"}
                                 onBlur={() => {}}
                                 message={errors.name_ar}
                             />
                         </div>
                         <div className="space-y-2">
                             <TextInput
+                                title={_("measurement_unit_en_type")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 value={formData.type || ""}
                                 name="type"
                                 onChange={handleChange}
-                                placeholder={_("measurement_type")}
+                                placeholder={"Number"}
                                 onBlur={() => {}}
                                 message={errors.type}
                             />
                         </div>
                         <div className="space-y-2">
                             <TextInput
+                                title={_("measurement_unit_ar_type")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 value={formData.type_ar || ""}
                                 name="type_ar"
                                 onChange={handleChange}
-                                placeholder={`${_("measurement_type")} (${_("arabic")})`}
+                                placeholder={"عدد"}
                                 onBlur={() => {}}
                                 message={errors.type_ar}
                             />

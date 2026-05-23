@@ -24,8 +24,8 @@ const initialForm = {
     description_ar: "",
     related_module: "",
     deadline: "",
-    priority: "",
-    status: "",
+    priority: "L",
+    status: "AC",
     assigned_to: "",
 };
 const initialFeedback = {
@@ -368,9 +368,10 @@ export default function Tasks() {
                     >
                         <div className="space-y-3 pb-4">
                             <TextAreaInput
+                                title={_("task_en_description")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("description_en")}
+                                placeholder={""}
                                 value={formData.description}
                                 state={formFeedback.description.state}
                                 message={formFeedback.description.msg}
@@ -379,9 +380,10 @@ export default function Tasks() {
                             />
 
                             <TextAreaInput
+                                title={_("task_ar_description")}
                                 shape="circle"
                                 className="px-4 py-2"
-                                placeholder={_("description_ar")}
+                                placeholder={""}
                                 value={formData.description_ar}
                                 state={formFeedback.description_ar.state}
                                 message={formFeedback.description_ar.msg}
@@ -390,10 +392,11 @@ export default function Tasks() {
                             />
 
                             <SelectInput
+                                title={_("task_assigned_to")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("assigned_to_def")}
+                                selectText={_("choose")}
                                 value={formData.assigned_to}
                                 state={formFeedback.assigned_to.state}
                                 message={formFeedback.assigned_to.msg}
@@ -403,10 +406,11 @@ export default function Tasks() {
                             />
 
                             <SelectInput
+                                title={_("task_priority")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("priority_def")}
+                                selectText={_("choose")}
                                 value={formData.priority}
                                 state={formFeedback.priority.state}
                                 message={formFeedback.priority.msg}
@@ -416,10 +420,11 @@ export default function Tasks() {
                             />
 
                             <SelectInput
+                                title={_("task_related_module")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("related_module_def")}
+                                selectText={_("choose")}
                                 value={formData.related_module}
                                 state={formFeedback.related_module.state}
                                 message={formFeedback.related_module.msg}
@@ -429,10 +434,11 @@ export default function Tasks() {
                             />
 
                             <SelectInput
+                                title={_("task_status")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 searchText={_("search")}
-                                selectText={_("status_def")}
+                                selectText={_("choose")}
                                 value={formData.status}
                                 state={formFeedback.status.state}
                                 message={formFeedback.status.msg}
@@ -442,6 +448,7 @@ export default function Tasks() {
                             />
 
                             <DateTimeInput
+                                title={_("task_deadline")}
                                 shape="circle"
                                 className="px-4 py-2"
                                 value={formData.deadline}
