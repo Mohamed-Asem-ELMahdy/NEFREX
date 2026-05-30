@@ -24,6 +24,7 @@ import About from "./pages/About";
 import Observations from "./pages/Observations";
 import Tasks from "./pages/Tasks";
 import Evidences from "./pages/Evidences";
+import Reports from "./pages/Reports";
 
 export default function App() {
     return (
@@ -83,10 +84,7 @@ export default function App() {
                                         path="/mechanisms"
                                         element={<div>صفحة الآليات (قريباً)</div>}
                                     />
-                                    <Route
-                                        path="/reports"
-                                        element={<div>صفحة التقارير (قريباً)</div>}
-                                    />
+                                    <Route path="/reports" element={<Reports />} />
 
                                     {/* Admin Pages */}
                                     <Route

@@ -96,4 +96,12 @@ export const END_POINTS = {
         UPDATE: "api/v1/attachments/evidences/{id}/",
         DELETE: "api/v1/attachments/evidences/{id}/",
     },
+    REPORTS: {
+        MAIN: "api/v1/attachments/reports/",
+        GET_ALL: "api/v1/attachments/reports/",
+        GET_BY_ID: "api/v1/attachments/reports/{id}/",
+        CREATE: "api/v1/attachments/reports/",
+        UPDATE: "api/v1/attachments/reports/{id}/",
+        DELETE: "api/v1/attachments/reports/{id}/",
+    },
 };

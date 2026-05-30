@@ -11,6 +11,7 @@ import { getObservationOptions } from "@/services/EvidenceService";
 import AttachmentModal from "../shared/AttachmentModal";
 
 type SelectInputProps = Omit<React.ComponentProps<typeof OriginalSelectInput>, "options"> & {
+    title?: string;
     options: SelectOption[];
     shape?: string;
     state?: string;
@@ -64,6 +65,7 @@ export default function EvidenceModal({
             renderCustomFields={(formData, handleChange, errors) => (
                 <div className="space-y-2">
                     <SelectInput
+                        title={_("select_observation")}
                         shape="circle"
                         className={selectInputClass}
                         value={formData.observation_id || ""}

@@ -13,6 +13,7 @@ import { Upload, FileText, X } from "lucide-react";
 import { getDisplayName } from "@/utils/evidence";
 
 type TextInputProps = React.ComponentProps<typeof OriginalTextInput> & {
+    title?: string;
     shape?: string;
     state?: string;
     message?: string;
@@ -21,6 +22,7 @@ type TextInputProps = React.ComponentProps<typeof OriginalTextInput> & {
 const TextInput = OriginalTextInput as React.FC<TextInputProps>;
 
 type TextAreaInputProps = React.ComponentProps<typeof OriginalTextAreaInput> & {
+    title?: string;
     shape?: string;
     state?: string;
     message?: string;
@@ -29,6 +31,7 @@ type TextAreaInputProps = React.ComponentProps<typeof OriginalTextAreaInput> & {
 const TextAreaInput = OriginalTextAreaInput as React.FC<TextAreaInputProps>;
 
 type SelectInputProps = Omit<React.ComponentProps<typeof OriginalSelectInput>, "options"> & {
+    title?: string;
     options: SelectOption[];
     shape?: string;
     state?: string;
@@ -250,6 +253,8 @@ export default function AttachmentModal<T extends Record<string, unknown>>({
                         {/* Display name */}
                         <div className="space-y-2">
                             <TextInput
+                                title={_("display_name")}
+                                placeholder=""
                                 shape="circle"
                                 className={textInputClass}
                                 value={formData.display_name || ""}
@@ -258,13 +263,13 @@ export default function AttachmentModal<T extends Record<string, unknown>>({
                                 state={errors.display_name ? "error" : "default"}
                                 message={errors.display_name}
                                 onBlur={() => {}}
-                                placeholder={_("display_name") || "Display Name"}
                             />
                         </div>
 
                         {/* File type */}
                         <div className="space-y-2">
                             <SelectInput
+                                title={_("file_type")}
                                 shape="circle"
                                 className={selectInputClass}
                                 value={formData.file_type || FileType.OTHER}
@@ -283,6 +288,8 @@ export default function AttachmentModal<T extends Record<string, unknown>>({
                         {/* Description */}
                         <div className="space-y-2">
                             <TextAreaInput
+                                title={_("description_en_optional")}
+                                placeholder=""
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.description || ""}
@@ -291,13 +298,14 @@ export default function AttachmentModal<T extends Record<string, unknown>>({
                                 state={errors.description ? "error" : "default"}
                                 message={errors.description}
                                 onBlur={() => {}}
-                                placeholder={`${_("description") || "Description"} (${_("optional") || "optional"})`}
                             />
                         </div>
 
                         {/* Description (Arabic) */}
                         <div className="space-y-2">
                             <TextAreaInput
+                                title={_("description_ar_optional")}
+                                placeholder=""
                                 shape="circle"
                                 className={textAreaInputClass}
                                 value={formData.description_ar || ""}
@@ -306,7 +314,6 @@ export default function AttachmentModal<T extends Record<string, unknown>>({
                                 state={errors.description_ar ? "error" : "default"}
                                 message={errors.description_ar}
                                 onBlur={() => {}}
-                                placeholder={`${_("description") || "Description"} ${_("arabic") || "Arabic"} (${_("optional") || "optional"})`}
                             />
                         </div>
                     </>
