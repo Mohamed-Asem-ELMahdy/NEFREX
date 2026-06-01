@@ -14,12 +14,14 @@ import {
 } from "@/hooks/useKPI";
 import KPIGrid from "@/components/domain/KPIGrid";
 import { useTranslation } from "react-i18next";
-import { getKPIByCode } from "@/services/KPIService";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "@/routes";
 import KPIModal from "@/components/domain/KPIModal";
 import { kpiCommands } from "@/commands/kpiCommands";
 import { useMemo } from "react";
 export default function KPIs() {
     const { t: _ } = useTranslation();
+    const navigate = useNavigate();
     const modal = useModal<KPIRequest>();
     const { kpis, isLoading, error } = useKPIs();
 
@@ -33,13 +35,14 @@ export default function KPIs() {
     const commands = useMemo(() => {
         return kpiCommands({
             openEditModal: modal.openForEdit,
-            viewKPI: getKPIByCode,
+            navigateToKPI: (code) => navigate(ROUTES.KPI_VIEW(code)),
             updateKPI: updateKPIMutation.mutateAsync,
             deleteKPI: deleteKPIMutation.mutateAsync,
             activateKPI: activateKPIMutation.mutateAsync,
             deactivateKPI: deactivateKPIMutation.mutateAsync,
         });
     }, [
+        navigate,
         updateKPIMutation.mutateAsync,
         deleteKPIMutation.mutateAsync,
         activateKPIMutation.mutateAsync,

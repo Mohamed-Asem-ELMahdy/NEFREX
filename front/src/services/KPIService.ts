@@ -50,3 +50,23 @@ export const calcKPI = async (code: string): Promise<KPIValueResponse[]> => {
     const kpi_values = await kpiService.getKpiValue(code);
     return kpi_values;
 };
+
+export const addKPICapabilities = async ({
+    code,
+    capability_codes,
+}: {
+    code: string;
+    capability_codes: string[];
+}): Promise<void> => {
+    await kpiService.addCapabilities(code, capability_codes);
+};
+
+export const removeKPICapabilities = async ({
+    code,
+    capability_codes,
+}: {
+    code: string;
+    capability_codes: string[];
+}): Promise<void> => {
+    await kpiService.removeCapabilities(code, capability_codes);
+};

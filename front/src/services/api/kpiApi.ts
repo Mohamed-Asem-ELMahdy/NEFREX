@@ -38,4 +38,18 @@ export class KPIApiClient implements IKPIService {
     async getKpiValue(code: string): Promise<KPIValueResponse[]> {
         return await this.client(API_ENDPOINT.CALCULATE.replace("{code}", code));
     }
+
+    async addCapabilities(code: string, capability_codes: string[]): Promise<KPIResponse> {
+        return await this.client(API_ENDPOINT.ADD_CAPABILITIES.replace("{code}", code), {
+            method: "POST",
+            body: JSON.stringify({ capability_codes }),
+        });
+    }
+
+    async removeCapabilities(code: string, capability_codes: string[]): Promise<KPIResponse> {
+        return await this.client(API_ENDPOINT.REMOVE_CAPABILITIES.replace("{code}", code), {
+            method: "POST",
+            body: JSON.stringify({ capability_codes }),
+        });
+    }
 }

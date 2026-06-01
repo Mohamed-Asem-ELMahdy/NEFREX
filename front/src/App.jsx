@@ -25,6 +25,7 @@ import Observations from "./pages/Observations";
 import Tasks from "./pages/Tasks";
 import Evidences from "./pages/Evidences";
 import Reports from "./pages/Reports";
+import KPIView from "./pages/KPIView";
 
 export default function App() {
     return (
@@ -68,6 +69,7 @@ export default function App() {
                                     <Route path="/criteria" element={<Standards />} />
                                     <Route path="/capabilities" element={<Capabilities />} />
                                     <Route path="/kpis" element={<KPIs />} />
+                                    <Route path="/kpis/:code" element={<KPIView />} />
 
                                     {/* Operational Pages */}
                                     <Route path="/measurements" element={<Measurements />} />

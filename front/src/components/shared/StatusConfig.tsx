@@ -32,3 +32,10 @@ export const statusConfig: Record<Status, React.ReactNode> = {
         </div>
     ),
 };
+
+/** Tailwind classes for a pill/badge styled by status. */
+export const statusBadgeClasses: Record<Status, string> = {
+    [Status.ACTIVE]: "bg-emerald-50 text-emerald-700",
+    [Status.INACTIVE]: "bg-red-50 text-red-700",
+    [Status.PENDING]: "bg-amber-50 text-amber-700",
+};

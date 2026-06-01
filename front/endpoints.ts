@@ -20,6 +20,8 @@ export const END_POINTS = {
         ACTIVATE: "api/v1/kpis/kpis/{code}/activate/",
         DEACTIVATE: "api/v1/kpis/kpis/{code}/deactivate/",
         CALCULATE: "api/v1/kpis/kpis/calculate/{code}/",
+        ADD_CAPABILITIES: "api/v1/kpis/kpis/{code}/capabilities/add/",
+        REMOVE_CAPABILITIES: "api/v1/kpis/kpis/{code}/capabilities/remove/",
     },
     ACADEMIC_TERMS: {
         MAIN: "api/v1/kpis/academic-terms/",

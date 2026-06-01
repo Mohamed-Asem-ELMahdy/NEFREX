@@ -3,7 +3,7 @@ import { Command } from "./command";
 
 type KPICommandContext = {
     openEditModal: (kpi: KPIResponse) => void;
-    viewKPI: (code: string) => Promise<KPIResponse>;
+    navigateToKPI: (code: string) => void;
     updateKPI: ({ code, data }: { code: string; data: KPIRequest }) => Promise<void>;
     deleteKPI: (code: string) => Promise<void>;
     activateKPI: (code: string) => Promise<void>;
@@ -16,7 +16,7 @@ export const kpiCommands = (context: KPICommandContext) => {
             execute: (kpi: KPIResponse) => context.openEditModal(kpi),
         } as Command<KPIResponse>,
         view: {
-            execute: (kpi: KPIResponse) => context.viewKPI(kpi.code!),
+            execute: (kpi: KPIResponse) => context.navigateToKPI(kpi.code!),
         } as Command<KPIResponse>,
         update: {
             execute: context.updateKPI,

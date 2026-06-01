@@ -13,9 +13,9 @@
         "preview": "vite preview"
     },
     "dependencies": {
+        "@ag-grid-community/locale": "^35.1.0",
         "@tailwindcss/vite": "^4.1.18",
         "@tanstack/react-query": "^5.90.20",
-        "@ag-grid-community/locale": "^35.1.0",
         "ag-grid-community": "^35.1.0",
         "ag-grid-react": "^35.1.0",
         "clsx": "^2.1.1",
@@ -29,6 +29,7 @@
         "react-i18next": "^16.5.4",
         "react-jwt": "^2.1.1",
         "react-router-dom": "^7.13.0",
+        "recharts": "^3.8.1",
         "tailwind-merge": "^3.4.0",
         "tailwindcss": "^4.1.18"
     },

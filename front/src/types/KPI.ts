@@ -23,6 +23,7 @@ export type KPIResponse = Partial<KPI> & {
         tolerance_high: number;
     };
     measurement_unit_full_name: string;
+    capability_codes: string[];
 };
 
 export type KPIRequest = Partial<KPI> & {
